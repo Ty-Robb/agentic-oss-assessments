@@ -42,6 +42,6 @@
   4. **Compiled-artifact adoption for test-only reruns** (`app-host-test-rerun.yml`) for heavy native builds.
   5. **Deny-by-default remote command policy (`RemoteRelayCommandPolicy`)** requiring explicit threat-model proof for every new allowlist entry.
 - **Avoid:**
-  1. **231 GitHub Actions workflows + bespoke multi-cloud runner fleets + self-modifying autofix loops** — once your CI factory consumes 80%+ of daily commits just keeping itself green, the automation owns the team.
+  1. **231 GitHub Actions workflows + bespoke multi-cloud runner fleets + self-modifying autofix loops** — about 17 of the 20 stored Nov 25 commit subjects concerned CI, runners, or release automation.
   2. **Zero-human-approval autonomous merging with `--override` waivers on a red `main`** — maximizes PR merge count (`#56,611`), but compounds flakiness, reverts, and `11,218` unresolved user issues.
   3. **Expanding a single-purpose native tool into 7 languages, 5 SDKs, cloud VMs, and a custom relay inside one repo** before taming core stability.

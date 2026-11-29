@@ -12,7 +12,7 @@
 - **Root clutter smells:** Stray files at repo root (`localhost`, `progress.txt`, `CHANGELOG_ARCHIVE.md`) alongside disabled Roo workflows (`website-deploy.yml.disabled`, `website-preview.yml.disabled`).
 
 ## 2. Mechanical Gates & Quality Control
-- **11 workflows (9 active, 2 `.disabled`):** `code-qa.yml`, `codeql.yml`, `evals.yml`, `changeset-release.yml`, `cli-release.yml`, `deploy-vsix.yml`, `marketplace-publish.yml`, `nightly-publish.yml`, `update-contributors.yml`.
+- **9 YAML workflows (plus 2 `.disabled` files):** `code-qa.yml`, `codeql.yml`, `evals.yml`, `changeset-release.yml`, `cli-release.yml`, `deploy-vsix.yml`, `marketplace-publish.yml`, `nightly-publish.yml`, `update-contributors.yml`.
 - **Dockerized Postgres + Redis eval runner (`evals.yml`):** Inherited from Roo Code, runs on `blacksmith-16vcpu-ubuntu-2404` when a PR receives the `evals` label or via `workflow_dispatch`, spinning up Postgres + Redis containers, running migrations, executing `pnpm --filter @roo-code/evals cli --ci`, and tearing down volumes with `if: always()`.
 - **Disciplined CVE & dead-file hygiene:**
   - `pnpm-workspace.yaml` maintains **40+ targeted transitive CVE overrides**, `onlyBuiltDependencies` + `ignoredBuiltDependencies`, and `patchedDependencies` (`patches/axios@1.16.0.patch`).

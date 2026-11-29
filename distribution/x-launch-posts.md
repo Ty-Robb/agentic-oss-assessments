@@ -3,7 +3,7 @@
 ## Why This Format Wins on X
 - **Main Post = 2 side-by-side 4:5 light-mode Research Note cards** (stands out hard against X's dark timeline, drives zoom-in dwell time + bookmarks):
   - **Image 1 (`assets/x-card-1-prompt.png`):** Stack-aware Week 1 `<prompt>` anyone can drop into T3 Code / Claude Code / Codex / OpenCode right now.
-  - **Image 2 (`assets/x-card-2-infographic.png`):** Full visual breakdown of the audit (`3,040,947` stars from 35 standalone repos; a 36th path-scoped assessment, `cursor/plugins/pstack`, is excluded from that total, `stablyai/orca`, `mattpocock/sandcastle`, `gstack`, `superpowers`, `pi`, `codex`, `cmux`).
+  - **Image 2 (`assets/x-card-2-infographic.png`):** Visual breakdown of the 36 public assessments. The 35 standalone repos account for all 3,040,947 stars. The `cursor/plugins/pstack` assessment covers a single path.
 - **Reply #1:** Link to the X Article + live interactive explorer (`https://agentic-oss-site.vercel.app`) + public MIT data repo (`https://github.com/Ty-Robb/agentic-oss-assessments`).
 - **Reply #2:** Plain-text copy of [`upgrade-prompt.txt`](upgrade-prompt.txt) so readers can copy-paste without OCR.
 
@@ -13,11 +13,11 @@
 
 > The fastest-moving desktop agent repo in our 36-repo audit (3.04M combined stars from 35 standalone repos; #36 excluded) tells its agents to stop writing tests.
 >
-> `stablyai/orca` (137.8k★) landed 50 commits in 3.2 hours. Line 1 of its repo rules: "Tests are the exception." Prove the change by running it. Commit a test only where a silent regression is expensive.
+> `stablyai/orca` (137.8k★) landed 50 commits in 3.2 hours. Its `AGENTS.md` says, "Tests are the exception." Prove the change by running it. Commit a test only where a silent regression is expensive.
 >
 > Meanwhile:
 > - `openai/codex` has 28,619 open issues + PRs. `earendil-works/pi` has 307 (auto-closed by default).
-> - `garrytan/gstack` benchmarked itself on 100 tasks: 58% solved with the skill stack vs. 61.6% without it.
+> - In `garrytan/gstack`'s self-reported Opus 5.5 benchmark, the model solved 58/100 tasks with the skill stack and 61/99 without it.
 > - `mattpocock/sandcastle` runs a bot (`lint-shrink.yml`) that tightens lint/typecheck baselines after every merge to `main`.
 >
 > The prompt on the left card is the Week 1 patch (cross-checked by Codex, Claude Opus, and Grok). Paste it into your coding agent to audit your repo and add the gates without bloating your test suite:
@@ -50,7 +50,7 @@
 
 ## X Article Publishing Checklist
 
-1. **Title:** `Stop Lecturing Agents in AGENTS.md. Make the Linter Reject Them. (35-Repo Audit · 3.04M Stars)`
+1. **Title:** `Stop Lecturing Agents in AGENTS.md. Make the Linter Reject Them. (36-Repo Audit · 3.04M Stars)`
 2. **Cover image:** `assets/x-article-cover-light.png` (or `assets/00-cover-hero.png` for dark mode)
 3. **Body:** [`x-article.md`](x-article.md)
 4. **Inline charts:**
