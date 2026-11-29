@@ -1,6 +1,6 @@
 # Multi-Model Collective Review & Corrections Log
 
-*Audit date: **2026-11-26** · Study scope: **35 public repositories** (`3,040,947` combined GitHub stars as of `2026-11-25`).*
+*Audit date: **2026-11-26**. The initial review covered **35 standalone public repositories** (`3,040,947` combined GitHub stars as of `2026-11-25`). The addendum below covers the 36th entry.*
 
 To avoid single-model blind spots, after assembling the 35-repo dataset and initial synthesis (authored with Gemini 4 Neon), we ran three independent, read-only review delegates across three distinct frontier providers:
 

@@ -1,6 +1,6 @@
 # Everything You Need to Know: Lessons from 36 Agentic OSS Repositories
 
-*Executive brief distilled from primary-source GitHub API audits of **36 public coding agent, harness, orchestration, and skill-stack repositories** (**3,040,947 / ~3.04M combined stars** from the 35 standalone repos, snapshot date: **2026-11-25**; path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum), fact-checked and red-teamed by Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`). For the full 36-repo matrix, caveats, and Week 1–3 plan, see [`PLAYBOOK.md`](PLAYBOOK.md) and [`MULTI_MODEL_REVIEW.md`](MULTI_MODEL_REVIEW.md).*
+*Executive brief distilled from primary-source GitHub API audits of **36 public coding agent, harness, orchestration, and skill-stack repositories** (**3,040,947 / ~3.04M combined stars** from the 35 standalone repos, snapshot date: **2026-11-25**; path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum). Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`) reviewed the initial 35 entries. For the full 36-repo matrix, caveats, and Week 1–3 plan, see [`PLAYBOOK.md`](PLAYBOOK.md) and [`MULTI_MODEL_REVIEW.md`](MULTI_MODEL_REVIEW.md).*
 
 ---
 
@@ -49,7 +49,7 @@ When an agent makes a mistake twice, **move the rule out of prose and into a lin
 
 ## 4. CI, Supply Chain, Data & LLM Ops
 
-- **Match CI to team size (typically 8–30 YAML workflows for small/mid teams):**
+- **Match CI to team size.** 15 of the 36 entries have 8–30 YAML workflows.
   - Pair path-filtered CI with one **`if: always()` `CI required` aggregator** (explicitly failing on `failure`/`cancelled`, treating `skipped` as success only when caused by path filters) and one **cached diff-scoped local command** (`pnpm check:changed` — *"do not also re-run the full suite"*).
   - High-workflow stacks (`openclaw` 133, `orca` 67, `gemini-cli` 47) require dedicated runner/cache maintenance; at the extreme (`cmux`, 231 YAML workflows), ~17 of 20 stored Nov 25 commit subjects (19/20 by `teamleaderleo`, 1 CI commit by `austinywang`) touched CI/release maintenance.
 - **Supply-chain locks (`codex`, `openclaw`, `orca`, `OpenSpec`, `paseo`):** `minimumReleaseAge` (3d `4320` or 7d `10080`), commented `allowBuilds`, dated expiry comments + sweeper, GHSA overrides in `pnpm-workspace.yaml`, and `lockfile-lint`.

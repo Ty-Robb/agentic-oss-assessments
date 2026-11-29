@@ -1,6 +1,6 @@
 # Assessment Rubric
 
-Every repository in this study is evaluated against the same **5 axes** using primary-source GitHub data collected by `scripts/collect_chunk.py` (snapshot date: November 2026).
+Each entry uses the same **5 axes**. [The repository collector](scripts/collect_chunk.py) captured the 35 standalone repos on 2026-11-25. [The path collector](scripts/collect_path.py) captured `cursor/plugins/pstack` on 2026-11-26.
 
 ## 1. Agent Instruction & Docs Hygiene
 - Presence, size (lines / bytes), and structure of `AGENTS.md`, `CLAUDE.md`, `.agents/skills/`, `.claude/`, `.cursor/rules/`.
@@ -9,7 +9,7 @@ Every repository in this study is evaluated against the same **5 axes** using pr
 
 ## 2. Mechanical Gates & Quality Control
 - Linters, formatters, dead-code detectors (`oxlint`, `biome`, `eslint`, `knip`, `clippy`, `golangci-lint`), and strictness.
-- CI workflows (`.github/workflows/`): fast branch-scoped checks, PR-size / slop moderation, security scanning, release automation.
+- CI workflow counts include `.yml` and `.yaml` files in `.github/workflows/`. The `cursor/plugins/pstack` assessment counts path-local workflows. The assessment also records what those workflows do, including branch-scoped checks, PR moderation, security scanning, and releases.
 - Testing & evals: unit/integration/e2e coverage, model-facing eval suites, bug-proof discipline.
 
 ## 3. Architectural Bets & Craft

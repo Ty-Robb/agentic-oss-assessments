@@ -4,7 +4,7 @@
 
 Structured, primary-source engineering and agent-workflow assessments of **T3 Code rivals**, **flagship AI coding harnesses**, **orchestration platforms**, and **agent skill/workflow stacks** (**36 public repositories** — 34 standalone assessments across 6 chunks + `pingdotgg/t3code` as reference baseline + path-scoped `cursor/plugins/pstack` as #36; **3,040,947 / ~3.04M combined GitHub stars** as of **2026-11-25** from the 35 standalone repos; #36 is excluded from the star sum because host monorepo stars are not pstack-only; MIT-licensed research data).
 
-Every assessment inspects the real repository via GitHub API (file trees, `AGENTS.md`/`CLAUDE.md`, YAML CI workflows, lint/type/eval gates, commit history, contributor distribution, and architectural boundaries) — and the synthesis has been independently fact-checked and red-teamed by a **3-model cross-provider review panel** ([`synthesis/MULTI_MODEL_REVIEW.md`](synthesis/MULTI_MODEL_REVIEW.md)).
+The assessments use GitHub API snapshots of file trees, agent instructions, CI workflows, and commit history. A **three-model review panel** checked the original 35 entries and the synthesis. The review log includes an addendum for the path-scoped assessment. [Review log](synthesis/MULTI_MODEL_REVIEW.md)
 
 ## Start Here
 
@@ -13,6 +13,7 @@ Every assessment inspects the real repository via GitHub API (file trees, `AGENT
 - **[`synthesis/MULTI_MODEL_REVIEW.md`](synthesis/MULTI_MODEL_REVIEW.md)** — Adversarial review log from **Codex (`gpt-6.2-astra`)**, **Claude (`claude-opus-5-5`)**, and **Grok (`grok-4.7`)** and every correction made before publication.
 - **[`distribution/x-article.md`](distribution/x-article.md)** & **[`distribution/x-launch-posts.md`](distribution/x-launch-posts.md)** — Ready-to-publish long-form teardown, 2-card light-mode Research Note launch kit, stack-aware Week 1 prompt ([`upgrade-prompt.txt`](distribution/upgrade-prompt.txt)), and retina PNG visuals under `distribution/assets/`.
 - **[`RUBRIC.md`](RUBRIC.md)** — Standardized 5-axis evaluation rubric and `pingdotgg/t3code` reference baseline.
+- See the [contribution guide](CONTRIBUTING.md) to report a factual correction or nominate a repository for Chunk 7.
 
 ## Assessment Coverage
 
@@ -33,7 +34,7 @@ Every assessment inspects the real repository via GitHub API (file trees, `AGENT
 1. **High-throughput TypeScript repos encode recurring bugs in lint rules & static ratchets:** Teams (`t3code`, `orca`, `Paradev`, `emdash`, `opencode`, `openclaw`, `paseo`, `sandcastle`) encode recurring review catches directly into `oxlint`/Biome plugins with debt baselines and unit tests for the lint rules themselves.
 2. **Contributor gating decides open backlog size (with important caveats):** GitHub's `open_issues_count` combines open issues and PRs. Open trackers accumulate massive backlogs (`codex`: 28,619; `orca`: 9,918), while default-closed gates (`pi`: 307 — auto-closing unapproved intake on arrival; `superpowers`: 372 with a maintainer-reported 94% PR rejection rate) keep queues tiny at the trade-off of public discoverability.
 3. **Commit tests only for costly invariants, and verify them independently:** Combine `orca`'s `"Tests are the exception"` + zero-checkout `pr-test-loc.yml`, `OpenHands`'s `verify-skill-isolation.yml` (protecting `.agents/skills/verify-*/`), `oh-my-openagent`'s uncommitted `.omo/evidence/` + `sha256sum`, and `cmux`'s `### Observed / Not run` disclosure.
-4. **Watch CI sprawl vs. team size:** Most small/mid-size repos sit cleanly around **8–30 YAML workflows**, whereas `1code` had `0` and `cmux` carries `231` (17 of its 20 stored Nov 25 commits by one maintainer touched CI/release automation). Large backed teams (`openclaw` 133, `orca` 67, `gemini-cli` 47) sustain more only with dedicated runner/cache engineering.
+4. **Watch CI sprawl vs. team size:** **15 of 36 entries** have **8–30 YAML workflows**. Counts range from 0 in the public `1code` mirror to 231 in `cmux`, where about 17 of 20 stored Nov 25 commit subjects concerned CI, runners, or release automation.
 5. **Keep `AGENTS.md` lean, incident-cited, and anti-slop:** Pair `openclaw`'s *"A new rule cites an incident"* + *"Choose good compromises"*, `paseo`'s `Doc voice` cliché ban, `cmux`'s `REVIEW.md`, `BMAD`'s *"Prefer deleting an instruction to hedging it"*, and `paperclip`'s `grep`-indexed `rules/*.mdc`.
 6. **Skill stacks organize workflow, not raw bug-fix rate:** `garrytan/gstack`'s own self-reported 100-task benchmark on Opus 5.5 found **58% (58/100) solved with `gstack` vs. 61.6% (61/99) without it**. The durable mechanical wins in Chunk 6 are `mattpocock/sandcastle`'s all-5-category `oxlint` + `lint-shrink.yml` bot, `mattpocock/skills`'s frontmatter YAML check + Codex/Claude invocation parity, `gstack`'s token-budget & egress-receipt tests, and `OpenSpec`'s CLI cold-start module guard.
 
@@ -43,6 +44,7 @@ Every assessment inspects the real repository via GitHub API (file trees, `AGENT
 ├── LICENSE                      # MIT License
 ├── README.md
 ├── RUBRIC.md
+├── CONTRIBUTING.md
 ├── scripts/
 │   ├── collect_chunk.py         # Reproducible GitHub API primary-source collector (whole repos)
 │   └── collect_path.py          # Path-scoped collector for monorepo subdirectories (e.g. cursor/plugins/pstack)

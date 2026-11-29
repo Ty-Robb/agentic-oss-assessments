@@ -1,6 +1,6 @@
 # Agentic OSS Engineering Playbook
 
-*Synthesized from primary-source GitHub API audits of **36 public agentic coding, orchestration, and skill-stack repositories** (**3,040,947 / ~3.04M combined GitHub stars** from the 35 standalone repos, snapshot date: **2026-11-25**; path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum). Independently audited and red-teamed by Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`) — see [`MULTI_MODEL_REVIEW.md`](MULTI_MODEL_REVIEW.md).*
+*Synthesized from primary-source GitHub API audits of **36 public agentic coding, orchestration, and skill-stack repositories** (**3,040,947 / ~3.04M combined GitHub stars** from the 35 standalone repos, snapshot date: **2026-11-25**; path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum). Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`) reviewed the initial 35 entries. The path-scoped assessment is documented in the [review addendum](MULTI_MODEL_REVIEW.md#addendum--repo-36-cursorpluginspstack-2026-11-26).*
 
 Every recommendation below is backed by real configuration files, YAML CI workflows, lint plugins, and commit histories captured under [`data/`](../data/).
 
@@ -26,7 +26,7 @@ Every recommendation below is backed by real configuration files, YAML CI workfl
    - `getpaseo/paseo` still captures the real bottleneck cleanly in `CONTRIBUTING.md`: *"I can prompt an agent to write code just as you can. The bottlenecks are choosing what to build, shaping it, verifying its behavior, and taking responsibility for its maintenance."*
 
 3. **Match CI workflow count to team size — avoid both zero PR CI and unstaffed CI factories.**
-   - Across our 36 repos, most lean high-signal codebases run **~8–30 YAML workflows** (`sandcastle`: 8, `paseo`: 12, `pi`: 16, `spec-kit`: 19, `opencode`: 21, `Paradev`: 22, `OpenHands`: 25, `t3code`: 29; `emdash` runs 6).
+   - **15 of the 36 entries** have **8–30 YAML workflows** (`sandcastle`: 8, `paseo`: 12, `pi`: 16, `spec-kit`: 19, `opencode`: 21, `Paradev`: 22, `OpenHands`: 25, `t3code`: 29; `emdash` runs 6).
    - **Under-gated (`0–1` workflows):** `1code` (0 public workflows; one-way mirror) stopped receiving pushes after 7 weeks. `slopus/happy` (1 workflow) explicitly bans adding Actions for cost reasons and works because a tight 2-person core pushes directly to `main`. `superpowers` (0 workflows) relies on an external CLI eval repo.
    - **Heavy CI stacks (`38–231` workflows):** Large multi-engineer or company-backed teams sustain heavier CI (`gstack`: 38, `gemini-cli`: 47, `orca`: 67 with 6 cache-warmup/runner workflows, `openclaw`: 133). At the extreme (`cmux`: **231** YAML workflows), **~17 of 20 stored Nov 25 commit subjects** (~85%; 19 of the 20 commits authored by `teamleaderleo` and 1 CI `pr-media` commit by `austinywang`) touched CI, runner pools, or release automation — a vivid operational snapshot rather than a multi-month org average.
 

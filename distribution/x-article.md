@@ -1,14 +1,14 @@
 # Stop Lecturing Agents in `AGENTS.md`. Make the Linter Reject Them.
 
-*Primary-source engineering teardown of **36 public AI coding, harness, orchestration, and skill-stack repositories** (**3,040,947 / ~3.04M combined stars** from the 35 standalone repos, snapshot **2026-11-25**; path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum), cross-checked by Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`).*
+*Primary-source engineering teardown of **36 public AI coding, harness, orchestration, and skill-stack entries**. The **3,040,947 combined stars** come from 35 standalone repos captured on **2026-11-25**. Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`) cross-checked those 35 entries before the path-scoped `cursor/plugins/pstack` assessment was added on 2026-11-26.*
 
-*Cohort: `t3code`, `stablyai/orca`, `openclaw`, `opencode`, `pi`, `codex`, `gemini-cli`, `OpenHands`, `cline`, `goose`, `paperclip`, `paseo`, `happy`, `cmux`, `Paradev`, `emdash`, `oh-my-openagent`, `beads`, `symphony`, `bolt.diy`, `claude-squad`, `costrict`, `1code`, `vibe-kanban`, `Roo-Code`, `mattpocock/skills`, `mattpocock/sandcastle`, `obra/superpowers`, `github/spec-kit`, `garrytan/gstack`, `Fission-AI/OpenSpec`, `gsd-build/get-shit-done`, `bmad-code-org/BMAD-METHOD`, `backnotprop/pstack`, and `michael-denyer/pstack-claude`.*
+*Cohort: `t3code`, `stablyai/orca`, `openclaw`, `opencode`, `pi`, `codex`, `gemini-cli`, `OpenHands`, `cline`, `goose`, `paperclip`, `paseo`, `happy`, `cmux`, `Paradev`, `emdash`, `oh-my-openagent`, `beads`, `symphony`, `bolt.diy`, `claude-squad`, `costrict`, `1code`, `vibe-kanban`, `Roo-Code`, `mattpocock/skills`, `mattpocock/sandcastle`, `obra/superpowers`, `github/spec-kit`, `garrytan/gstack`, `Fission-AI/OpenSpec`, `gsd-build/get-shit-done`, `bmad-code-org/BMAD-METHOD`, `backnotprop/pstack`, `michael-denyer/pstack-claude`, and `cursor/plugins/pstack` (path-scoped #36, stars excluded).*
 
 ---
 
 Most advice on running AI coding agents comes from toy demos or vendor blogs.
 
-I pulled primary-source GitHub API snapshots across **36 public agentic coding, orchestration, and skill-stack repositories** (**3.04M combined stars** from 35 standalone repos — 34 OSI open-source after adding MIT `cursor/plugins/pstack`, plus source-available `oh-my-openagent` and BSL-hybrid `cmux`; #36 is excluded from the star sum). I inspected their actual `AGENTS.md` and `CLAUDE.md` files, custom lint plugins, YAML CI workflows, `pnpm-workspace.yaml` locks, PR templates, and commit histories.
+I pulled GitHub API snapshots for **36 public entries** and inspected their `AGENTS.md` and `CLAUDE.md` files, custom lint plugins, YAML workflows, `pnpm-workspace.yaml` settings, PR templates, and commit histories. Of those entries, 34 are OSI open-source. `oh-my-openagent` is source-available, and `cmux` uses BSL for some server directories.
 
 Four of the 35 standalone repos have archived or begun sunsetting. Meanwhile, repos like `openclaw` (50 commits in 2.3 hrs), `stablyai/orca` (50 commits in 3.2 hrs), and `t3code` (50 commits in 7.0 hrs) are moving at extreme commit volume — and dealing with the real maintenance trade-offs that come with it (`orca`'s last 50 commits are 70% fix/revert with 9,918 open items).
 
@@ -77,8 +77,8 @@ Left alone, coding agents fail verification in two opposite ways: they pad PRs w
 
 Combining four repos resolves both:
 
-1. **Test selectively (`stablyai/orca`):** Opens `AGENTS.md` with **`"Tests are the exception."`** Prove behavior by running the real app/CLI; commit an automated test *only* where a silent regression is expensive (parsers/codecs, security boundaries, persistence/migrations, concurrency/state machines, cross-platform paths), and delete low-value UI/mock tests you touch. Backed by a zero-checkout **`pr-test-loc.yml`** workflow on free `ubuntu-slim` runners (fetching trusted scripts from `default_branch`) posting a test-vs-prod LoC table on every PR, a mandatory **`## Performance`** PR check (`"None, because ..."` allowed), and shadow-mode diff test selection (`unit-selection-evidence.yml`) against its 24-shard suite.
-2. **Keep grading independent (`OpenHands`):** `verify-skill-isolation.yml` fails CI if a PR modifies both production code and `.agents/skills/verify-*/` in the same PR; `stryker-diff.mjs` runs diff-scoped mutation testing on critical paths.
+1. **Test selectively (`stablyai/orca`).** Its `AGENTS.md` says **"Tests are the exception."** Prove behavior by running the real app or CLI. Commit automated tests for costly silent regressions such as parser, security, persistence, concurrency, or cross-platform failures. Delete low-value UI and mock tests you touch. The zero-checkout **`pr-test-loc.yml`** workflow uses free `ubuntu-slim` runners, fetches trusted scripts from `default_branch`, and posts a test-versus-production line count. Orca also requires a **`## Performance`** PR section (`"None, because ..."` allowed) and runs diff-based test selection in shadow mode (`unit-selection-evidence.yml`) against a 24-shard suite.
+2. **Keep grading independent (`OpenHands`):** `verify-skill-isolation.yml` fails CI if a PR changes both production code and `.agents/skills/verify-*/`. `stryker-diff.mjs` runs mutation testing on changed production TypeScript files.
 3. **Treat self-run QA as disclosure, not proof (`cmux`, `oh-my-openagent`, `beads`):** Require **`### Observed / Not run`** in PR bodies, keep local QA captures gitignored (`.omo/evidence/` + `sha256sum` + CI audit failing if tracked), verify filtered tests ran >0 subtests, and answer `NOT_ENOUGH_INFO` when evidence runs out.
 4. **Ban fragile source-grep tests (`gstack`, `gsd`):** `gstack`'s `test-value-bar` and `gsd`'s `lint-no-source-grep.cjs` reject tests that merely regex source strings instead of executing behavior.
 
@@ -86,7 +86,7 @@ Combining four repos resolves both:
 
 ## 5. Match CI Workflow Count to Team Size
 
-Across the 36 repos (counting exact `.yml`/`.yaml` files in `.github/workflows/`; `cursor/plugins/pstack` has 0 path-local workflows), most lean high-velocity teams cluster around **8–30 workflows**:
+**15 of the 36 entries** have **8–30 YAML workflows**. The count includes `.yml` and `.yaml` files under `.github/workflows/`. The path-scoped `cursor/plugins/pstack` entry has zero path-local workflows.
 
 *[Embed Image: `02-ci-goldilocks-zone.png`]*
 
@@ -100,9 +100,9 @@ The winning CI formula for a small/mid team:
 
 ---
 
-## 6. What 10 Agent Skill & Workflow Stacks Taught Us
+## 6. What 11 Agent Skill & Workflow Stacks Taught Us
 
-Auditing the 10 largest skill, spec, and sandbox repos (**1.17M stars**) turned up the most candid self-evaluation in the study.
+Chunk 6 covers 11 skill, spec, and sandbox entries. The 10 standalone repos account for **1.17M stars**. The path-scoped `cursor/plugins/pstack` assessment adds no stars to that total.
 
 **`garrytan/gstack` (142.6k★, 45.1 MB TS, 38 YAML workflows)** ran a 100-task GitHub bug/feature benchmark in its own `README.md` on Opus 5.5:
 - **58% (58/100) solved with `gstack`** vs. **61.6% (61/99, one unscored) without it** (and **29/60 in each arm** on security fixes).
@@ -112,7 +112,7 @@ That is one model and one vendor's benchmark — not proof for every skill stack
 
 - **`mattpocock/skills` (332.8k★):** Explicitly critiques heavy process-owning stacks (GSD, BMAD, Spec-Kit), organizes composable skills in a 5-bucket lifecycle, validates every `SKILL.md` with the installer's exact YAML parser, enforces **fresh context windows for subagent-dispatching skills** (Codex forks parent context by default), and sets **both** `disable-model-invocation: true` (Claude) and `agents/openai.yaml` `allow_implicit_invocation: false` (Codex).
 - **`gstack` (142.6k★):** `.tmpl` → `SKILL.md` codegen, **`catalog-budget.test.ts` (`2,292`-token cap)**, **`test/egress-receipt-wiring.test.ts`** (mandatory local receipt before outbound fetch), and `$150/wk`-capped pre-registered eval sweeps.
-- **`pstack` (Lauren Tan / `poteto` at Cursor; ports `backnotprop/pstack` & `michael-denyer/pstack-claude`):** `/create-formal-verification-skill` generating project-local TLA+ and Lean verification skills, plus `tools/forks.json` declared-fork tracking and prompt-injection hardening in `watch-pr`.
+- **`pstack` (Lauren Tan / `poteto` at Cursor):** Upstream `cursor/plugins/pstack` and its `backnotprop/pstack` mirror ship the TLA+ statechart corpus and `/create-formal-verification-skill`. Only the `michael-denyer/pstack-claude` port ships the Lean model and `PiScheduler.tla`. That port also tracks declared forks in `tools/forks.json` and hardens `watch-pr` against prompt injection.
 - **`github/spec-kit` (151.4k★, 19 YAML workflows):** Pioneers firewall-sandboxed **GitHub Agentic Workflows (`gh-aw`)** compiled `.md` → `.lock.yml`.
 - **`Fission-AI/OpenSpec` (75.7k★, 4 YAML workflows):** Enforces CLI cold-start module budgets (`startup-modules.test.ts`) and npm OIDC trusted publishing.
 
