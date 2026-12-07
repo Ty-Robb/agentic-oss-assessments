@@ -1,6 +1,6 @@
 # Assessment Rubric
 
-Each entry uses the same **5 axes**. [The repository collector](scripts/collect_chunk.py) captured the 35 standalone repos on 2026-11-25. [The path collector](scripts/collect_path.py) captured `cursor/plugins/pstack` on 2026-11-26.
+Each entry uses the same **5 axes**. [The repository collector](scripts/collect_chunk.py) captured the 35 standalone repos on 2026-11-25. [The path collector](scripts/collect_path.py) captured `cursor/plugins/pstack` on 2026-11-26. A monthly refresh on 2026-12-07 re-ran both collectors for all 36 entries and re-assessed the 10 whose evidence changed; each of those assessments has a dated "Monthly refresh" note.
 
 ## 1. Agent Instruction & Docs Hygiene
 - Presence, size (lines / bytes), and structure of `AGENTS.md`, `CLAUDE.md`, `.agents/skills/`, `.claude/`, `.cursor/rules/`.

@@ -4,29 +4,29 @@
     "description": "The open source coding agent.",
     "homepage": "https://opencode.ai",
     "license": "MIT",
-    "stars": 229098,
-    "forks": 31187,
-    "open_issues": 4172,
+    "stars": 231474,
+    "forks": 31653,
+    "open_issues": 4254,
     "archived": false,
     "created_at": "2025-04-30T20:08:00Z",
-    "pushed_at": "2026-11-25T13:18:12Z",
+    "pushed_at": "2026-12-07T06:50:05Z",
     "default_branch": "dev",
     "topics": []
   },
   "languages": {
-    "TypeScript": 63243922,
-    "Rust": 11838111,
-    "MDX": 7464556,
-    "CSS": 2184626,
-    "Luau": 202367,
-    "JavaScript": 81506,
-    "Shell": 46348,
-    "Nix": 14202,
-    "HTML": 12282,
-    "NSIS": 9397,
+    "TypeScript": 67849019,
+    "MDX": 24605682,
+    "Rust": 12856820,
+    "CSS": 2223564,
+    "JavaScript": 101848,
+    "Shell": 46507,
+    "Python": 23938,
+    "Nix": 14217,
+    "HTML": 12278,
+    "NSIS": 10210,
     "PowerShell": 6681,
-    "Python": 3642,
-    "Dockerfile": 533
+    "Dockerfile": 525,
+    "Luau": 126
   },
   "structure": {
     "root": [
@@ -89,8 +89,10 @@
       "turbo.json"
     ],
     "workflows": [
+      "backfill-blockmaps.yml",
       "bot-nix-hashes.yml",
       "check-bot-scope.yml",
+      "check-cli-rs.yml",
       "check-docs.yml",
       "check-nix.yml",
       "check-process-daemon.yml",
@@ -101,6 +103,7 @@
       "deploy-update.yml",
       "deploy.yml",
       "nightly-beta.yml",
+      "release-cli-rs.yml",
       "release-process-daemon.yml",
       "release.yml",
       "triage-close-issues.yml",
@@ -122,10 +125,10 @@
   "key_files": {
     "AGENTS.md": {
       "path": "AGENTS.md",
-      "size_bytes": 18219,
-      "line_count": 221,
+      "size_bytes": 19591,
+      "line_count": 230,
       "truncated": true,
-      "excerpt": "- After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit generated client files directly.\n- Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk` composes Client, Core, and Server.\n- This repository does not use Changesets. Do not add `.changeset` files; follow the existing release workflow instead.\n- The default branch is `dev`. Base branches and worktrees on `origin/dev`, target PRs at `dev`, and diff against `origin/dev` unless told otherwise.\n\n## Live TUI Testing\n\n- Run `bun run dev:live` from a development worktree to test its TUI against the currently elected `opencode` background server and live sessions.\n- Pass a directory after the script when needed, for example `bun run dev:live /path/to/project`.\n- The script discovers the server with `opencode service status`, injects its private local credential from `opencode service get password`, and uses the `dev` TUI storage channel so tabs and other client-local state match the installed client.\n- Prefer `dev:live` over plain `bun run dev` for this workflow. An implicit managed-service connection may replace the live server when the worktree client version differs; explicit `--server` warns and continues without replacing it.\n\n## Live Desktop Diagnostics\n\n- When attaching Playwright to a running desktop app, use `chromium.connectOverCDP(endpoint, { noDefaults: true })`.\n- Without `noDefaults`, Playwright applies light-mode media emulation during attachment. An app following the system theme then flashes light until the connection closes. The option also preserves the existing focus and other media preferences.\n- Do not emulate a color scheme or reduced-motion preference on the user's live window unless explicitly requested; use an isolated test context for those scenarios.\n\n## TUI Stories\n\n- When a user asks for a TUI story, add a fixture-driven story under `packages/tui/src/feature-plugins/system/storybook` and register it in `index.tsx`.\n- Render the real production component rather than a visual copy. Keep submissions and other side effects local to the story so it is safe to explore repeatedly.\n- Expose the meaningful state dimensions through story keybindings and list them in `StoryFooter`; include a reset command when combinations can leave the fixture in a confusing state.\n- Run a specific story with `OPENCODE_STORY=<story-id> bun run dev:live` from the development worktree, and exercise narrow and wide terminal sizes when layout is relevant.\n\n## TUI Theme Tokens\n\n- Choose theme tokens by semantic role, not by their current color. Do not use raw `theme.hue` values or borrow an unrelated semantic token to achieve a preferred appearance.\n- Use `text.feedback` and `background.feedback` only for outcome or status feedback such as errors, warnings, success messages, and informational messages. Use `formfield` states for form-control text, ordinals, and selection markers, and `action` states for actions.\n- If the theme does not expose a token for the required semantic role, extend the theme schema, defaults, resolution, and types with that role before using it in a component. Do not repurpose the nearest-looking existing token.\n- When changing the public theme token surface, verify the built-in light and dark defaults and the custom-theme fallback path in addition to the affected TUI component.\n\n## Branch Names\n\nUse a short branch name of at most three words, separated by hyphens. Do not use slashes or type prefixes such as `feat/` or `fix/`.\n\nExamples: `session-recovery`, `fix-scroll-state`, `regenerate-sdk`.\n\n## Commits and PR Titles\n\nUse conventional commit-style messages and PR titles: `type(scope): summary`.\n\nValid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes are optional; use the affected package or area when helpful, e.g. `core`, `opencode`, `tui`, `app`, `desktop`, `sdk`, or `plugin`.\n\nExamples: `fix(tui): simplify thinking toggle styling`, `docs: update contributing guide`, `chore(sdk): regenerate types`.\n\n## Style Guide\n\n### General Principles\n\n- Keep things in one function unless composable or reusable\n- Validate unknown values once at the boundary that owns them. Pass typed values inward instead of repeating `typeof value === \"object\"` and property-existence checks. Do not defensively revalidate values already guaranteed by a schema, constructor, or internal type.\n- Do not extract single-use helpers preemptively. Inline the logic at the call site unless the helper is reused, hides a genuinely complex boundary, or has a clear independent name that improves the caller.\n- Before adding complexity for a speculative or vanishingly unlikely race or security edge case, explain the concrete failure mode, likelihood, and complexity cost to the user and get their buy-in. Do not silently expand scope for theoretical robustness.\n- Avoid `try`/`catch` where possible\n- Avoid using the `any` type\n- Use Bun APIs when possible, like `Bun.file()`\n- Rely on type inference when possible; avoid explicit type annotations or interfaces unless necessary for exports or clarity\n- Prefer functional array methods (flatMap, filter, map) over for loops; use type guards on filter to maintain type inference downstream\n- In `src/config`, follow the existing self-export pattern at the top of the file (for example `export * as ConfigAgent from \"./agent.js\"`) when adding a new config module.\n- In Effect generators, bind services to named variables before calling methods. Do not use nested service yields such as `yield* (yield* Foo.Service).bar()`.\n\nReduce total variable count by inlining when a value is only used once.\n\n```ts\n// Good\nconst journal = await Bun.file(path.join(dir, \"journal.json\")).json()\n\n// Bad\nconst journalPath = path.join(dir, \"journal.json\")\nconst journal = await Bun.file(journalPath).json()\n```\n\n### Destructuring\n\nAvoid unnecessary destructuring. Use dot notation to preserve context.\n\n```ts\n// Good\nobj.a\nobj.b\n\n// Bad\nconst { a, b } = obj\n```\n\n### Imports\n\n- Never alias imports. Do not use `import { foo as bar } from \"...\"` or renamed imports like `resolve as pathResolve`.\n- Never use type-position `import(\"...\")` references such as `Schema.declare<import(\"@opencode/plugin/effect/plugin\").Plugin[\"effect\"]>`. Only when two imports genuinely collide on a name and no other option exists, an aliased type import (`import type { Plugin as PluginDefinition } from \"...\"`) is permitted as a last resort \u2014 still strongly preferred not to.\n- Never use star imports. Do not use `import * as Foo from \"...\"` or `import type * as Foo from \"...\"`.\n- If a namespace-style value is needed, import the module's own exported namespace by name, for example `import { Project } from \"@opencode/core/project\"`, then reference `Project.ID`.\n- Prefer dynamic imports for heavy modules that are only needed in selected code paths, especially in startup-sensitive entrypoints. Destructure dynamic import bindings near the top of the narrowest scope that needs them so they read like normal imports. Avoid inline chains such as `await import(\"./module\").then((mod) => mod.value())` or `(await import(\"./module\")).value()`. Keep branch-specific imports inside the branch that needs them to preserve lazy loading.\n\n### Variables\n\nPrefer `const` over `let`. Use ternaries or early returns instead of reassignment.\n\n```ts\n// Good\nconst foo = condition ? 1 : 2\n\n// Bad\nlet foo\nif (condition) foo = 1\nelse foo = 2\n```\n\n### Control Flow\n\nAvoid `else` statements. Prefer early returns.\n\n```ts\n// Good\nfunction foo() {\n  if (condition) return 1\n  return 2\n}\n\n// Bad\nfunction foo() {\n  if (condition) return 1\n  else return 2\n}\n```\n\n### Complex Logic\n\nWhen a function has several validation branches or supporting details, make the main function read as the happy path and move supporting details into small helpers below it.\n\n```ts\n// Good\nexport function loadThing(input: unknown) {\n  const config = requireConfig(input)\n  const metadata = readMetadata(input)\n  return createThing({ config, metadata })\n}\n\nfunction requireConfig(input: unknown) {\n  ...\n}\n```\n\n- Keep helpers close to the code they support, below the main export when that improves readability.\n- Do not over-abstract simple expressions into many single-use helpers; extract only when it names a real concept like `requireConfig` or `readMetadata`.\n- Do not return `Effect` from helpers unless they actually perform effectful work. Synchronous parsing, validation, and option building should stay synchronous.\n- Prefer Effect schema helpers such as `Schema.UnknownFromJsonString` and `Schema.decodeUnknownOption` over manual `JSON.parse` wrapped in `Effect.try` when parsing untrusted JSON strings.\n- Add comments for non-obvious constraints and surprising behavior, not for obvious assignments or control flow.\n\n### Schema Definitions (Drizzle)\n\nUse snake_case for field names so column names don't need to be redefined as strings.\n\n```ts\n// Good\nconst table = sqliteTable(\"session\", {\n  id: text().primaryKey(),\n  project_id: text().notNull(),\n  created_at: integer().notNull(),\n})\n\n// Bad\nconst table = sqliteTable(\"session\", {\n  id: text(\"id\").primaryKey(),\n  projectID: text(\"project_id\").notNull(),\n  createdAt: integer(\"created_at\").notNull(),\n})\n```\n\n### Experimental API\n\n- An experimental endpoint lives at `/api/experimental/<group>/...`, its OpenAPI identifier is `experimental.<group>.<method>`, and it lands in the SDK as `client.experimental.<group>.<method>`. Its description says \"Experimental: may change without compatibility guarantees.\"\n- `packages/protocol/test/experimental-identifiers.test.ts` enforces the path and identifier match in both directions; the SDK namespace follows from the path.\n- An experimental field or parameter on a stable endpoint goes under an `experimental` key (`experimental.<name>`), the same way config does (`config.experimental.*`).\n- New endpoints and new default behaviors start experimental.\n- To graduate one, move the route out of `/api/experimental`, drop the `experimental.` prefix, and note it in `CHANGELOG.md`.\n- Experimental HTTP routes change without aliases: rename or remove the route, then update the callers.\n- A breaking move of shipped SDK or plugin API (including moving it under `experimental`) keeps the old path and type names as deprecated aliases of the new ones until the next minor, each marked `@deprecated` with the replacement and \"Removed in the next minor\". Generated SDK moves get them from the codegen (`compile(..., { aliases: true })` in `packages/client/script/generate.ts`), not by hand.\n- Experimental plugin hooks are named `experimental.*` (`experimental.ws.handshake`).\n\n### Feature Flags\n\n- When you open a PR, decide whether the change needs a flag: new user-visible behavior, risky core changes, and anything not ready to release get one; fixes, refactors, docs and tests do not.\n- Gate risky behavior, or behavior that lands over several PRs, with a key and a description in `packages/schema/src/config/flag.ts`, and read it with `Flag.enabled(\"<key>\")` from `@opencode/core/flag`.\n- Flags default to on in local and dev builds and off in releases, except `optInOnly` flags (such as `todo`), which require an explicit `OPENCODE_FLAGS=<key>` or `experimental.<key>: true` in every build.\n- Say in the PR body which flag guards the change. The reserved switches `OPENCODE_FLAGS=all` and `experimental.all_flags: true` skip opt-in-only flags; use `all,-<key>` or `experimental.<key>: false` to opt out within the respective source.\n- Ship a feature by deleting its flag and the checks that read it.\n\n## Testing\n\n- Avoid mocks as much as possible, you shouldn't be using globalThis.\\* at all unless it's the only option.\n- Test actual implementation, do not duplicate logic into tests\n- Tests cannot run from repo root (guard: `do-not-run-tests-from-root`); run from package directories such as `packages/core`.\n- Before writing or changing tests, read the matching skill in `.opencode/skills`: `unit-tests` (bun test), `tui-tests` (OpenTUI renderer tests), `app-e2e-tests` (Playwright in `packages/app/e2e`) or `component-tests` (Playwright on stories, `packages/stories`). They cover what has made tests slow or flaky in CI.\n\n## Checks\n\n- Run `bun run check` from the repository root as the canonical full lint and type-check verification.\n- During focused iteration, run `bun typecheck` from the affected package directory (for example, `packages/core`). Never run `tsc` directly.\n- Local `typecheck` scripts use `bun check`. CI and package publishing run `typecheck:tsc`, which uses the official TypeScript compiler (`@typescript/native`). When the two disagree, `tsc` is the source of truth; reproduce with `bun run typecheck:tsc` from the package directory.\n- `bun check` aims to match TypeScript 7.1, not the `7.0.2` that `process.versions.typescript` reports (oven-sh/bun#46536). When `bun check` and `tsc` from the pinned `@typescript/native` report different errors, file a minimal, dependency-free repro at https://github.com/oven-sh/bun/issues, with the output of both. `bun check` writes no declaration files, so declaration-emit errors such as TS5088 or TS2883 are expected to appear only in `tsc`; do not report those.\n\n## Plugin Loading\n\n- Plugins load asynchronously. Server handlers never wait for them (`Plugin.awaitActivation`), never retry until something appears, and never turn slow plugins into a timeout or 503. This applies to reads and to actions such as `generate.*`, `rpc.call`, `vcs.init` and `websearch.query`.\n- The server answers with what is loaded now: lists may be empty or partial on a cold Location, and an action whose model, provider or RPC hasn't loaded yet fails with not-found. That is expected, not a bug to fix on the server.\n- Clients are responsible for making sure what they need is loaded before they call. Long-lived clients refresh on the matching `*.updated` event (`model.updated`, `agent.updated`, `skill.updated`, `integration.updated`, `plugin.updated`, ...). One-shot clients (CLI commands, ACP, SDK callers) wait on their side, for example by polling `plugin.list` or the entry they need. See `packages/cli/src/services/plugin-startup.ts`.\n- Running the hooks that are registered and waiting for their result is fine (for example `hooks.trigger(\"session\", \"http.request\", ...)`). What is not allowed is waiting for plugins to load first: if the plugin that adds a hook hasn't loaded yet, the call runs without that hook.\n\n## Session Core\n\n- Keep durable events minimal: record irreducible new facts and do not repeat state derivable by folding the ordered aggregate history. Enrich projections and read models with previous or derived state when consumers need self-contained views.\n- Keep durable prompt admission separate from model execution. `Session.prompt(...)` publishes `session.inbox.enqueued`, whose projection inserts one durable `session_inbox` row, before scheduling advisory `SessionExecution.wake(sessionID)` unless `resume: false` requests admit-only behavior. Delivery publishes `session.inbox.delivered`; its projection consumes the inbox row and inserts the visible message in the same transaction. `session_inbox` stores only unconsumed work.\n- Reusing a Session ID adopts the existing Session. Reusing a user or synthetic inbox item ID is idempotent when Session and type match: the first admission wins and the retried payload, metadata, and delivery mode are ignored, whether the item is still pending or already delivered (reconciled from the projected message without retained enqueue history). Cross-Session or cross-type reuse fails. Control items keep their operation-specific conflict behavior.\n- Keep `SessionExecution` process-global and Session-ID based. Its local implementation owns the process-local Session coordinator and discovers placement through `SessionStore` plus `LocationSer"
+      "excerpt": "- After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit generated client files directly.\n- Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk` composes Client, Core, and Server.\n- This repository does not use Changesets. Do not add `.changeset` files; follow the existing release workflow instead.\n- The default branch is `dev`. Base branches and worktrees on `origin/dev`, target PRs at `dev`, and diff against `origin/dev` unless told otherwise.\n\n## Live TUI Testing\n\n- Run `bun run dev:live` from a development worktree to test its TUI against the currently elected `opencode` background server and live sessions.\n- Pass a directory after the script when needed, for example `bun run dev:live /path/to/project`.\n- The script discovers the server with `opencode service status`, injects its private local credential from `opencode service get password`, and uses the `dev` TUI storage channel so tabs and other client-local state match the installed client.\n- Prefer `dev:live` over plain `bun run dev` for this workflow. An implicit managed-service connection may replace the live server when the worktree client version differs; explicit `--server` warns and continues without replacing it.\n\n## Live Desktop Diagnostics\n\n- When attaching Playwright to a running desktop app, use `chromium.connectOverCDP(endpoint, { noDefaults: true })`.\n- Without `noDefaults`, Playwright applies light-mode media emulation during attachment. An app following the system theme then flashes light until the connection closes. The option also preserves the existing focus and other media preferences.\n- Do not emulate a color scheme or reduced-motion preference on the user's live window unless explicitly requested; use an isolated test context for those scenarios.\n\n## TUI Stories\n\n- When a user asks for a TUI story, add a fixture-driven story under `packages/tui/src/feature-plugins/system/storybook` and register it in `index.tsx`.\n- Render the real production component rather than a visual copy. Keep submissions and other side effects local to the story so it is safe to explore repeatedly.\n- Expose the meaningful state dimensions through story keybindings and list them in `StoryFooter`; include a reset command when combinations can leave the fixture in a confusing state.\n- Run a specific story with `OPENCODE_STORY=<story-id> bun run dev:live` from the development worktree, and exercise narrow and wide terminal sizes when layout is relevant.\n\n## TUI Theme Tokens\n\n- Choose theme tokens by semantic role, not by their current color. Do not use raw `theme.hue` values or borrow an unrelated semantic token to achieve a preferred appearance.\n- Use `text.feedback` and `background.feedback` only for outcome or status feedback such as errors, warnings, success messages, and informational messages. Use `formfield` states for form-control text, ordinals, and selection markers, and `action` states for actions.\n- If the theme does not expose a token for the required semantic role, extend the theme schema, defaults, resolution, and types with that role before using it in a component. Do not repurpose the nearest-looking existing token.\n- When changing the public theme token surface, verify the built-in light and dark defaults and the custom-theme fallback path in addition to the affected TUI component.\n\n## Branch Names\n\nUse a short branch name of at most three words, separated by hyphens. Do not use slashes or type prefixes such as `feat/` or `fix/`.\n\nExamples: `session-recovery`, `fix-scroll-state`, `regenerate-sdk`.\n\n## Commits and PR Titles\n\nUse conventional commit-style messages and PR titles: `type(scope): summary`.\n\nValid types are `feat`, `fix`, `docs`, `chore`, `refactor`, and `test`. Scopes are optional and must be a single `[a-zA-Z0-9-]+` package or area name (for example `core`, `opencode`, `tui`, `app`, `desktop`, `sdk`, or `plugin`). Do not use comma-separated or multi-package scopes such as `feat(app,desktop):` \u2014 pick the primary package or omit the scope.\n\nExamples: `fix(tui): simplify thinking toggle styling`, `docs: update contributing guide`, `chore(sdk): regenerate types`.\n\n## Pull Requests\n\n- Before opening or updating a PR, load the `pull-request` skill in `.opencode/skills/pull-request`.\n- Always use `.github/pull_request_template.md` verbatim, keeping all five required `###` headings (`### Issue for this PR`, `### Type of change`, `### What does this PR do?`, `### How did you verify your code works?`, `### Checklist`), checking at least one `Type of change` box and both `Checklist` boxes. Keep the write-up brief.\n- `fix`, `chore`, and `test` PRs must reference an existing issue (`Closes #<number>` or `Fixes #<number>`) under `### Issue for this PR`; `feat`, `docs`, and `refactor` PRs are exempt.\n- Keep each PR focused on one logical change. Split large or multi-feature diffs before opening; review automation closes oversized multi-feature PRs.\n- For UI changes, include before/after screenshots or a short recording when practical.\n\n## Style Guide\n\n### General Principles\n\n- Keep things in one function unless composable or reusable\n- Validate unknown values once at the boundary that owns them. Pass typed values inward instead of repeating `typeof value === \"object\"` and property-existence checks. Do not defensively revalidate values already guaranteed by a schema, constructor, or internal type.\n- Do not extract single-use helpers preemptively. Inline the logic at the call site unless the helper is reused, hides a genuinely complex boundary, or has a clear independent name that improves the caller.\n- Before adding complexity for a speculative or vanishingly unlikely race or security edge case, explain the concrete failure mode, likelihood, and complexity cost to the user and get their buy-in. Do not silently expand scope for theoretical robustness.\n- Avoid `try`/`catch` where possible\n- Avoid using the `any` type\n- Use Bun APIs when possible, like `Bun.file()`\n- Rely on type inference when possible; avoid explicit type annotations or interfaces unless necessary for exports or clarity\n- Prefer functional array methods (flatMap, filter, map) over for loops; use type guards on filter to maintain type inference downstream\n- In `src/config`, follow the existing self-export pattern at the top of the file (for example `export * as ConfigAgent from \"./agent.js\"`) when adding a new config module.\n- In Effect generators, bind services to named variables before calling methods. Do not use nested service yields such as `yield* (yield* Foo.Service).bar()`.\n\nReduce total variable count by inlining when a value is only used once.\n\n```ts\n// Good\nconst journal = await Bun.file(path.join(dir, \"journal.json\")).json()\n\n// Bad\nconst journalPath = path.join(dir, \"journal.json\")\nconst journal = await Bun.file(journalPath).json()\n```\n\n### Destructuring\n\nAvoid unnecessary destructuring. Use dot notation to preserve context.\n\n```ts\n// Good\nobj.a\nobj.b\n\n// Bad\nconst { a, b } = obj\n```\n\n### Imports\n\n- Never alias imports. Do not use `import { foo as bar } from \"...\"` or renamed imports like `resolve as pathResolve`.\n- Never use type-position `import(\"...\")` references such as `Schema.declare<import(\"@opencode/plugin/effect/plugin\").Plugin[\"effect\"]>`. Only when two imports genuinely collide on a name and no other option exists, an aliased type import (`import type { Plugin as PluginDefinition } from \"...\"`) is permitted as a last resort \u2014 still strongly preferred not to.\n- Never use star imports. Do not use `import * as Foo from \"...\"` or `import type * as Foo from \"...\"`.\n- If a namespace-style value is needed, import the module's own exported namespace by name, for example `import { Project } from \"@opencode/core/project\"`, then reference `Project.ID`.\n- Prefer dynamic imports for heavy modules that are only needed in selected code paths, especially in startup-sensitive entrypoints. Destructure dynamic import bindings near the top of the narrowest scope that needs them so they read like normal imports. Avoid inline chains such as `await import(\"./module\").then((mod) => mod.value())` or `(await import(\"./module\")).value()`. Keep branch-specific imports inside the branch that needs them to preserve lazy loading.\n\n### Variables\n\nPrefer `const` over `let`. Use ternaries or early returns instead of reassignment.\n\n```ts\n// Good\nconst foo = condition ? 1 : 2\n\n// Bad\nlet foo\nif (condition) foo = 1\nelse foo = 2\n```\n\n### Control Flow\n\nAvoid `else` statements. Prefer early returns.\n\n```ts\n// Good\nfunction foo() {\n  if (condition) return 1\n  return 2\n}\n\n// Bad\nfunction foo() {\n  if (condition) return 1\n  else return 2\n}\n```\n\n### Complex Logic\n\nWhen a function has several validation branches or supporting details, make the main function read as the happy path and move supporting details into small helpers below it.\n\n```ts\n// Good\nexport function loadThing(input: unknown) {\n  const config = requireConfig(input)\n  const metadata = readMetadata(input)\n  return createThing({ config, metadata })\n}\n\nfunction requireConfig(input: unknown) {\n  ...\n}\n```\n\n- Keep helpers close to the code they support, below the main export when that improves readability.\n- Do not over-abstract simple expressions into many single-use helpers; extract only when it names a real concept like `requireConfig` or `readMetadata`.\n- Do not return `Effect` from helpers unless they actually perform effectful work. Synchronous parsing, validation, and option building should stay synchronous.\n- Prefer Effect schema helpers such as `Schema.UnknownFromJsonString` and `Schema.decodeUnknownOption` over manual `JSON.parse` wrapped in `Effect.try` when parsing untrusted JSON strings.\n- Add comments for non-obvious constraints and surprising behavior, not for obvious assignments or control flow.\n\n### Schema Definitions (Drizzle)\n\nUse snake_case for field names so column names don't need to be redefined as strings.\n\n```ts\n// Good\nconst table = sqliteTable(\"session\", {\n  id: text().primaryKey(),\n  project_id: text().notNull(),\n  created_at: integer().notNull(),\n})\n\n// Bad\nconst table = sqliteTable(\"session\", {\n  id: text(\"id\").primaryKey(),\n  projectID: text(\"project_id\").notNull(),\n  createdAt: integer(\"created_at\").notNull(),\n})\n```\n\n### Experimental API\n\n- An experimental endpoint lives at `/api/experimental/<group>/...`, its OpenAPI identifier is `experimental.<group>.<method>`, and it lands in the SDK as `client.experimental.<group>.<method>`. Its description says \"Experimental: may change without compatibility guarantees.\"\n- `packages/protocol/test/experimental-identifiers.test.ts` enforces the path and identifier match in both directions; the SDK namespace follows from the path.\n- An experimental field or parameter on a stable endpoint goes under an `experimental` key (`experimental.<name>`), the same way config does (`config.experimental.*`).\n- New endpoints and new default behaviors start experimental.\n- To graduate one, move the route out of `/api/experimental`, drop the `experimental.` prefix, and note it in `CHANGELOG.md`.\n- Experimental HTTP routes change without aliases: rename or remove the route, then update the callers.\n- A breaking move of shipped SDK or plugin API (including moving it under `experimental`) keeps the old path and type names as deprecated aliases of the new ones until the next minor, each marked `@deprecated` with the replacement and \"Removed in the next minor\". Generated SDK moves get them from the codegen (`compile(..., { aliases: true })` in `packages/client/script/generate.ts`), not by hand.\n- Experimental plugin hooks are named `experimental.*` (`experimental.ws.handshake`).\n\n### Feature Flags\n\n- When you open a PR, decide whether the change needs a flag: new user-visible behavior, risky core changes, and anything not ready to release get one; fixes, refactors, docs and tests do not.\n- Gate risky behavior, or behavior that lands over several PRs, with a key and a description in `packages/schema/src/config/flag.ts`, and read it with `Flag.enabled(\"<key>\")` from `@opencode/core/flag`.\n- Flags default to on in local and dev builds and off in releases, except `optInOnly` flags (such as `todo`), which require an explicit `OPENCODE_FLAGS=<key>` or `experimental.<key>: true` in every build.\n- Say in the PR body which flag guards the change. The reserved switches `OPENCODE_FLAGS=all` and `experimental.all_flags: true` skip opt-in-only flags; use `all,-<key>` or `experimental.<key>: false` to opt out within the respective source.\n- Ship a feature by deleting its flag and the checks that read it.\n\n## Testing\n\n- Avoid mocks as much as possible, you shouldn't be using globalThis.\\* at all unless it's the only option.\n- Test actual implementation, do not duplicate logic into tests\n- Tests cannot run from repo root (guard: `do-not-run-tests-from-root`); run from package directories such as `packages/core`.\n- Before writing or changing tests, read the matching skill in `.opencode/skills`: `unit-tests` (bun test), `tui-tests` (OpenTUI renderer tests), `app-e2e-tests` (Playwright in `packages/app/e2e`) or `component-tests` (Playwright on Lab pages, `packages/lab`). They cover what has made tests slow or flaky in CI.\n\n## Checks\n\n- Run `bun run check` from the repository root as the canonical full lint and type-check verification.\n- When changing files in GUI packages (`packages/app`, `packages/desktop`, `packages/gui-plugins`, `packages/plugin/src/gui`, `packages/ui`, `packages/session-ui`), also run `bun run lint:changed`. `bun run check` does not run it, while CI's `typecheck` job runs `bun run lint:changed HEAD^1` and fails on warn-level `anti-slop` oxlint diagnostics.\n- During focused iteration, run `bun typecheck` from the affected package directory (for example, `packages/core`). Never run `tsc` directly.\n- Local `typecheck` scripts use `bun check`. CI and package publishing run `typecheck:tsc`, which uses the official TypeScript compiler (`@typescript/native`). When the two disagree, `tsc` is the source of truth; reproduce with `bun run typecheck:tsc` from the package directory.\n- `bun check` aims to match TypeScript 7.1, not the `7.0.2` that `process.versions.typescript` reports (oven-sh/bun#46536). When `bun check` and `tsc` from the pinned `@typescript/native` report different errors, file a minimal, dependency-free repro at https://github.com/oven-sh/bun/issues, with the output of both. `bun check` writes no declaration files, so declaration-emit errors such as TS5088 or TS2883 are expected to appear only in `tsc`; do not report those.\n\n## Plugin Loading\n\n- Plugins load asynchronously. Server handlers never wait for them (`Plugin.awaitActivation`), never retry until something appears, and never turn slow plugins into a timeout or 503. This applies to reads and to actions such as `generate.*`, `rpc.call`, `vcs.init` and `websearch.query`.\n- The server answers with what is loaded now: lists may be empty or partial on a cold Location, and an action whose model, provider or RPC hasn't loaded yet fails with not-found. That is expected, not a bug to fix on the server.\n- Clients are responsible for making sure what they need is loaded before they call. Long-lived clients refresh on the matching `*.updated` event (`model.updated`, `agent.updated`, `skill.updated`, `integration.updated`, `plugin.updated`, ...). One-shot clients (CLI commands, ACP, SDK callers) wait on their side, for example by polling `plugin.list` or the entry they need. See `packages/cli/src/services/plugin-startup.ts`.\n- Running the hooks that are registered and waiting for their result is fine (for example `hooks.trigger(\"session\", \"http.request\", ...)`). What is not allowed is waiting for plugins to load first: if the plugin that adds a hook hasn't loaded yet, the call runs without that hook.\n\n## Session Core\n\n- Keep dur"
     },
     "CONTRIBUTING.md": {
       "path": "CONTRIBUTING.md",
@@ -143,10 +146,10 @@
     },
     "package.json": {
       "path": "package.json",
-      "size_bytes": 7395,
-      "line_count": 180,
+      "size_bytes": 7517,
+      "line_count": 183,
       "truncated": true,
-      "excerpt": "{\n  \"$schema\": \"https://json.schemastore.org/package.json\",\n  \"name\": \"opencode\",\n  \"description\": \"AI-powered development tool\",\n  \"version\": \"2.4.1\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"packageManager\": \"bun@1.4.4\",\n  \"scripts\": {\n    \"dev\": \"bun run --cwd packages/cli src/index.ts\",\n    \"dev:live\": \"sh -c 'OPENCODE_TUI_CHANNEL=dev OPENCODE_PASSWORD=\\\"$(opencode service get password)\\\" exec bun run dev \\\"$@\\\" --server \\\"$(opencode service status)\\\"' --\",\n    \"dev:vite\": \"bun run --cwd packages/cli --conditions=browser dev/vite.ts\",\n    \"dev:vite:live\": \"sh -c 'OPENCODE_TUI_CHANNEL=dev OPENCODE_PASSWORD=\\\"$(opencode service get password)\\\" exec bun run dev:vite \\\"$@\\\" --server \\\"$(opencode service status)\\\"' --\",\n    \"dev:desktop\": \"bun --cwd packages/desktop dev\",\n    \"dev:web\": \"bun --cwd packages/app dev\",\n    \"dev:site\": \"bun run --cwd services/site dev\",\n    \"lint\": \"oxlint && ast-grep scan -c script/ast-grep/gui-plugins/sgconfig.yml && ast-grep scan --rule script/ast-grep/dialog-size.yml packages && bun script/sdk-docs.ts && bun script/check-greys.ts\",\n    \"lint:changed\": \"bun script/lint-changed.ts\",\n    \"lint:effect-patterns\": \"ast-grep scan -c script/ast-grep/sgconfig.yml packages/util/src packages/core/src packages/server/src packages/protocol/src packages/cli/src\",\n    \"lint:effect-simplifications\": \"ast-grep scan -c script/ast-grep/effect-simplifications/sgconfig.yml --off=unused-suppression packages\",\n    \"test:lint-rules\": \"ast-grep test -c script/ast-grep/sgconfig.yml\",\n    \"test:effect-simplification-rules\": \"ast-grep test -c script/ast-grep/effect-simplifications/sgconfig.yml\",\n    \"typecheck\": \"bun turbo typecheck --concurrency=3\",\n    \"typecheck:tsc\": \"bun turbo typecheck:tsc --concurrency=3\",\n    \"check\": \"bun run lint && bun run typecheck\",\n    \"typecheck:profile\": \"bun script/profile-typecheck.ts\",\n    \"typecheck:profile:packages\": \"bun script/profile-typecheck-packages.ts\",\n    \"pack\": \"bun run script/pack.ts\",\n    \"upgrade-opentui\": \"bun run script/upgrade-opentui.ts\",\n    \"postinstall\": \"bun run --cwd packages/core fix-node-pty\",\n    \"prepare\": \"husky\",\n    \"random\": \"echo 'Random script'\",\n    \"sso\": \"aws sso login --sso-session=opencode --no-browser\",\n    \"test\": \"echo 'do not run tests from root' && exit 1\"\n  },\n  \"workspaces\": {\n    \"packages\": [\n      \"packages/*\",\n      \"packages/plugins/*\",\n      \"services/*\",\n      \"packages/data/*\"\n    ],\n    \"catalog\": {\n      \"@effect/opentelemetry\": \"4.1.0\",\n      \"@effect/platform-node\": \"4.1.0\",\n      \"@effect/platform-node-shared\": \"4.1.0\",\n      \"@effect/sql-sqlite-bun\": \"4.1.0\",\n      \"@effect/sql-sqlite-node\": \"4.1.0\",\n      \"@npmcli/arborist\": \"9.4.0\",\n      \"@types/bun\": \"1.4.3\",\n      \"@hona/strobe\": \"0.44.1\",\n      \"@types/cross-spawn\": \"6.0.6\",\n      \"@octokit/rest\": \"22.0.0\",\n      \"@opentui/core\": \"0.9.9\",\n      \"@opentui/keymap\": \"0.9.9\",\n      \"@opentui/solid\": \"0.9.9\",\n      \"@tanstack/solid-virtual\": \"3.13.37\",\n      \"@standard-schema/spec\": \"1.1.0\",\n      \"@kobalte/core\": \"0.13.13\",\n      \"@corvu/drawer\": \"0.2.4\",\n      \"@types/luxon\": \"3.7.1\",\n      \"@types/node\": \"24.12.2\",\n      \"@types/semver\": \"7.7.1\",\n      \"@tsconfig/node22\": \"22.0.2\",\n      \"@tsconfig/bun\": \"1.0.9\",\n      \"@cloudflare/workers-types\": \"4.20251008.0\",\n      \"@pierre/diffs\": \"1.6.1\",\n      \"@pierre/highlights\": \"0.2.0\",\n      \"@solid-primitives/event-listener\": \"2.4.6\",\n      \"@solid-primitives/media\": \"2.3.6\",\n      \"@solid-primitives/resize-observer\": \"2.2.0\",\n      \"@solid-primitives/storage\": \"4.4.0\",\n      \"@tailwindcss/vite\": \"4.1.11\",\n      \"diff\": \"8.0.4\",\n      \"dompurify\": \"3.4.17\",\n      \"drizzle-kit\": \"1.0.0-rc.5-ab785fc\",\n      \"drizzle-orm\": \"1.0.0-rc.5-169397b\",\n      \"effect\": \"4.1.0\",\n      \"fast-check\": \"4.9.0\",\n      \"cross-spawn\": \"7.0.6\",\n      \"hono\": \"4.13.13\",\n      \"fuzzysort\": \"3.1.0\",\n      \"get-east-asian-width\": \"1.6.0\",\n      \"luxon\": \"3.6.1\",\n      \"marked\": \"18.0.11\",\n      \"marked-shiki\": \"1.2.1\",\n      \"@playwright/test\": \"1.60.0\",\n      \"semver\": \"7.7.4\",\n      \"typescript\": \"npm:@typescript/typescript6@6.0.2\",\n      \"@typescript/native\": \"npm:typescript@7.1.0-beta\",\n      \"zod\": \"4.6.7\",\n      \"remeda\": \"2.26.0\",\n      \"shiki\": \"4.4.3\",\n      \"solid-list\": \"0.3.0\",\n      \"string-width\": \"7.2.0\",\n      \"tailwindcss\": \"4.1.11\",\n      \"vite\": \"7.3.7\",\n      \"@solidjs/meta\": \"0.29.4\",\n      \"@solidjs/router\": \"1.0.0\",\n      \"@solidjs/start\": \"2.1.0\",\n      \"@sentry/solid\": \"10.71.0\",\n      \"@sentry/vite-plugin\": \"5.4.0\",\n      \"solid-js\": \"1.9.17\",\n      \"solid-sonner\": \"0.3.1\",\n      \"vite-plugin-solid\": \"2.11.10\",\n      \"@lydell/node-pty\": \"1.2.0-beta.12\"\n    }\n  },\n  \"devDependencies\": {\n    \"@ast-grep/cli\": \"0.44.0\",\n    \"@hona/strobe\": \"catalog:\",\n    \"@opencode/client\": \"workspace:*\",\n    \"@oxlint/plugins\": \"1.93.0\",\n    \"@tsconfig/bun\": \"catalog:\",\n    \"@types/bun\": \"catalog:\",\n    \"@types/mime-types\": \"3.0.1\",\n    \"@types/react\": \"19.2.17\",\n    \"@typescript/native\": \"catalog:\",\n    \"glob\": \"13.0.5\",\n    \"husky\": \"9.1.7\",\n    \"oxlint\": \"1.93.0\",\n    \"prettier\": \"3.6.2\",\n    \"semver\": \"^7.6.0\",\n    \"turbo\": \"2.10.2\"\n  },\n  \"dependencies\": {\n    \"@opencode/plugin\": \"workspace:*\",\n    \"@opencode/script\": \"workspace:*\",\n    \"typescript\": \"catalog:\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/anomalyco/opencode\"\n  },\n  \"license\": \"MIT\",\n  \"prettier\": {\n    \"semi\": false,\n    \"printWidth\": 120\n  },\n  \"trustedDependencies\": [\n    \"esbuild\",\n    \"node-pty\",\n    \"protobufjs\",\n    \"electron\"\n  ],\n  \"overrides\": {\n    \"@opentui/core\": \"catalog:\",\n    \"@opentui/keymap\": \"catalog:\",\n    \"@opentui/solid\": \"catalog:\",\n    \"@effect/platform-node-shared\": \"catalog:\",\n    \"@types/bun\": \"catalog:\",\n    \"@types/node\": \"catalog:\",\n    \"bun-types\": \"1.4.4\",\n    \"effect\": \"catalog:\",\n    \"open\": \"11.0.4\",\n    \"solid-js\": \"catalog:\"\n  },\n  \"patchedDependencies\": {\n    \"@ai-sdk/openai-compatible@2.0.41\": \"patches/@ai-sdk%2Fopenai-compatible@2.0.41.patch\",\n    \"@dnd-kit/dom@0.5.0\""
+      "excerpt": "{\n  \"$schema\": \"https://json.schemastore.org/package.json\",\n  \"name\": \"opencode\",\n  \"description\": \"AI-powered development tool\",\n  \"version\": \"2.4.5\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"packageManager\": \"bun@1.4.4\",\n  \"scripts\": {\n    \"dev\": \"bun run --cwd packages/cli src/index.ts\",\n    \"dev:live\": \"sh -c 'OPENCODE_TUI_CHANNEL=dev OPENCODE_PASSWORD=\\\"$(opencode service get password)\\\" exec bun run dev \\\"$@\\\" --server \\\"$(opencode service status)\\\"' --\",\n    \"dev:vite\": \"bun run --cwd packages/cli --conditions=browser dev/vite.ts\",\n    \"dev:vite:live\": \"sh -c 'OPENCODE_TUI_CHANNEL=dev OPENCODE_PASSWORD=\\\"$(opencode service get password)\\\" exec bun run dev:vite \\\"$@\\\" --server \\\"$(opencode service status)\\\"' --\",\n    \"dev:desktop\": \"bun --cwd packages/desktop dev\",\n    \"dev:web\": \"bun --cwd packages/app dev\",\n    \"dev:site\": \"bun run --cwd services/site dev\",\n    \"lint\": \"oxlint && ast-grep scan -c script/ast-grep/gui-plugins/sgconfig.yml && ast-grep scan --rule script/ast-grep/dialog-size.yml packages && bun script/sdk-docs.ts && bun script/check-greys.ts\",\n    \"lint:changed\": \"bun script/lint-changed.ts\",\n    \"lint:effect-patterns\": \"ast-grep scan -c script/ast-grep/sgconfig.yml packages/util/src packages/core/src packages/server/src packages/protocol/src packages/cli/src\",\n    \"lint:effect-simplifications\": \"ast-grep scan -c script/ast-grep/effect-simplifications/sgconfig.yml --off=unused-suppression packages\",\n    \"test:lint-rules\": \"ast-grep test -c script/ast-grep/sgconfig.yml\",\n    \"test:effect-simplification-rules\": \"ast-grep test -c script/ast-grep/effect-simplifications/sgconfig.yml\",\n    \"typecheck\": \"bun turbo typecheck --concurrency=3\",\n    \"typecheck:tsc\": \"bun turbo typecheck:tsc --concurrency=3\",\n    \"check\": \"bun run lint && bun run typecheck\",\n    \"typecheck:profile\": \"bun script/profile-typecheck.ts\",\n    \"typecheck:profile:packages\": \"bun script/profile-typecheck-packages.ts\",\n    \"pack\": \"bun run script/pack.ts\",\n    \"upgrade-opentui\": \"bun run script/upgrade-opentui.ts\",\n    \"postinstall\": \"bun run --cwd packages/core fix-node-pty\",\n    \"prepare\": \"husky\",\n    \"random\": \"echo 'Random script'\",\n    \"sso\": \"aws sso login --sso-session=opencode --no-browser\",\n    \"test\": \"echo 'do not run tests from root' && exit 1\"\n  },\n  \"workspaces\": {\n    \"packages\": [\n      \"packages/*\",\n      \"packages/plugins/*\",\n      \"services/*\",\n      \"packages/data/*\"\n    ],\n    \"catalog\": {\n      \"@anomaly/tear\": \"0.1.0\",\n      \"@anomaly/tear-browser\": \"0.1.0\",\n      \"@effect/platform-node\": \"4.1.0\",\n      \"@effect/platform-node-shared\": \"4.1.0\",\n      \"@effect/sql-sqlite-bun\": \"4.1.0\",\n      \"@effect/sql-sqlite-node\": \"4.1.0\",\n      \"@npmcli/arborist\": \"9.4.0\",\n      \"@types/bun\": \"1.4.3\",\n      \"@hona/strobe\": \"0.44.1\",\n      \"@types/cross-spawn\": \"6.0.6\",\n      \"@octokit/rest\": \"22.0.0\",\n      \"@opentui/core\": \"0.9.13\",\n      \"@opentui/keymap\": \"0.9.13\",\n      \"@opentui/solid\": \"0.9.13\",\n      \"@tanstack/solid-virtual\": \"3.13.37\",\n      \"@standard-schema/spec\": \"1.1.0\",\n      \"@kobalte/core\": \"0.13.13\",\n      \"@corvu/drawer\": \"0.2.4\",\n      \"@types/luxon\": \"3.7.1\",\n      \"@types/node\": \"24.12.2\",\n      \"@types/semver\": \"7.7.1\",\n      \"@tsconfig/node22\": \"22.0.2\",\n      \"@tsconfig/bun\": \"1.0.9\",\n      \"@cloudflare/workers-types\": \"4.20251008.0\",\n      \"@pierre/diffs\": \"1.6.1\",\n      \"@pierre/highlights\": \"0.2.0\",\n      \"@solid-primitives/event-listener\": \"2.4.6\",\n      \"@solid-primitives/media\": \"2.3.6\",\n      \"@solid-primitives/resize-observer\": \"2.2.0\",\n      \"@solid-primitives/storage\": \"4.4.0\",\n      \"@tailwindcss/vite\": \"4.1.11\",\n      \"diff\": \"8.0.4\",\n      \"dompurify\": \"3.4.17\",\n      \"drizzle-kit\": \"1.0.0-rc.5-ab785fc\",\n      \"drizzle-orm\": \"1.0.0-rc.5-169397b\",\n      \"effect\": \"4.1.0\",\n      \"fast-check\": \"4.9.0\",\n      \"cross-spawn\": \"7.0.6\",\n      \"hono\": \"4.13.13\",\n      \"fuzzysort\": \"3.1.0\",\n      \"get-east-asian-width\": \"1.6.0\",\n      \"luxon\": \"3.6.1\",\n      \"marked\": \"18.0.11\",\n      \"marked-shiki\": \"1.2.1\",\n      \"@playwright/test\": \"1.60.0\",\n      \"semver\": \"7.7.4\",\n      \"typescript\": \"npm:@typescript/typescript6@6.0.2\",\n      \"@typescript/native\": \"npm:typescript@7.1.0-beta\",\n      \"zod\": \"4.6.7\",\n      \"remeda\": \"2.26.0\",\n      \"shiki\": \"4.4.3\",\n      \"solid-list\": \"0.3.0\",\n      \"string-width\": \"7.2.0\",\n      \"tailwindcss\": \"4.1.11\",\n      \"vite\": \"7.3.7\",\n      \"@solidjs/meta\": \"0.29.4\",\n      \"@solidjs/router\": \"1.0.0\",\n      \"@solidjs/start\": \"2.1.0\",\n      \"@sentry/solid\": \"10.71.0\",\n      \"@sentry/vite-plugin\": \"5.4.0\",\n      \"solid-js\": \"1.9.17\",\n      \"solid-sonner\": \"0.3.1\",\n      \"vite-plugin-solid\": \"2.11.10\",\n      \"@lydell/node-pty\": \"1.2.0-beta.12\"\n    }\n  },\n  \"devDependencies\": {\n    \"@anomaly/tear\": \"catalog:\",\n    \"@ast-grep/cli\": \"0.44.0\",\n    \"@hona/strobe\": \"catalog:\",\n    \"@opencode/client\": \"workspace:*\",\n    \"@oxlint/plugins\": \"1.93.0\",\n    \"@tsconfig/bun\": \"catalog:\",\n    \"@types/bun\": \"catalog:\",\n    \"@types/mime-types\": \"3.0.1\",\n    \"@types/react\": \"19.2.17\",\n    \"@typescript/native\": \"catalog:\",\n    \"glob\": \"13.0.5\",\n    \"husky\": \"9.1.7\",\n    \"oxlint\": \"1.93.0\",\n    \"prettier\": \"3.6.2\",\n    \"semver\": \"^7.6.0\",\n    \"turbo\": \"2.10.2\"\n  },\n  \"dependencies\": {\n    \"@opencode/plugin\": \"workspace:*\",\n    \"@opencode/script\": \"workspace:*\",\n    \"typescript\": \"catalog:\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/anomalyco/opencode\"\n  },\n  \"license\": \"MIT\",\n  \"prettier\": {\n    \"semi\": false,\n    \"printWidth\": 120\n  },\n  \"trustedDependencies\": [\n    \"esbuild\",\n    \"node-pty\",\n    \"protobufjs\",\n    \"electron\"\n  ],\n  \"overrides\": {\n    \"@opentui/core\": \"catalog:\",\n    \"@opentui/keymap\": \"catalog:\",\n    \"@opentui/solid\": \"catalog:\",\n    \"@effect/platform-node-shared\": \"catalog:\",\n    \"@types/bun\": \"catalog:\",\n    \"@types/node\": \"catalog:\",\n    \"bun-types\": \"1.4.4\",\n    \"effect\": \"catalog:\",\n    \"open\": \"11.0.4\",\n    \"solid-js\": \"catalog:\"\n  },\n  \"patchedDependencies\": {\n    \"@ai-sdk/openai-compatible@2.0.41\": \"patches"
     },
     ".oxlintrc.json": {
       "path": ".oxlintrc.json",
@@ -171,6 +174,13 @@
       "truncated": false,
       "excerpt": "name: check-bot-scope\n\n# Required on dev. bot-nix-hashes.yml pushes bot/nix-hashes and auto-merges its pull request without review, so this\n# fails that branch unless it changes nothing but a valid nix/hashes.json. Every other branch passes. The bot's own\n# pushes start no workflows, so bot-nix-hashes.yml dispatches this; pull_request covers anyone else pushing the branch.\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n  workflow_dispatch:\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n\njobs:\n  bot-scope:\n    name: bot-scope\n    runs-on: ubuntu-24.04\n    timeout-minutes: 10\n    steps:\n      - name: Check branch\n        id: branch\n        env:\n          HEAD_REF: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}\n        run: |\n          if [ \"$HEAD_REF\" = bot/nix-hashes ]; then\n            echo \"bot=true\" >> \"$GITHUB_OUTPUT\"\n          else\n            echo \"$HEAD_REF is not a bot branch; nothing to check\"\n          fi\n\n      - name: Checkout repository\n        if: steps.branch.outputs.bot == 'true'\n        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1\n        with:\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          fetch-depth: 0\n          filter: blob:none\n          persist-credentials: false\n\n      - name: Check changed files\n        if: steps.branch.outputs.bot == 'true'\n        env:\n          BASE: ${{ github.base_ref || 'dev' }}\n        run: |\n          set -euo pipefail\n          git fetch --no-tags --filter=blob:none origin \"+refs/heads/$BASE:refs/remotes/origin/$BASE\"\n          changed=$(git diff --name-only \"origin/$BASE...HEAD\")\n          echo \"Changed files:\"\n          echo \"$changed\"\n          if [ \"$changed\" != nix/hashes.json ]; then\n            echo \"::error::bot/nix-hashes may change only nix/hashes.json\"\n            exit 1\n          fi\n\n      # Runs dev's validator: the step above proved this branch leaves .github/ unchanged.\n      - name: Validate nix/hashes.json\n        if: steps.branch.outputs.bot == 'true'\n        run: bash .github/nix-hashes/validate.sh nix/hashes.json\n"
     },
+    "check-cli-rs.yml": {
+      "path": ".github/workflows/check-cli-rs.yml",
+      "size_bytes": 1872,
+      "line_count": 51,
+      "truncated": false,
+      "excerpt": "name: check-cli-rs\n\n# Checks packages/cli-rs, the Rust client, which check-test.yml leaves out. Pull requests run it only when they change\n# the client. Its tests and check:drift also compare it with the TypeScript packages below, so a dev push that changes\n# one runs it too: a TypeScript change that breaks the client shows on dev, not on other teams' pull requests.\non:\n  pull_request:\n    paths:\n      - packages/cli-rs/**\n      - .github/workflows/check-cli-rs.yml\n  push:\n    branches: [dev]\n    paths:\n      - packages/cli-rs/**\n      - packages/cli/src/**\n      - packages/client/**\n      - packages/plugin/**\n      - packages/protocol/**\n      - packages/schema/**\n      - packages/theme/**\n      - packages/tui/**\n      - packages/util/**\n      - bun.lock\n      - .github/workflows/check-cli-rs.yml\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n\njobs:\n  check:\n    runs-on: blacksmith-4vcpu-ubuntu-2404\n    timeout-minutes: 45\n    defaults:\n      run:\n        working-directory: packages/cli-rs\n    steps:\n      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1\n      # Bun and node_modules: the tests and check:drift run the TypeScript side they compare against.\n      - uses: ./.github/actions/setup-bun\n      # rustup reads rust-toolchain.toml; `bun run cargo` first fetches OpenTUI's native library from its release.\n      - run: rustup toolchain install\n      - run: bun run cargo fmt --check\n      - run: bun run cargo clippy --locked --workspace --all-targets -- -D warnings\n      # Every crate's tests, even after one fails, so one run shows every failure.\n      - run: bun run cargo test --locked --workspace --no-fail-fast\n      - run: bun run check:drift\n"
+    },
     "check-docs.yml": {
       "path": ".github/workflows/check-docs.yml",
       "size_bytes": 1326,
@@ -184,31 +194,28 @@
       "line_count": 97,
       "truncated": false,
       "excerpt": "name: check-nix\n\non:\n  push:\n    branches: [dev]\n  pull_request:\n    branches: [dev]\n    types: [opened, synchronize, reopened, ready_for_review]\n  workflow_dispatch:\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n\njobs:\n  nix-eval:\n    if: ${{ !github.event.pull_request.draft }}\n    runs-on: blacksmith-4vcpu-ubuntu-2404\n    timeout-minutes: 15\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n\n      - name: Setup Nix\n        uses: nixbuild/nix-quick-install-action@2c9db80fb984ceb1bcaa77cdda3fdf8cfba92035 # v34\n\n      - name: Evaluate flake outputs (all systems)\n        run: |\n          set -euo pipefail\n          nix --version\n\n          echo \"=== Flake metadata ===\"\n          nix flake metadata\n\n          echo \"\"\n          echo \"=== Flake structure ===\"\n          nix flake show --all-systems\n\n          SYSTEMS=\"x86_64-linux aarch64-linux aarch64-darwin\"\n          PACKAGES=\"opencode\"\n          # TODO: move 'desktop' to PACKAGES when #11755 is fixed\n          OPTIONAL_PACKAGES=\"desktop\"\n\n          echo \"\"\n          echo \"=== Evaluating packages for all systems ===\"\n          for system in $SYSTEMS; do\n            echo \"\"\n            echo \"--- $system ---\"\n            for pkg in $PACKAGES; do\n              printf \"  %s: \" \"$pkg\"\n              if output=$(nix eval \".#packages.$system.$pkg.drvPath\" --raw 2>&1); then\n                echo \"\u2713\"\n              else\n                echo \"\u2717\"\n                echo \"::error::Evaluation failed for packages.$system.$pkg\"\n                echo \"$output\"\n                exit 1\n              fi\n            done\n          done\n\n          echo \"\"\n          echo \"=== Evaluating optional packages ===\"\n          for system in $SYSTEMS; do\n            echo \"\"\n            echo \"--- $system ---\"\n            for pkg in $OPTIONAL_PACKAGES; do\n              printf \"  %s: \" \"$pkg\"\n              if output=$(nix eval \".#packages.$system.$pkg.drvPath\" --raw 2>&1); then\n                echo \"\u2713\"\n              else\n                echo \"\u2717\"\n                echo \"::warning::Evaluation failed for packages.$system.$pkg\"\n                echo \"$output\"\n              fi\n            done\n          done\n\n          echo \"\"\n          echo \"=== Evaluating devShells for all systems ===\"\n          for system in $SYSTEMS; do\n            printf \"%s: \" \"$system\"\n            if output=$(nix eval \".#devShells.$system.default.drvPath\" --raw 2>&1); then\n              echo \"\u2713\"\n            else\n              echo \"\u2717\"\n              echo \"::error::Evaluation failed for devShells.$system.default\"\n              echo \"$output\"\n              exit 1\n            fi\n          done\n\n          echo \"\"\n          echo \"=== All evaluations passed ===\"\n"
-    },
-    "check-process-daemon.yml": {
-      "path": ".github/workflows/check-process-daemon.yml",
-      "size_bytes": 12806,
-      "line_count": 253,
-      "truncated": true,
-      "excerpt": "name: Process daemon\n\non:\n  pull_request:\n    paths:\n      - packages/process-daemon/**\n      - .github/actions/prefetch-ghostty/**\n      - .github/workflows/check-process-daemon.yml\n  push:\n    branches: [dev]\n    paths:\n      - packages/process-daemon/**\n      - .github/actions/prefetch-ghostty/**\n      - .github/workflows/check-process-daemon.yml\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n\ndefaults:\n  run:\n    working-directory: packages/process-daemon\n\njobs:\n  miri:\n    name: Miri (callback ownership)\n    runs-on: ubuntu-22.04\n    timeout-minutes: 15\n    env:\n      CARGO_TARGET_DIR: target/miri\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n      - name: Install Miri\n        run: rustup toolchain install nightly-2026-09-02 --profile minimal --component miri --component rust-src\n      - run: cargo +nightly-2026-09-02 miri setup\n      - name: Check Stacked Borrows\n        run: |\n          cargo +nightly-2026-09-02 miri test --locked --manifest-path tests/ghostty-effects/Cargo.toml\n          cargo +nightly-2026-09-02 miri test --locked --manifest-path tests/transport-retained/Cargo.toml\n      - name: Check Tree Borrows\n        env:\n          MIRIFLAGS: -Zmiri-tree-borrows\n        run: |\n          cargo +nightly-2026-09-02 miri test --locked --manifest-path tests/ghostty-effects/Cargo.toml\n          cargo +nightly-2026-09-02 miri test --locked --manifest-path tests/transport-retained/Cargo.toml\n\n  test:\n    name: Core (${{ matrix.os }})\n    runs-on: ${{ matrix.os }}\n    timeout-minutes: 30\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-22.04, blacksmith-6vcpu-macos-15]\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n      - uses: mlugg/setup-zig@8d6198c65fb0feaa111df26e6b467fea8345e46f # v2.0.5\n        with:\n          version: 0.16.0\n          use-cache: false\n      - uses: ./.github/actions/prefetch-ghostty\n      - name: Install Rust\n        run: rustup toolchain install 1.90.0 --profile minimal --component rustfmt --component clippy\n      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2\n        with:\n          key: core-${{ matrix.os }}-zig-0.16.0\n          workspaces: packages/process-daemon -> target\n          cache-workspace-crates: true\n      - run: cargo fmt --check\n      - run: cargo clippy --locked --all-targets --all-features -- -D warnings\n      - name: Test Linux\n        if: runner.os == 'Linux'\n        run: cargo test --locked\n      # Match the release workflow's macOS playground exclusion.\n      - name: Test macOS\n        if: runner.os == 'macOS'\n        run: cargo test --locked --lib --test service --test runtime --test ownership --test pipe --test rows --test ghostty-effects\n\n  windows:\n    name: Windows (${{ matrix.arch }})\n    runs-on: ${{ matrix.runner }}\n    timeout-minutes: 45\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - arch: x64\n            runner: windows-2025\n            target: x86_64-pc-windows-msvc\n            machine: \"8664\"\n          - arch: arm64\n            runner: windows-11-arm\n            target: aarch64-pc-windows-msvc\n            machine: \"aa64\"\n    defaults:\n      run:\n        shell: pwsh\n        working-directory: packages/process-daemon\n    env:\n      CARGO_TERM_COLOR: always\n      CARGO_BUILD_TARGET: ${{ matrix.target }}\n      RUSTUP_TOOLCHAIN: 1.90.0-x86_64-pc-windows-msvc\n      RUST_BACKTRACE: \"1\"\n    steps:\n      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2\n      - name: Enable long dependency paths\n        run: git config --global core.longpaths true\n      - uses: mlugg/setup-zig@8d6198c65fb0feaa111df26e6b467fea8345e46f # v2.0.5\n        if: matrix.arch == 'x64'\n        with:\n          version: 0.16.0\n          use-cache: false\n      # Zig 0.16 crashes when building Ghostty on the native ARM64 host.\n      # Use x64-hosted compilers on this ARM64 runner, but execute ARM64 tests natively.\n      - name: Install x64 Zig for ARM64 cross-compilation\n        if: matrix.arch == 'arm64'\n        run: |\n          $archive = Join-Path $env:RUNNER_TEMP 'zig-x64.zip'\n          Invoke-WebRequest 'https://ziglang.org/download/0.16.0/zig-x86_64-windows-0.16.0.zip' -OutFile $archive\n          if ((Get-FileHash $archive -A"
     }
   },
   "commit_stats_last_50": {
     "count": 50,
     "date_span": {
-      "newest": "2026-11-25T13:18:09Z",
-      "oldest": "2026-11-25T00:57:35Z"
+      "newest": "2026-12-07T05:54:25Z",
+      "oldest": "2026-12-06T06:57:17Z"
     },
     "conventional_pct": 100.0,
-    "fix_revert_pct": 60.0,
-    "ai_coauthor_pct": 4.0,
+    "fix_revert_pct": 26.0,
+    "ai_coauthor_pct": 0.0,
     "top_recent_authors": [
       [
         "rekram1-node",
-        16
+        22
       ],
       [
-        "arvsrn",
+        "simonklee",
+        15
+      ],
+      [
+        "kitlangton",
         8
       ],
       [
@@ -216,193 +223,177 @@
         4
       ],
       [
-        "kitlangton",
-        4
-      ],
-      [
-        "Tarquinen",
-        3
-      ],
-      [
-        "hearnadam",
-        3
-      ],
-      [
-        "neriousy",
-        2
-      ],
-      [
-        "usrnk1",
-        2
+        "vimtor",
+        1
       ]
     ],
     "sample_commits": [
       {
-        "sha": "ea8aa5b0",
-        "date": "2026-11-25T13:18:09Z",
-        "author": "neriousy",
-        "subject": "fix(tui): keep the model picker responsive with large catalogs (#66370)",
-        "ai_signal": false
-      },
-      {
-        "sha": "d06f8695",
-        "date": "2026-11-25T12:48:14Z",
-        "author": "vimtor",
-        "subject": "fix(tui): list every provider of a just-connected integration (#66363)",
-        "ai_signal": false
-      },
-      {
-        "sha": "c9afad62",
-        "date": "2026-11-25T12:45:10Z",
-        "author": "neriousy",
-        "subject": "feat(core): preserve subagent session IDs across compaction (#65136)",
-        "ai_signal": false
-      },
-      {
-        "sha": "e8224c82",
-        "date": "2026-11-25T12:36:46Z",
-        "author": "adamdotdevin",
-        "subject": "feat(data): feature breakout launches in new models (#65884)",
-        "ai_signal": false
-      },
-      {
-        "sha": "5050225a",
-        "date": "2026-11-25T11:48:08Z",
-        "author": "arvsrn",
-        "subject": "fix(app): redesign the add extension dialog (#66355)",
-        "ai_signal": false
-      },
-      {
-        "sha": "f8fc24ea",
-        "date": "2026-11-25T11:16:07Z",
+        "sha": "959af890",
+        "date": "2026-12-07T05:54:25Z",
         "author": "opencode-agent[bot]",
-        "subject": "fix(server): unarchive a session when a person sends it input (#66348)",
+        "subject": "docs(console): revert DeepSeek V4.1 Flash Ultra Fast docs (#68831)",
         "ai_signal": false
       },
       {
-        "sha": "204d38da",
-        "date": "2026-11-25T11:16:04Z",
-        "author": "arvsrn",
-        "subject": "feat(app): group tabs by project or server in Consolidated (#66350)",
-        "ai_signal": false
-      },
-      {
-        "sha": "59a7e1cc",
-        "date": "2026-11-25T11:12:39Z",
-        "author": "arvsrn",
-        "subject": "feat(app): join consecutive thoughts in the new timeline (#66349)",
-        "ai_signal": false
-      },
-      {
-        "sha": "64324cf3",
-        "date": "2026-11-25T10:44:19Z",
-        "author": "usrnk1",
-        "subject": "fix(app): show keyboard focus in the worktree picker and What's New (#66340)",
-        "ai_signal": false
-      },
-      {
-        "sha": "fe4535ad",
-        "date": "2026-11-25T10:28:58Z",
-        "author": "opencode-agent[bot]",
-        "subject": "fix(release): publish blockmaps for signed desktop installers (#66042)",
-        "ai_signal": false
-      },
-      {
-        "sha": "eec153e7",
-        "date": "2026-11-25T10:22:45Z",
-        "author": "arvsrn",
-        "subject": "fix(app): split the browser import dialog into what to import and which sites (#66339)",
-        "ai_signal": false
-      },
-      {
-        "sha": "31459a2c",
-        "date": "2026-11-25T10:22:07Z",
-        "author": "arvsrn",
-        "subject": "fix(app): remove the gap inside top tab groups (#66343)",
-        "ai_signal": false
-      },
-      {
-        "sha": "879d7dc8",
-        "date": "2026-11-25T10:18:04Z",
-        "author": "usrnk1",
-        "subject": "docs: check Tab and Shift+Tab when focus behaviour changes (#66338)",
-        "ai_signal": false
-      },
-      {
-        "sha": "acce96c3",
-        "date": "2026-11-25T09:37:20Z",
-        "author": "opencode-agent[bot]",
-        "subject": "fix(app): inbox sidebar \u2014 archived sessions needing attention, archive toggle, session shortcuts (#66327)",
-        "ai_signal": false
-      },
-      {
-        "sha": "b5dba31b",
-        "date": "2026-11-25T07:47:57Z",
+        "sha": "5a92751e",
+        "date": "2026-12-07T05:48:58Z",
         "author": "rekram1-node",
-        "subject": "feat(core): add gpt-6.2 system prompt and routing (#66297)",
+        "subject": "feat(codemode): evict idle warm REPLs by TTL and on location teardown (#68830)",
         "ai_signal": false
       },
       {
-        "sha": "a73e0db2",
-        "date": "2026-11-25T07:45:30Z",
-        "author": "rekram1-node",
-        "subject": "docs(protocol): name HTTP routes in session prompt description (#66306)",
+        "sha": "6c2895ce",
+        "date": "2026-12-07T05:23:28Z",
+        "author": "opencode-agent[bot]",
+        "subject": "docs(console): mark DeepSeek V4.1 Flash Ultra Fast as temporary (#68829)",
         "ai_signal": false
       },
       {
-        "sha": "e54fbacb",
-        "date": "2026-11-25T07:33:35Z",
-        "author": "arvsrn",
-        "subject": "fix(ui): update settings icon hexagon (#66308)",
-        "ai_signal": false
-      },
-      {
-        "sha": "af4c1155",
-        "date": "2026-11-25T07:16:52Z",
+        "sha": "d4afe555",
+        "date": "2026-12-07T05:17:53Z",
         "author": "kitlangton",
-        "subject": "fix(core): normalize Link welcome label for Workspace.IDs and validate in Link.dial (#66298)",
+        "subject": "refactor(core): unify prefixed paths, transient link checks, and stdin EOF (#68812)",
         "ai_signal": false
       },
       {
-        "sha": "1aee987a",
-        "date": "2026-11-25T07:13:15Z",
-        "author": "rekram1-node",
-        "subject": "fix(core): fix errors in the opencode skill and API reference (#66300)",
+        "sha": "81d081b3",
+        "date": "2026-12-07T05:12:17Z",
+        "author": "kitlangton",
+        "subject": "refactor(sdk): cancel late response bodies on early abort in OwnedFetch (#68813)",
         "ai_signal": false
       },
       {
-        "sha": "df2f7837",
-        "date": "2026-11-25T07:02:26Z",
+        "sha": "3a22ee9b",
+        "date": "2026-12-07T05:12:00Z",
+        "author": "kitlangton",
+        "subject": "refactor(core): encapsulate relay bulk transfer policy in Machines (#68811)",
+        "ai_signal": false
+      },
+      {
+        "sha": "1ce23d93",
+        "date": "2026-12-07T05:11:42Z",
+        "author": "kitlangton",
+        "subject": "refactor(core): eliminate double frame copies and whole-file video reads (#68810)",
+        "ai_signal": false
+      },
+      {
+        "sha": "4a77643b",
+        "date": "2026-12-07T05:11:22Z",
+        "author": "kitlangton",
+        "subject": "refactor(core): index workspace idle deadlines and fence saveBinding (#68809)",
+        "ai_signal": false
+      },
+      {
+        "sha": "efd0ac18",
+        "date": "2026-12-07T05:07:42Z",
+        "author": "opencode-agent[bot]",
+        "subject": "docs(console): add DeepSeek V4.1 Flash Ultra Fast (#68826)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ff3f889a",
+        "date": "2026-12-07T05:02:27Z",
         "author": "rekram1-node",
-        "subject": "perf(core): cut repeated work in Code Mode runs (#66250)",
+        "subject": "refactor(core): cache compiled gzipped models.dev snapshot in KV (#68631)",
+        "ai_signal": false
+      },
+      {
+        "sha": "d5f621af",
+        "date": "2026-12-07T04:54:05Z",
+        "author": "rekram1-node",
+        "subject": "refactor(core): decode models.dev gzip base64 with Buffer.from (#68761)",
+        "ai_signal": false
+      },
+      {
+        "sha": "848c8b30",
+        "date": "2026-12-07T04:47:20Z",
+        "author": "opencode-agent[bot]",
+        "subject": "docs(go): remove Hy4 preview (#68822)",
+        "ai_signal": false
+      },
+      {
+        "sha": "c4caf772",
+        "date": "2026-12-07T04:41:03Z",
+        "author": "rekram1-node",
+        "subject": "refactor(core): replace per-event Match dispatch and forSession binds (#68641)",
+        "ai_signal": false
+      },
+      {
+        "sha": "8154adef",
+        "date": "2026-12-07T04:38:15Z",
+        "author": "rekram1-node",
+        "subject": "refactor(core): reduce redundant allocations in session hot paths (#68630)",
+        "ai_signal": false
+      },
+      {
+        "sha": "11fbe9a5",
+        "date": "2026-12-07T04:19:28Z",
+        "author": "simonklee",
+        "subject": "feat(cli-rs): report the command that resumes the TUI (OSC 7577) (#68784)",
+        "ai_signal": false
+      },
+      {
+        "sha": "f4066a43",
+        "date": "2026-12-07T04:17:10Z",
+        "author": "rekram1-node",
+        "subject": "refactor(core): avoid eager MCP SDK import on boot and fast-path hot calls (#68629)",
+        "ai_signal": false
+      },
+      {
+        "sha": "d2942d97",
+        "date": "2026-12-07T04:11:39Z",
+        "author": "rekram1-node",
+        "subject": "refactor(core): fast-path uniform line endings in edit and byte slicing in html-markdown (#68633)",
+        "ai_signal": false
+      },
+      {
+        "sha": "bb0f6390",
+        "date": "2026-12-07T03:55:23Z",
+        "author": "simonklee",
+        "subject": "fix(cli-rs): keep the OSC 7577 resume token from children (#68676)",
+        "ai_signal": false
+      },
+      {
+        "sha": "e9b355e3",
+        "date": "2026-12-07T03:54:01Z",
+        "author": "simonklee",
+        "subject": "fix(cli-rs): wait out a lock directory Windows is still deleting (#68795)",
+        "ai_signal": false
+      },
+      {
+        "sha": "a18a4ece",
+        "date": "2026-12-07T03:52:22Z",
+        "author": "rekram1-node",
+        "subject": "feat(codemode): bump psychoscript to 0.14.4 (#68817)",
         "ai_signal": false
       }
     ]
   },
   "top_contributors": [
     {
-      "login": "thdxr",
-      "contributions": 3093
+      "login": "rekram1-node",
+      "contributions": 3157
     },
     {
-      "login": "rekram1-node",
-      "contributions": 2894
+      "login": "thdxr",
+      "contributions": 3102
     },
     {
       "login": "opencode-agent[bot]",
-      "contributions": 2766
+      "contributions": 2826
     },
     {
       "login": "kitlangton",
-      "contributions": 2497
+      "contributions": 2576
     },
     {
       "login": "adamdotdevin",
-      "contributions": 2208
+      "contributions": 2215
     },
     {
       "login": "Hona",
-      "contributions": 1047
+      "contributions": 1058
     },
     {
       "login": "actions-user",
@@ -410,42 +401,42 @@
     },
     {
       "login": "iamdavidhill",
-      "contributions": 653
+      "contributions": 669
+    },
+    {
+      "login": "jlongster",
+      "contributions": 577
     },
     {
       "login": "Brendonovich",
-      "contributions": 555
-    },
-    {
-      "login": "fwang",
-      "contributions": 511
+      "contributions": 556
     }
   ],
   "recent_releases": [
     {
+      "tag": "v2.4.5",
+      "published_at": "2026-12-04T23:55:08Z",
+      "name": "v2.4.5"
+    },
+    {
+      "tag": "v2.4.4",
+      "published_at": "2026-12-03T00:37:51Z",
+      "name": "v2.4.4"
+    },
+    {
+      "tag": "v2.4.3",
+      "published_at": "2026-11-29T19:38:33Z",
+      "name": "v2.4.3"
+    },
+    {
+      "tag": "v2.4.2",
+      "published_at": "2026-11-26T00:59:05Z",
+      "name": "v2.4.2"
+    },
+    {
       "tag": "v2.4.1",
       "published_at": "2026-11-23T15:57:40Z",
       "name": "v2.4.1"
-    },
-    {
-      "tag": "v2.4.0",
-      "published_at": "2026-11-23T09:22:21Z",
-      "name": "v2.4.0"
-    },
-    {
-      "tag": "v2.3.2",
-      "published_at": "2026-11-18T01:35:12Z",
-      "name": "v2.3.2"
-    },
-    {
-      "tag": "v2.3.1",
-      "published_at": "2026-11-18T00:17:57Z",
-      "name": "v2.3.1"
-    },
-    {
-      "tag": "v1.19.6",
-      "published_at": "2026-11-17T07:21:32Z",
-      "name": "v1.19.6"
     }
   ]
 }

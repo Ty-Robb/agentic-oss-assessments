@@ -2,6 +2,8 @@
 
 *Executive brief distilled from primary-source GitHub API audits of **36 public coding agent, harness, orchestration, and skill-stack repositories** (**3,040,947 / ~3.04M combined stars** from the 35 standalone repos, snapshot date: **2026-11-25**; path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum). Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`) reviewed the initial 35 entries. For the full 36-repo matrix, caveats, and Week 1–3 plan, see [`PLAYBOOK.md`](PLAYBOOK.md) and [`MULTI_MODEL_REVIEW.md`](MULTI_MODEL_REVIEW.md).*
 
+*Monthly refresh 2026-12-07: ten entries were re-checked because their evidence changed; see the [Playbook methodology note](PLAYBOOK.md) and the individual assessments. Figures below are from 2026-11-25 unless they are marked 2026-12-07.*
+
 ---
 
 ## 1. The Macro Picture: Who Thrives and Who Stalled
@@ -25,7 +27,7 @@ Across all 36 public repositories, **durable velocity correlates with mechanical
 Prompts work best as a **check command, trap list, and router**, not an encyclopedia.
 
 - **Single source of truth:** Put a 1-line `@AGENTS.md` include in `CLAUDE.md` (`t3code`, `Paradev`, `emdash`, `beads` — safer than symlinks on Windows). Keep root `AGENTS.md` lean (`openclaw` caps at <20 KB) and move deep guides into `docs/agents-md-refs/` (`orca`) or `grep`-indexed `rules/*.mdc` (`paperclip`).
-- **Every new rule cites an incident (`openclaw`, `happy`)** and **"prefer deleting an instruction to hedging it" (`BMAD`).**
+- **Every new rule cites an incident (`openclaw`, `happy`)** and **"prefer deleting an instruction to hedging it" (`BMAD`).** *(2026-12-07: `openclaw` now asks for the incident to be cited in the PR body, not in the rule text.)*
 - **Ban LLM over-engineering (`openclaw` — *"Choose good compromises"*)** and **LLM prose slop (`paseo` — `Doc voice`)**: forbid `"It's not X, it's Y"`, `"robust"`, `"seamless"`, `"and that matters"`, and append-only doc edits.
 - **Maintain a compact `REVIEW.md` (`cmux`)** seeded strictly from your real PR review catches (never fabricated rules).
 
@@ -37,7 +39,7 @@ When an agent makes a mistake twice, **move the rule out of prose and into a lin
 
 - **Custom `oxlint` / Biome plugins & baselines:**
   - **`mattpocock/sandcastle`:** 5 `oxlint` categories (`correctness`/`suspicious`/`pedantic`/`perf`/`style`) at `"error"` + type-aware `oxlint-tsgolint` + **`lint-shrink.yml` PR bot** lowering lint/typecheck baselines automatically on `main`.
-  - **`stablyai/orca`:** 5 surgical `oxlint` plugins (`quadratic-buffer-concat`, `ime-enter-guard`, `app-store-performance`, `anti-slop-prefilter`, `renderer-scrollbar-style`), `no-restricted-imports` guarding lazy `@linear/sdk` loading, and `main-blocking-work.yml` ratcheting main-process sync spawns.
+  - **`stablyai/orca`:** 5 surgical `oxlint` plugins (`quadratic-buffer-concat`, `ime-enter-guard`, `app-store-performance`, `anti-slop-prefilter`, `renderer-scrollbar-style`; a 6th, `zod-prefer-lazy-schema`, by 2026-12-07), `no-restricted-imports` guarding lazy `@linear/sdk` loading, and `main-blocking-work.yml` ratcheting main-process sync spawns.
   - **`opencode`:** Custom `anti-slop` plugin + unit-tested `ast-grep` rules (`no-widen-then-assert`, `no-module-mocking`).
   - **`emdash` & `paseo`:** `respectEslintDisableDirectives: false`, sole-writer DB table bans, and per-file, per-API allowlists (`paseo/no-sync-io`).
 - **Unified verification rule (resolving test-bloat vs. test-gaming):**
@@ -51,7 +53,7 @@ When an agent makes a mistake twice, **move the rule out of prose and into a lin
 
 - **Match CI to team size.** 15 of the 36 entries have 8–30 YAML workflows.
   - Pair path-filtered CI with one **`if: always()` `CI required` aggregator** (explicitly failing on `failure`/`cancelled`, treating `skipped` as success only when caused by path filters) and one **cached diff-scoped local command** (`pnpm check:changed` — *"do not also re-run the full suite"*).
-  - High-workflow stacks (`openclaw` 133, `orca` 67, `gemini-cli` 47) require dedicated runner/cache maintenance; at the extreme (`cmux`, 231 YAML workflows), ~17 of 20 stored Nov 25 commit subjects (19/20 by `teamleaderleo`, 1 CI commit by `austinywang`) touched CI/release maintenance.
+  - High-workflow stacks (`openclaw` 133, `orca` 67, `gemini-cli` 47) require dedicated runner/cache maintenance; at the extreme (`cmux`, 231 YAML workflows), ~17 of 20 stored Nov 25 commit subjects (19/20 by `teamleaderleo`, 1 CI commit by `austinywang`) touched CI/release maintenance. *2026-12-07 refresh:* `cmux` 247, `openclaw` 134, `orca` 57 (cut from 67), with about 12 of the 20 newest `cmux` commit subjects still CI or runner work.
 - **Supply-chain locks (`codex`, `openclaw`, `orca`, `OpenSpec`, `paseo`):** `minimumReleaseAge` (3d `4320` or 7d `10080`), commented `allowBuilds`, dated expiry comments + sweeper, GHSA overrides in `pnpm-workspace.yaml`, and `lockfile-lint`.
 - **Trigger-gated infra proofs:** `lock_timeout = '5s'` migrations (`Paradev`), CI Postgres `pg_dump`/restore (`paperclip`), prod Docker `curl` health check (`bolt.diy`), real `bwrap` OS-sandbox CI (`sandcastle`), `prefix-stability.test.ts` (`openclaw`), and `eval-gate` environment-approved behavioral `evals/` (`gemini-cli`: 38 `*.eval.ts` files).
 

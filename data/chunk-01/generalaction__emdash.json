@@ -4,12 +4,12 @@
     "description": "Emdash Classic is the open-source desktop app for running coding agents in parallel. Use your favorite agents in isolated Git worktrees, locally or over SSH.",
     "homepage": "https://emdash.com/classic",
     "license": "Apache-2.0",
-    "stars": 6306,
-    "forks": 676,
+    "stars": 6356,
+    "forks": 698,
     "open_issues": 92,
     "archived": false,
     "created_at": "2025-08-28T07:19:57Z",
-    "pushed_at": "2026-11-23T23:30:26Z",
+    "pushed_at": "2026-12-07T06:38:36Z",
     "default_branch": "main",
     "topics": [
       "agenticdevelopment",
@@ -34,10 +34,10 @@
     ]
   },
   "languages": {
-    "TypeScript": 21188996,
-    "JavaScript": 70044,
-    "CSS": 64002,
-    "HTML": 14837,
+    "TypeScript": 26096591,
+    "JavaScript": 73282,
+    "CSS": 64622,
+    "HTML": 15301,
     "Nix": 8294,
     "Shell": 6866,
     "MDX": 2259,
@@ -76,6 +76,7 @@
       "tsconfig.base.json"
     ],
     "workflows": [
+      "browser-tests.yml",
       "code-consistency-check.yml",
       "release-canary.yml",
       "release-linux.yml",
@@ -98,10 +99,10 @@
   "key_files": {
     "AGENTS.md": {
       "path": "AGENTS.md",
-      "size_bytes": 24508,
-      "line_count": 419,
+      "size_bytes": 24589,
+      "line_count": 420,
       "truncated": true,
-      "excerpt": "# Project Overview\n\nEmdash is a local-first, cross-platform Electron app for running multiple AI coding\nagents in parallel. Each task is isolated in its own Git worktree and can run locally\nor over SSH, while the desktop app coordinates provider CLIs, ACP chat sessions,\nterminal sessions, issue and PR integrations, diff review, and release packaging.\n\n## Repository Structure\n\nThis is a pnpm workspace monorepo. The Electron app lives in\n`apps/emdash-desktop/` as `@emdash/emdash-desktop`; shared packages live under\n`packages/`. Unless a path is prefixed with `packages/` or another app, app paths\nsuch as `src/...`, `drizzle/`, `scripts/`, and `build/` are relative to\n`apps/emdash-desktop/`.\n\nRepo root:\n\n- `.claude/` - Local Claude agent settings for this checkout.\n- `.github/` - GitHub issue templates, reusable actions, CI, and release workflows.\n- `agents/` - Agent-facing architecture, workflow, convention, integration, and risk docs.\n- `apps/emdash-desktop/` - The Electron desktop app.\n- `apps/workspace-server/` - Remote workspace server and its Docker-based dev stack.\n- `packages/chat-ui/` - Shared transcript and ACP chat renderer with Storybook coverage.\n- `packages/core/` - Transport-agnostic runtime primitives, including ACP session logic.\n- `packages/plugins/` - Agent provider plugin definitions, hooks, and ACP adapters.\n- `packages/shared/` - Shared primitives such as result types, logging, and markdown helpers.\n- `packages/theme/` - Theme token codegen that emits the generated theme CSS.\n- `packages/ui/` - Shared React UI components, theme tokens, recipes, and primitives.\n- `packages/wire/` - Typed wire protocol contracts shared by app and workspace server.\n- `pnpm-workspace.yaml` - Workspace package globs for `apps/*` and `packages/**`.\n- Root config files - `package.json`, `nx.json`, `.nvmrc`, `.oxfmtrc.json`,\n  `.oxlintrc.json`, and lockfile/configuration owned at the workspace root.\n\nInside `apps/emdash-desktop/`:\n\n- `build/` - Electron packaging assets; avoid edits unless working on packaging/signing.\n- `drizzle/` - Generated Drizzle SQL migrations and metadata.\n- `scripts/` - Release, verification, and build support scripts.\n- `src/main/` - Electron main process: bootstrap, Wire gateway, DB, and host services.\n- `src/entry/` - Electron entry points: `main.ts` (main process) and `preload.ts`, the typed\n  preload bridge exposed to the renderer.\n- `src/renderer/` - React composition shell, shared browser infrastructure, and tests.\n- `src/core/` - Vertical slices with portable APIs, Node implementations, browser UI, and manifests.\n- `src/types/` - Ambient and cross-cutting TypeScript declarations.\n- `tooling/` - App-level development and test infrastructure not bundled into production.\n\n## Build & Development Commands\n\nThe only prerequisite is any `pnpm` on PATH: the root `package.json` pins\n`packageManager: pnpm@10.28.2` and `devEngines.runtime` node `24.14.0` with\n`onFail: \"download\"`, so pnpm provisions the pinned toolchain itself (no nvm or\ncorepack). The committed `mise.toml` is an optional convenience for mise users.\nRoot scripts are powered by Nx and run package targets in dependency order with\nlocal caching where configured.\n\nGolden-path commands (see [Developer flows](agents/workflows/flows.md) for the\nfull index \u2014 one blessed command per flow, database flows, Storybook,\npackaging, remote development, and escape hatches):\n\n```bash\npnpm install        # complete setup from the repo root \u2014 nothing else needed\npnpm run doctor     # report-only environment health check\npnpm run dev        # full workspace dev (root); app-only from apps/emdash-desktop/\npnpm run build      # build all workspace projects\npnpm run check      # full merge gate: format, lint, typecheck, test\n```\n\nThe four gate commands also run individually from the repo root:\n\n```bash\npnpm run format\npnpm run lint\npnpm run typecheck\npnpm run test\n```\n\nUse an isolated development database for schema or migration work:\n\n```bash\nEMDASH_DB_FILE=/tmp/emdash-scratch.db pnpm run dev\n```\n\nRun focused database validation from `apps/emdash-desktop/`:\n\n```bash\npnpm run db:fixtures\npnpm run test:migrations\n```\n\nDeploy releases only when explicitly asked to do release work:\n\n```bash\ngh workflow run release-prod.yml --ref main -f arch=both\ngh workflow run release-canary.yml --ref main -f arch=both\ngh workflow run release-workspace-server.yml --ref main -f channel=stable\n```\n\nProduction releases publish artifacts to GitHub Releases and Cloudflare R2. Canary\nreleases currently publish to R2 only. See\n[workspace-server packaging](apps/workspace-server/docs/packaging.md) for its independent release\nand channel rules.\n\n## Code Style & Conventions\n\n- Use `pnpm`; do not introduce npm or yarn lockfile churn.\n- Format with `oxfmt`; config is `.oxfmtrc.json`.\n- Keep formatted lines near the configured `printWidth` of 100 characters.\n- Use 2 spaces, semicolons, single quotes in TS, double quotes in JSX, LF endings,\n  trailing commas where valid in ES5, and sorted imports.\n- Lint with `oxlint`; config is `.oxlintrc.json` with correctness, TypeScript, React\n  hooks, and local repo rules enabled.\n- TypeScript strict mode is enabled; app targets share `apps/emdash-desktop/tsconfig.json`.\n- Avoid `any`; if a registry or boundary needs it, keep the escape local and documented.\n- Use top-level `import` statements; do not use `require()`.\n- Never re-export as a shortcut; import from the original source.\n- Components use `PascalCase`; hooks use `useX` camelCase or an existing local pattern.\n- Tests use `*.test.ts` or `*.test.tsx`.\n- Slice Wire controllers live in `src/core/features/<feature>/node/` and are aggregated by\n  `src/core/manifests/node/controllers.ts`; they delegate to imported operation or service\n  functions.\n- Renderer-main calls go through Wire via the seeded connection seam in\n  `src/core/primitives/wire/browser/connection.ts`: the renderer bootstrap seeds it once at\n  startup, and each slice exposes a typed domain client from its `api/` (for example\n  `getMcpClient()`) built on `domainClient`.\n- Feature UI lives under `src/core/features/<feature>/browser/`; the editor slice owns Monaco and\n  file rendering under `src/core/features/editor/browser/`; portable browser primitives (modals,\n  views, navigation, commands, scoped stores) live under `src/core/primitives/`; the thin\n  renderer host shell lives under `src/renderer/lib/`.\n- New feature modals and views must be exposed through the owning slice's `contributions/browser.ts`\n  and aggregated by `src/core/manifests/browser/browser-contributions.ts`.\n- New task tabs contribute providers through `src/core/features/<feature>/contributions/tabs.ts`,\n  aggregated by `src/core/manifests/browser/task-tab-contributions.ts`; the workbench registry\n  lives at `src/core/features/workbench/api/browser/task-tab-registry.ts`.\n- New commands are defined with `defineCommand` (`src/core/primitives/commands/`) in the owning\n  slice's `contributions/commands.ts`, aggregated by\n  `src/core/manifests/shared/command-catalog.ts`; view scopes\n  (`src/core/primitives/view-scopes/`) bind availability and implementation.\n- Commit messages should follow Conventional Commits:\n\n```text\n<type>(<scope>): <short imperative summary>\n\nExamples:\nfix(opencode): change initialPromptFlag from -p to --prompt for TUI\nfeat(docs): add changelog tab with GitHub releases integration\n```\n\n## Architecture Notes\n\n```mermaid\nflowchart LR\n  User[User] --> Renderer[React renderer]\n  Renderer --> Clients[Typed Wire domain clients]\n  Clients --> Seam[Seeded wire connection seam]\n  Seam --> Preload[Preload wire port]\n  Preload --> Main[Electron main process]\n  Main --> Gateway[Desktop Wire gateway]\n  Gateway --> Controllers[Slice Wire controllers]\n  Controllers --> Services[Domain services]\n  Services --> DB[(SQLite via Drizzle)]\n  Services --> Runtime[Runtime services]\n  Runtime --> PTY[PTY sessions]\n  Runtime --> ACP[ACP sessions]\n  Runtime --> SSH[SSH and SFTP]\n  Services --> VCS[Git, GitHub, GitLab, PRs]\n  Services --> Issues[Issue integrations]\n  Services --> MCP[MCP and skills]\n  ACP --> CoreAcp[@emdash/core ACP runtime]\n  ACP --> Plugins[@emdash/plugins providers]\n  Renderer --> ChatUI[@emdash/chat-ui]\n  Main --> Events[Live models and typed events]\n  Events --> Renderer\n```\n\nThe app boots from `src/entry/main.ts`, which runs the phased bootstrap in\n`src/main/bootstrap/` (environment, database, window creation, recovery). Renderer-main\ntraffic is served by the desktop Wire gateway (`src/main/gateway/desktop-wire.ts`) from the\ncontract assembled in `src/core/manifests/shared/desktop-wire-contract.ts` and the controllers\naggregated in `src/core/manifests/node/controllers.ts`. The preload bridge\n(`src/entry/preload.ts`) exposes only `requestWirePort` and `getPathForFile`. The renderer is\na React app that calls typed Wire domain clients, subscribes to live models and typed events,\nand coordinates views, tabs, modals, commands, project state, terminal state, and task\nworkflows.\n\nTask execution has two runtime paths. Legacy/TUI conversations run through PTY\nservices under `packages/core/src/services/pty/` and the terminal/TUI runtimes under\n`packages/core/src/runtimes/terminals/` and `packages/core/src/runtimes/tui-agents/`.\nStructured chat conversations use ACP: provider plugins in `packages/plugins/` expose\nACP behavior, `packages/core/src/runtimes/acp/` owns protocol/session state, terminal\nmanagement, and process hosting, the desktop launches that runtime as a Wire component worker\nfrom `src/main/gateway/entries/acp.ts` (`src/main/core/acp/` bridges agent status), and\n`src/core/features/conversations/browser/acp/` maps updates into `@emdash/chat-ui`.\n\nMain-process adapter domains live under `src/main/core/`: ACP, agent status, app,\ndependencies, file search, files, Git, preview servers, provider accounts, runtime,\nshared, terminal shell, and utils. Portable domain logic lives in vertical slices\nunder `src/core/` and in `packages/core/` (for example PTY services under\n`packages/core/src/services/pty/` and resource monitoring under\n`packages/core/src/runtimes/resource-usage/`). Expected failures should use the\n`Result<T, E>` pattern from `@emdash/shared` or the app-local result helpers.\n\n## Testing Strategy\n\nLocal merge gate:\n\n```bash\npnpm run format\npnpm run lint\npnpm run typecheck\npnpm run test\n```\n\n- Root `pnpm run test` uses Nx to run every workspace package test target.\n- App tests run with Vitest projects in `apps/emdash-desktop/vitest.config.ts`.\n- App `node` tests cover `src/**/*.test.ts` except DB, migration, and browser tests.\n- App `main-db` tests cover main-process integration tests that need real SQLite.\n- App `fixtures` tests generate DB fixtures via `pnpm run db:fixtures`.\n- App `migrations` tests validate Drizzle migrations via `pnpm run test:migrations`.\n- App `scripts` tests cover release and support scripts under `scripts/**/*.test.ts`.\n- App `browser` tests use Playwright-backed `@vitest/browser` for renderer behavior.\n- `packages/core` has ACP, dependency, plugin helper, Git, FS, and runtime unit tests.\n- `packages/chat-ui` has node, browser, perf, and benchmark test targets.\n- `packages/ui`, `packages/shared`, and `packages/plugins` run their package-local tests.\n- Integration-style tests create temporary repos and worktrees in `os.tmpdir()`.\n- CI runs `.github/workflows/code-consistency-check.yml` with `nx affected` for\n  `format:check`, `typecheck`, `lint`, and `test` on touched projects and\n  dependents; the Playwright-backed `browser` Vitest projects are skipped there.\n- Tests are still expected locally before merge even where CI coverage is narrower.\n\n## Security & Compliance\n\n- The project is licensed under Apache-2.0; see `LICENSE.md`.\n- Do not commit secrets, tokens, private keys, app databases, logs, build artifacts,\n  generated dependency folders, or release artifacts.\n- Application secrets are stored through encrypted app secret services and Electron\n  safe storage; SSH credentials are managed through SSH services and OS-backed storage.\n- Release secrets live in GitHub Actions secrets, including PostHog, Cloudflare R2,\n  Apple signing/notarization, Azure Trusted Signing, and Cachix credentials.\n- Telemetry must remain optional; users can disable it with `TELEMETRY_ENABLED=false`\n  or in app settings.\n- File logging must preserve redaction of common secret patterns.\n- PTY environment construction must go through `packages/core/src/services/pty/api/terminal-env.ts`.\n- Treat ACP process spawning, SSH command construction, shell escaping, PTY spawning,\n  and worktree paths as security-sensitive.\n- Do not bypass path-safety, shell escaping, or validation helpers.\n- Use `pnpm-lock.yaml` for dependency integrity and review dependency changes.\n- This checkout does not define repo-local Dependabot config, CODEOWNERS, or SECURITY.md;\n  do not assume extra repository-owned security automation beyond the workflows present\n  in `.github/workflows/`.\n- Dependency changes must keep `pnpm-lock.yaml` in sync, preserve `packageManager` and\n  `pnpm.onlyBuiltDependencies`, and avoid introducing new install scripts or native\n  builds without explicit review.\n- CI installs with `pnpm install --frozen-lockfile --ignore-scripts` in\n  `.github/workflows/code-consistency-check.yml`; changes that rely on install-time\n  side effects need clear justification.\n- Prefer existing dependencies and workspace packages over adding new third-party\n  packages. When adding a dependency, document why the existing stack is insufficient\n  and check license/security posture before committing the lockfile change.\n\n## Agent Guardrails\n\n- Start with this file for repo-wide context and required commands.\n- Load only the relevant `agents/` topic page for the area you are changing.\n- Prefer updating the smallest applicable `agents/` page over expanding this file.\n- If nested `AGENTS.md` files are added later, the closest file to the edited path wins.\n- Explicit user or maintainer instructions override this file.\n- Do not hand-edit numbered Drizzle migrations or `drizzle/meta/`.\n- Use `pnpm run db:generate` for new migrations, then update fixtures and migration tests.\n- Avoid editing `dist/`, `release/`, `out/`, `build/`, and generated package artifacts\n  unless the task is explicitly about packaging, signing, or release behavior.\n- Do not dispatch release workflows, publish packages, upload artifacts, or trigger\n  external deployments unless the user explicitly asks for release work.\n- Treat `src/main/core/acp/`, `packages/core/src/services/pty/`,\n  `src/core/services/ssh/`, `src/main/db/`, updater code, and provider process\n  spawning as high risk.\n- Read the matching `agents/risky-areas/` page before touching database, PTY, SSH, or\n  updater code.\n- Do not weaken shell quoting, spawn behavior, env allowlists, path validation, or\n  secret redaction casually.\n- Prefer existing service, provider, plugin, Wire, modal, view, tab, and store patterns\n  over new abstractions.\n- New Wire procedures belong in the owning slice's `api/` contract with a controller in\n  `node/`, registered through `src/core/manifests/shared/desktop-wire-contract.ts` and\n  `src/core/manifests/node/controllers.ts`.\n- Keep renderer-main calls on typed Wire contracts, live models, and typed events. The preload\n  bridge should stay small; add direct `window.electronAPI` surface only when an\n  Electron/browser primitive cannot fit the Wire path.\n- Access task and Project MobX stores through selectors and task view hooks:\n  `getTaskStore`, `asProvisioned`, `taskViewKind`, `getTaskManagerStore`,\n  `getProjectStore`, `asAvailableProject`, `getProjectHostAccess`, `useTaskViewKind`, `useWorkspace`,\n  `useWorkspaceId`, `useDevServers`, `useWorkspaceViewModel`, `useConversations`,\n  and `useTerminals`.\n- Never use `asProvisioned(...)!` or `asAvailableProject(...)!`; use explicit null checks.\n- State guards must check `kind !== 'ready'` rather than enumerating non-ready states.\n- Access task"
+      "excerpt": "# Project Overview\n\nEmdash is a local-first, cross-platform Electron app for running multiple AI coding\nagents in parallel. Each task is isolated in its own Git worktree and can run locally\nor over SSH, while the desktop app coordinates provider CLIs, ACP chat sessions,\nterminal sessions, issue and PR integrations, diff review, and release packaging.\n\n## Repository Structure\n\nThis is a pnpm workspace monorepo. The Electron app lives in\n`apps/emdash-desktop/` as `@emdash/emdash-desktop`; shared packages live under\n`packages/`. Unless a path is prefixed with `packages/` or another app, app paths\nsuch as `src/...`, `drizzle/`, `scripts/`, and `build/` are relative to\n`apps/emdash-desktop/`.\n\nRepo root:\n\n- `.claude/` - Local Claude agent settings for this checkout.\n- `.github/` - GitHub issue templates, reusable actions, CI, and release workflows.\n- `agents/` - Agent-facing architecture, workflow, convention, integration, and risk docs.\n- `apps/emdash-desktop/` - The Electron desktop app.\n- `apps/workspace-server/` - Remote workspace server and its Docker-based dev stack.\n- `packages/chat-ui/` - Shared transcript and ACP chat renderer with Storybook coverage.\n- `packages/core/` - Transport-agnostic runtime primitives, including ACP session logic.\n- `packages/plugins/` - Agent provider plugin definitions, hooks, and ACP adapters.\n- `packages/shared/` - Shared primitives such as result types, logging, and markdown helpers.\n- `packages/theme/` - Theme token codegen that emits the generated theme CSS.\n- `packages/ui/` - Shared React UI components, theme tokens, recipes, and primitives.\n- `packages/wire/` - Typed wire protocol contracts shared by app and workspace server.\n- `pnpm-workspace.yaml` - Workspace package globs for `apps/*` and `packages/**`.\n- Root config files - `package.json`, `nx.json`, `.nvmrc`, `.oxfmtrc.json`,\n  `.oxlintrc.json`, and lockfile/configuration owned at the workspace root.\n\nInside `apps/emdash-desktop/`:\n\n- `build/` - Electron packaging assets; avoid edits unless working on packaging/signing.\n- `drizzle/` - Generated Drizzle SQL migrations and metadata.\n- `scripts/` - Release, verification, and build support scripts.\n- `src/main/` - Electron main process: bootstrap, Wire gateway, DB, and host services.\n- `src/entry/` - Electron entry points: `main.ts` (main process) and `preload.ts`, the typed\n  preload bridge exposed to the renderer.\n- `src/renderer/` - React composition shell, shared browser infrastructure, and tests.\n- `src/core/` - Vertical slices with portable APIs, Node implementations, browser UI, and manifests.\n- `src/types/` - Ambient and cross-cutting TypeScript declarations.\n- `tooling/` - App-level development and test infrastructure not bundled into production.\n\n## Build & Development Commands\n\nThe only prerequisite is any `pnpm` on PATH: the root `package.json` pins\n`packageManager: pnpm@10.28.2` and `devEngines.runtime` node `24.14.0` with\n`onFail: \"download\"`, so pnpm provisions the pinned toolchain itself (no nvm or\ncorepack). The committed `mise.toml` is an optional convenience for mise users.\nRoot scripts are powered by Nx and run package targets in dependency order with\nlocal caching where configured.\n\nGolden-path commands (see [Developer flows](agents/workflows/flows.md) for the\nfull index \u2014 one blessed command per flow, database flows, Storybook,\npackaging, remote development, and escape hatches):\n\n```bash\npnpm install        # complete setup from the repo root \u2014 nothing else needed\npnpm run doctor     # report-only environment health check\npnpm run dev        # full workspace dev (root); app-only from apps/emdash-desktop/\npnpm run build      # build all workspace projects\npnpm run check      # full merge gate: format, lint, typecheck, test\n```\n\nThe four gate commands also run individually from the repo root:\n\n```bash\npnpm run format\npnpm run lint\npnpm run typecheck\npnpm run test\n```\n\nUse an isolated development database for schema or migration work:\n\n```bash\nEMDASH_DB_FILE=/tmp/emdash-scratch.db pnpm run dev\n```\n\nRun focused database validation from `apps/emdash-desktop/`:\n\n```bash\npnpm run db:fixtures\npnpm run test:migrations\n```\n\nDeploy releases only when explicitly asked to do release work:\n\n```bash\ngh workflow run release-prod.yml --ref main -f arch=both\ngh workflow run release-canary.yml --ref main -f arch=both\ngh workflow run release-workspace-server.yml --ref main -f channel=stable\n```\n\nProduction releases publish artifacts to GitHub Releases and Cloudflare R2. Canary\nreleases currently publish to R2 only. See\n[workspace-server packaging](apps/workspace-server/docs/packaging.md) for its independent release\nand channel rules.\n\n## Code Style & Conventions\n\n- Use `pnpm`; do not introduce npm or yarn lockfile churn.\n- Format with `oxfmt`; config is `.oxfmtrc.json`.\n- Keep formatted lines near the configured `printWidth` of 100 characters.\n- Use 2 spaces, semicolons, single quotes in TS, double quotes in JSX, LF endings,\n  trailing commas where valid in ES5, and sorted imports.\n- Lint with `oxlint`; config is `.oxlintrc.json` with correctness, TypeScript, React\n  hooks, and local repo rules enabled.\n- TypeScript strict mode is enabled; app targets share `apps/emdash-desktop/tsconfig.json`.\n- Avoid `any`; if a registry or boundary needs it, keep the escape local and documented.\n- Use top-level `import` statements; do not use `require()`.\n- Never re-export as a shortcut; import from the original source.\n- Components use `PascalCase`; hooks use `useX` camelCase or an existing local pattern.\n- Tests use `*.test.ts` or `*.test.tsx`.\n- Slice Wire controllers live in `src/core/features/<feature>/node/` and are aggregated by\n  `src/core/manifests/node/controllers.ts`; they delegate to imported operation or service\n  functions.\n- Renderer-main calls go through Wire via the seeded connection seam in\n  `src/core/primitives/wire/browser/connection.ts`: the renderer bootstrap seeds it once at\n  startup, and each slice exposes a typed domain client from its `api/` (for example\n  `getMcpClient()`) built on `domainClient`.\n- Feature UI lives under `src/core/features/<feature>/browser/`; the editor slice owns Monaco and\n  file rendering under `src/core/features/editor/browser/`; portable browser primitives (modals,\n  views, navigation, commands, scoped stores) live under `src/core/primitives/`; the thin\n  renderer host shell lives under `src/renderer/lib/`.\n- New feature modals and views must be exposed through the owning slice's `contributions/browser.ts`\n  and aggregated by `src/core/manifests/browser/browser-contributions.ts`.\n- New task tabs contribute providers through `src/core/features/<feature>/contributions/tabs.ts`,\n  aggregated by `src/core/manifests/browser/task-tab-contributions.ts`; the workbench registry\n  lives at `src/core/features/workbench/api/browser/task-tab-registry.ts`.\n- New commands are defined with `defineCommand` (`src/core/primitives/commands/`) in the owning\n  slice's `contributions/commands.ts`, aggregated by\n  `src/core/manifests/shared/command-catalog.ts`; view scopes\n  (`src/core/primitives/view-scopes/`) bind availability and implementation.\n- Commit messages should follow Conventional Commits:\n\n```text\n<type>(<scope>): <short imperative summary>\n\nExamples:\nfix(opencode): change initialPromptFlag from -p to --prompt for TUI\nfeat(docs): add changelog tab with GitHub releases integration\n```\n\n## Architecture Notes\n\n```mermaid\nflowchart LR\n  User[User] --> Renderer[React renderer]\n  Renderer --> Clients[Typed Wire domain clients]\n  Clients --> Seam[Seeded wire connection seam]\n  Seam --> Preload[Preload wire port]\n  Preload --> Main[Electron main process]\n  Main --> Gateway[Desktop Wire gateway]\n  Gateway --> Controllers[Slice Wire controllers]\n  Controllers --> Services[Domain services]\n  Services --> DB[(SQLite via Drizzle)]\n  Services --> Runtime[Runtime services]\n  Runtime --> PTY[PTY sessions]\n  Runtime --> ACP[ACP sessions]\n  Runtime --> SSH[SSH and SFTP]\n  Services --> VCS[Git, GitHub, GitLab, PRs]\n  Services --> Issues[Issue integrations]\n  Services --> MCP[MCP and skills]\n  ACP --> CoreAcp[@emdash/core ACP runtime]\n  ACP --> Plugins[@emdash/plugins providers]\n  Renderer --> ChatUI[@emdash/chat-ui]\n  Main --> Events[Live models and typed events]\n  Events --> Renderer\n```\n\nThe app boots from `src/entry/main.ts`, which runs the phased bootstrap in\n`src/main/bootstrap/` (environment, database, window creation, recovery). Renderer-main\ntraffic is served by the desktop Wire gateway (`src/main/gateway/desktop-wire.ts`) from the\ncontract assembled in `src/core/manifests/shared/desktop-wire-contract.ts` and the controllers\naggregated in `src/core/manifests/node/controllers.ts`. The preload bridge\n(`src/entry/preload.ts`) exposes only `requestWirePort` and `getPathForFile`. The renderer is\na React app that calls typed Wire domain clients, subscribes to live models and typed events,\nand coordinates views, tabs, modals, commands, project state, terminal state, and task\nworkflows.\n\nTask execution has two runtime paths. Legacy/TUI conversations run through PTY\nservices under `packages/core/src/services/pty/` and the terminal/TUI runtimes under\n`packages/core/src/runtimes/terminals/` and `packages/core/src/runtimes/tui-agents/`.\nStructured chat conversations use ACP: provider plugins in `packages/plugins/` expose\nACP behavior, `packages/core/src/runtimes/acp/` owns protocol/session state, terminal\nmanagement, and process hosting, the desktop launches that runtime as a Wire component worker\nfrom `src/main/gateway/entries/acp.ts` (`src/main/core/acp/` bridges agent status), and\n`src/core/features/conversations/browser/acp/` maps updates into `@emdash/chat-ui`.\n\nMain-process adapter domains live under `src/main/core/`: ACP, agent status, app,\ndependencies, file search, files, Git, preview servers, provider accounts, runtime,\nshared, terminal shell, and utils. Portable domain logic lives in vertical slices\nunder `src/core/` and in `packages/core/` (for example PTY services under\n`packages/core/src/services/pty/` and resource monitoring under\n`packages/core/src/runtimes/resource-usage/`). Expected failures should use the\n`Result<T, E>` pattern from `@emdash/shared` or the app-local result helpers.\n\n## Testing Strategy\n\nLocal merge gate:\n\n```bash\npnpm run format\npnpm run lint\npnpm run typecheck\npnpm run test\n```\n\n- Root `pnpm run test` uses Nx to run every workspace package test target.\n- App tests run with Vitest projects in `apps/emdash-desktop/vitest.config.ts`.\n- App `node` tests cover `src/**/*.test.ts` except DB, migration, and browser tests.\n- App `main-db` tests cover main-process integration tests that need real SQLite.\n- App `fixtures` tests generate DB fixtures via `pnpm run db:fixtures`.\n- App `migrations` tests validate Drizzle migrations via `pnpm run test:migrations`.\n- App `scripts` tests cover release and support scripts under `scripts/**/*.test.ts`.\n- App `browser` tests use Playwright-backed `@vitest/browser` for renderer behavior.\n- `packages/core` has ACP, dependency, plugin helper, Git, FS, and runtime unit tests.\n- `packages/chat-ui` has node, browser, perf, and benchmark test targets.\n- `packages/ui`, `packages/shared`, and `packages/plugins` run their package-local tests.\n- Integration-style tests create temporary repos and worktrees in `os.tmpdir()`.\n- CI runs `.github/workflows/code-consistency-check.yml` with `nx affected` for\n  `format:check`, `typecheck`, `lint`, and `test` on touched projects and\n  dependents; the Playwright-backed `browser` Vitest projects are skipped there and run\n  instead in `.github/workflows/browser-tests.yml` for affected projects.\n- Tests are still expected locally before merge even where CI coverage is narrower.\n\n## Security & Compliance\n\n- The project is licensed under Apache-2.0; see `LICENSE.md`.\n- Do not commit secrets, tokens, private keys, app databases, logs, build artifacts,\n  generated dependency folders, or release artifacts.\n- Application secrets are stored through encrypted app secret services and Electron\n  safe storage; SSH credentials are managed through SSH services and OS-backed storage.\n- Release secrets live in GitHub Actions secrets, including PostHog, Cloudflare R2,\n  Apple signing/notarization, Azure Trusted Signing, and Cachix credentials.\n- Telemetry must remain optional; users can disable it with `TELEMETRY_ENABLED=false`\n  or in app settings.\n- File logging must preserve redaction of common secret patterns.\n- PTY environment construction must go through `packages/core/src/services/pty/api/terminal-env.ts`.\n- Treat ACP process spawning, SSH command construction, shell escaping, PTY spawning,\n  and worktree paths as security-sensitive.\n- Do not bypass path-safety, shell escaping, or validation helpers.\n- Use `pnpm-lock.yaml` for dependency integrity and review dependency changes.\n- This checkout does not define repo-local Dependabot config, CODEOWNERS, or SECURITY.md;\n  do not assume extra repository-owned security automation beyond the workflows present\n  in `.github/workflows/`.\n- Dependency changes must keep `pnpm-lock.yaml` in sync, preserve `packageManager` and\n  `pnpm.onlyBuiltDependencies`, and avoid introducing new install scripts or native\n  builds without explicit review.\n- CI installs with `pnpm install --frozen-lockfile --ignore-scripts` in\n  `.github/workflows/code-consistency-check.yml`; changes that rely on install-time\n  side effects need clear justification.\n- Prefer existing dependencies and workspace packages over adding new third-party\n  packages. When adding a dependency, document why the existing stack is insufficient\n  and check license/security posture before committing the lockfile change.\n\n## Agent Guardrails\n\n- Start with this file for repo-wide context and required commands.\n- Load only the relevant `agents/` topic page for the area you are changing.\n- Prefer updating the smallest applicable `agents/` page over expanding this file.\n- If nested `AGENTS.md` files are added later, the closest file to the edited path wins.\n- Explicit user or maintainer instructions override this file.\n- Do not hand-edit numbered Drizzle migrations or `drizzle/meta/`.\n- Use `pnpm run db:generate` for new migrations, then update fixtures and migration tests.\n- Avoid editing `dist/`, `release/`, `out/`, `build/`, and generated package artifacts\n  unless the task is explicitly about packaging, signing, or release behavior.\n- Do not dispatch release workflows, publish packages, upload artifacts, or trigger\n  external deployments unless the user explicitly asks for release work.\n- Treat `src/main/core/acp/`, `packages/core/src/services/pty/`,\n  `src/core/services/ssh/`, `src/main/db/`, updater code, and provider process\n  spawning as high risk.\n- Read the matching `agents/risky-areas/` page before touching database, PTY, SSH, or\n  updater code.\n- Do not weaken shell quoting, spawn behavior, env allowlists, path validation, or\n  secret redaction casually.\n- Prefer existing service, provider, plugin, Wire, modal, view, tab, and store patterns\n  over new abstractions.\n- New Wire procedures belong in the owning slice's `api/` contract with a controller in\n  `node/`, registered through `src/core/manifests/shared/desktop-wire-contract.ts` and\n  `src/core/manifests/node/controllers.ts`.\n- Keep renderer-main calls on typed Wire contracts, live models, and typed events. The preload\n  bridge should stay small; add direct `window.electronAPI` surface only when an\n  Electron/browser primitive cannot fit the Wire path.\n- Access task and Project MobX stores through selectors and task view hooks:\n  `getTaskStore`, `asProvisioned`, `taskViewKind`, `getTaskManagerStore`,\n  `getProjectStore`, `asAvailableProject`, `getProjectHostAccess`, `useTaskViewKind`, `useWorkspace`,\n  `useWorkspaceId`, `useDevServers`, `useWorkspaceViewModel`, `useConversations`,\n  and `useTerminals`.\n- Never use `asProvisioned(...)!` or `asAvailableProject(...)!`; use explicit null checks.\n- State guards must"
     },
     "CLAUDE.md": {
       "path": "CLAUDE.md",
@@ -147,12 +148,19 @@
     }
   },
   "workflow_samples": {
+    "browser-tests.yml": {
+      "path": ".github/workflows/browser-tests.yml",
+      "size_bytes": 5936,
+      "line_count": 166,
+      "truncated": true,
+      "excerpt": "name: Browser Tests\n\n# Runs the Playwright-backed `browser` Vitest projects, which the `test` job in\n# code-consistency-check.yml omits. Only projects affected by the change run.\n# See agents/workflows/testing.md (\"Running The Browser Projects\").\n\non:\n  pull_request:\n    branches: [main]\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n  cancel-in-progress: true\n\n# Least privilege for GITHUB_TOKEN: nothing writes back to the repository.\npermissions:\n  contents: read\n\nenv:\n  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'\n\njobs:\n  affected:\n    name: affected browser projects\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    outputs:\n      matrix: ${{ steps.plan.outputs.matrix }}\n      has-tests: ${{ steps.plan.outputs.has-tests }}\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n\n      - name: Derive Nx SHAs for affected\n        uses: nrwl/nx-set-shas@v4\n\n      - name: Setup pnpm\n        uses: pnpm/action-setup@v4\n        with:\n          version: 10.28.2\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n          cache: 'pnpm'\n\n      - name: Install dependencies\n        run: pnpm install --frozen-lockfile --ignore-scripts\n\n      - name: Plan browser test jobs\n        id: plan\n        # The app browser project must run in shards: one process exceeds Playwright's\n        # 10,000-object limit per connection. Each of the 4 groups runs every 4th of the\n        # 34 shards, one Vitest process per shard.\n        env:\n          DESKTOP_SHARDS: 34\n          DESKTOP_GROUPS: 4\n        run: |\n          if git diff --name-only \"$NX_BASE...$NX_HEAD\" -- .github/workflows/browser-tests.yml | grep -q .; then\n            echo \"Workflow file changed; planning all browser projects.\"\n            affected='[\"@emdash/chat-ui\",\"@emdash/emdash-desktop\"]'\n          else\n            affected=$(pnpm exec nx show projects --affected -t test --json)\n          fi\n          echo \"Affected projects: $affected\"\n          include='[]'\n          if jq -e 'any(. == \"@emdash/chat-ui\")' <<<\"$affected\" >/dev/null; then\n            include=$(jq -c '. + [{name: \"chat-ui\", dir: \"packages/chat-ui\",\n              group: 1, groups: 1, shards: 1}]' <<<\"$include\")\n          fi\n          if jq -e 'any(. == \"@emdash/emdash-desktop\")' <<<\"$affected\" >/dev/null; then\n            for group in $(seq 1 \"$DESKTOP_GROUPS\"); do\n              include=$(jq -c --argjson g \"$group\" --argjson n \"$DESKTOP_GROUPS\" \\\n                --argjson s \"$DESKTOP_SHARDS\" \\\n                '. + [{name: \"desktop \\($g)/\\($n)\", dir: \"apps/emdash-desktop\",\n                  group: $g, groups: $n, shards: $s}]' <<<\"$include\")\n            done\n          fi\n          echo \"matrix=$(jq -c '{include: .}' <<<\"$include\")\" >> \"$GITHUB_OUTPUT\"\n          echo \"has-tests=$(jq -c 'length > 0' <<<\"$include\")\" >> \"$GITHUB_OUTPUT\"\n\n  browser:\n    name: browser (${{ matrix.name }})\n    needs: affected\n    if: needs.affected.outputs.has-tests == 'true'\n    # Pin Ubuntu 24.04: pinned Playwright does not ship chromium-headless-shell for ubuntu-26.04.\n    runs-on: ubuntu-24.04\n    timeout-minutes: 30\n    strategy:\n      fail-fast: false\n      matrix: ${{ fromJSON(needs.affected.outputs.matrix) }}\n    env:\n      # Both Vitest configs omit their browser projects when CI is set unless this opts in.\n      EMDASH_TEST_BROWSER_IN_CI: '1'\n\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n        with:\n          persist-credentials: false\n\n      - name: Setup pnpm\n        uses: pnpm/action-setup@v4\n        with:\n          version: 10.28.2\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n          cache: 'pnpm'\n\n      - name: Install dependencies\n        # Lifecycle scripts stay off as in code-consistency-check.yml; the browser\n        # projects need no native modules.\n        run: |\n          for attempt in 1 2 3; do\n            pnpm install --frozen-lockfile --ignore-scripts && break\n            if [ \"$attempt\" -eq 3 ]; then\n              echo \"pnpm install failed after 3 attempts\"\n              exit 1\n            fi\n            echo \"Install failed (attempt $attempt). Retrying in 10s...\"\n            sleep 10\n          done\n\n      - name: Install Playwright Chromium headless shell\n        working-directory: ${{ matrix.dir }}\n        run: pnpm exec pla"
+    },
     "code-consistency-check.yml": {
       "path": ".github/workflows/code-consistency-check.yml",
-      "size_bytes": 3125,
-      "line_count": 97,
+      "size_bytes": 3632,
+      "line_count": 108,
       "truncated": false,
-      "excerpt": "name: Code Consistency Check\n\non:\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\n\njobs:\n  checks:\n    name: ${{ matrix.name }}\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - name: format-check\n            target: format:check\n          - name: lint\n            target: lint\n          - name: typecheck\n            target: typecheck\n          - name: test\n            target: test\n    env:\n      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'\n\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n\n      - name: Derive Nx SHAs for affected\n        uses: nrwl/nx-set-shas@v4\n\n      - name: Setup pnpm\n        uses: pnpm/action-setup@v4\n        with:\n          version: 10.28.2\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n          cache: 'pnpm'\n\n      - name: Install dependencies\n        # The checks only need JS/TS tooling from the workspace install. Skip\n        # lifecycle scripts to avoid flaky node-gyp/native module builds in CI.\n        run: |\n          for attempt in 1 2 3; do\n            pnpm install --frozen-lockfile --ignore-scripts && break\n            if [ \"$attempt\" -eq 3 ]; then\n              echo \"pnpm install failed after 3 attempts\"\n              exit 1\n            fi\n            echo \"Install failed (attempt $attempt). Retrying in 10s...\"\n            sleep 10\n          done\n\n      - name: Install native test dependencies\n        if: matrix.target == 'test'\n        # The install above keeps --ignore-scripts, so lifecycle scripts that\n        # provision native modules never run. Two are needed for tests:\n        # - the anchored native side project (system-Node better-sqlite3 copy)\n        #   used by the app's main-db/fixtures/migrations Vitest projects\n        # - node-pty's platform build, used by PTY-dependent worker specs\n        run: |\n          pnpm --dir apps/emdash-desktop/tooling/node-deps install --frozen-lockfile\n          pnpm --filter @emdash/core rebuild node-pty\n          pnpm --filter @emdash/core exec node -e \"require('node-pty')\"\n\n      - name: Run affected ${{ matrix.name }}\n        run: pnpm nx affected -t ${{ matrix.target }}\n\n  packaged-language-servers:\n    runs-on: ubuntu-22.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: pnpm/action-setup@v4\n        with:\n          version: 10.28.2\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n          cache: 'pnpm'\n      - run: pnpm install --frozen-lockfile --ignore-scripts\n      - name: Install Electron system libraries for the packaged-app checks\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y libgtk-3-0 libnss3 libgbm1 libasound2\n      - run: pnpm exec nx build @emdash/core\n      - name: Build and exercise both channels' packaged language servers\n        working-directory: apps/emdash-desktop\n        env:\n          EMDASH_TEST_PACKAGED_LSP: '1'\n        run: pnpm exec vitest run --project scripts scripts/release/lib/packaged-language-servers.test.ts\n"
+      "excerpt": "name: Code Consistency Check\n\non:\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\n\n# Least privilege for GITHUB_TOKEN: every job checks out the repository and nothing writes back\n# (no comments, statuses, releases, or artifacts).\npermissions:\n  contents: read\n\njobs:\n  checks:\n    name: ${{ matrix.name }}\n    runs-on: ubuntu-latest\n    # Job-level permissions replace the workflow-level block, so contents is repeated here.\n    # nrwl/nx-set-shas reads workflow runs through the Actions API to find the last successful\n    # main build on workflow_dispatch; on pull_request it only uses git merge-base.\n    permissions:\n      contents: read\n      actions: read\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - name: format-check\n            target: format:check\n          - name: lint\n            target: lint\n          - name: typecheck\n            target: typecheck\n          - name: test\n            target: test\n    env:\n      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'\n\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n\n      - name: Derive Nx SHAs for affected\n        uses: nrwl/nx-set-shas@v4\n\n      - name: Setup pnpm\n        uses: pnpm/action-setup@v4\n        with:\n          version: 10.28.2\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n          cache: 'pnpm'\n\n      - name: Install dependencies\n        # The checks only need JS/TS tooling from the workspace install. Skip\n        # lifecycle scripts to avoid flaky node-gyp/native module builds in CI.\n        run: |\n          for attempt in 1 2 3; do\n            pnpm install --frozen-lockfile --ignore-scripts && break\n            if [ \"$attempt\" -eq 3 ]; then\n              echo \"pnpm install failed after 3 attempts\"\n              exit 1\n            fi\n            echo \"Install failed (attempt $attempt). Retrying in 10s...\"\n            sleep 10\n          done\n\n      - name: Install native test dependencies\n        if: matrix.target == 'test'\n        # The install above keeps --ignore-scripts, so lifecycle scripts that\n        # provision native modules never run. Two are needed for tests:\n        # - the anchored native side project (system-Node better-sqlite3 copy)\n        #   used by the app's main-db/fixtures/migrations Vitest projects\n        # - node-pty's platform build, used by PTY-dependent worker specs\n        run: |\n          pnpm --dir apps/emdash-desktop/tooling/node-deps install --frozen-lockfile\n          pnpm --filter @emdash/core rebuild node-pty\n          pnpm --filter @emdash/core exec node -e \"require('node-pty')\"\n\n      - name: Run affected ${{ matrix.name }}\n        run: pnpm nx affected -t ${{ matrix.target }}\n\n  packaged-language-servers:\n    runs-on: ubuntu-22.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: pnpm/action-setup@v4\n        with:\n          version: 10.28.2\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n          cache: 'pnpm'\n      - run: pnpm install --frozen-lockfile --ignore-scripts\n      - name: Install Electron system libraries for the packaged-app checks\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y libgtk-3-0 libnss3 libgbm1 libasound2\n      - run: pnpm exec nx build @emdash/core\n      - name: Build and exercise both channels' packaged language servers\n        working-directory: apps/emdash-desktop\n        env:\n          EMDASH_TEST_PACKAGED_LSP: '1'\n        run: pnpm exec vitest run --project scripts scripts/release/lib/packaged-language-servers.test.ts\n"
     },
     "release-prod.yml": {
       "path": ".github/workflows/release-prod.yml",
@@ -172,177 +180,165 @@
   "commit_stats_last_50": {
     "count": 50,
     "date_span": {
-      "newest": "2026-11-23T23:30:26Z",
-      "oldest": "2026-11-01T23:52:49Z"
+      "newest": "2026-12-07T06:38:34Z",
+      "oldest": "2026-12-05T03:47:10Z"
     },
-    "conventional_pct": 50.0,
-    "fix_revert_pct": 22.0,
-    "ai_coauthor_pct": 6.0,
+    "conventional_pct": 76.0,
+    "fix_revert_pct": 64.0,
+    "ai_coauthor_pct": 8.0,
     "top_recent_authors": [
       [
-        "jschwxrz",
-        19
-      ],
-      [
         "kdcokenny",
-        18
+        41
       ],
       [
-        "rabanspiegel",
-        7
+        "tun1r",
+        8
       ],
       [
-        "Kulraj69",
-        3
-      ],
-      [
-        "devinmatte",
-        2
-      ],
-      [
-        "Shivy",
+        "arsalankhan786777",
         1
       ]
     ],
     "sample_commits": [
       {
-        "sha": "c8769892",
-        "date": "2026-11-23T23:30:26Z",
-        "author": "rabanspiegel",
-        "subject": "Merge pull request #3443 from generalaction/feat/ibm-bob-provider",
-        "ai_signal": false
-      },
-      {
-        "sha": "eda78f9f",
-        "date": "2026-11-23T22:45:14Z",
-        "author": "rabanspiegel",
-        "subject": "refactor(agents): simplify Bob workspace trust",
-        "ai_signal": false
-      },
-      {
-        "sha": "e79cd130",
-        "date": "2026-11-23T22:32:42Z",
-        "author": "rabanspiegel",
-        "subject": "feat(agents): add IBM Bob provider",
-        "ai_signal": false
-      },
-      {
-        "sha": "2c48617e",
-        "date": "2026-11-23T21:48:12Z",
-        "author": "rabanspiegel",
-        "subject": "Merge pull request #3440 from shi-vy/fix/hermes-initial-prompt",
-        "ai_signal": false
-      },
-      {
-        "sha": "ff56c1a5",
-        "date": "2026-11-21T01:46:24Z",
-        "author": "Shivy",
-        "subject": "fix(hermes): deliver initial prompts in PTY sessions",
-        "ai_signal": false
-      },
-      {
-        "sha": "ae7df312",
-        "date": "2026-11-20T06:41:16Z",
-        "author": "rabanspiegel",
-        "subject": "Merge pull request #3434 from generalaction/codex/classic-readme",
-        "ai_signal": false
-      },
-      {
-        "sha": "06f374a7",
-        "date": "2026-11-20T06:29:54Z",
-        "author": "rabanspiegel",
-        "subject": "docs(readme): trim repeated Classic mentions",
-        "ai_signal": false
-      },
-      {
-        "sha": "5a3f5b4d",
-        "date": "2026-11-20T06:22:09Z",
-        "author": "rabanspiegel",
-        "subject": "docs(readme): introduce Emdash Classic",
-        "ai_signal": false
-      },
-      {
-        "sha": "0afda106",
-        "date": "2026-11-20T04:21:51Z",
+        "sha": "7d0b7df0",
+        "date": "2026-12-07T06:38:34Z",
         "author": "kdcokenny",
-        "subject": "Merge pull request #3433 from generalaction/v1.2.14",
+        "subject": "Merge pull request #3689 from generalaction/chore/release-1.2.16",
         "ai_signal": false
       },
       {
-        "sha": "16d746b5",
-        "date": "2026-11-20T04:21:23Z",
+        "sha": "4183003d",
+        "date": "2026-12-07T06:32:01Z",
         "author": "kdcokenny",
-        "subject": "v1.2.14",
+        "subject": "v1.2.16",
+        "ai_signal": false
+      },
+      {
+        "sha": "faece51c",
+        "date": "2026-12-07T06:16:45Z",
+        "author": "kdcokenny",
+        "subject": "Merge pull request #3688 from generalaction/fix/file-tree-rename-after-discard",
+        "ai_signal": false
+      },
+      {
+        "sha": "ead8dacd",
+        "date": "2026-12-07T06:01:18Z",
+        "author": "kdcokenny",
+        "subject": "fix(ui): preserve focus when a file tree menu opens a dialog",
         "ai_signal": true
       },
       {
-        "sha": "f257b8ae",
-        "date": "2026-11-20T02:55:59Z",
+        "sha": "c0386171",
+        "date": "2026-12-07T05:16:00Z",
         "author": "kdcokenny",
-        "subject": "Merge pull request #3432 from generalaction/fix/dependabot-security-updates",
-        "ai_signal": false
-      },
-      {
-        "sha": "a7a2cabd",
-        "date": "2026-11-19T23:38:48Z",
-        "author": "kdcokenny",
-        "subject": "chore(deps): resolve all Dependabot security alerts and upgrade to latest stable versions",
+        "subject": "fix(ui): scope menu focus restoration to the file tree",
         "ai_signal": true
       },
       {
-        "sha": "17f32be7",
-        "date": "2026-11-19T19:20:51Z",
+        "sha": "e7f7ed47",
+        "date": "2026-12-07T04:33:58Z",
         "author": "kdcokenny",
-        "subject": "Merge pull request #3430 from generalaction/v1.2.13",
-        "ai_signal": false
-      },
-      {
-        "sha": "a03f218e",
-        "date": "2026-11-19T19:14:01Z",
-        "author": "kdcokenny",
-        "subject": "v1.2.13",
+        "subject": "fix(ui): preserve focus placed by a closing popup action",
         "ai_signal": true
       },
       {
-        "sha": "fcb5f988",
-        "date": "2026-11-19T19:11:17Z",
+        "sha": "f04ff51b",
+        "date": "2026-12-07T04:06:11Z",
         "author": "kdcokenny",
-        "subject": "Merge pull request #3429 from devinmatte/devin.matte/worktree-rescan-fix-8if1u",
+        "subject": "Merge pull request #3676 from generalaction/fix/restore-unsaved-editor-buffers",
         "ai_signal": false
       },
       {
-        "sha": "261860ab",
-        "date": "2026-11-19T17:06:44Z",
-        "author": "devinmatte",
-        "subject": "fix(workspace-registry): keep sibling ref scans and absorb child scans into reconciles",
-        "ai_signal": false
-      },
-      {
-        "sha": "98d14542",
-        "date": "2026-11-19T16:45:12Z",
-        "author": "devinmatte",
-        "subject": "fix(workspace-registry): scan only the changed worktree on content events",
-        "ai_signal": false
-      },
-      {
-        "sha": "9e2942b8",
-        "date": "2026-11-19T02:03:45Z",
+        "sha": "10f3f7b9",
+        "date": "2026-12-07T03:14:27Z",
         "author": "kdcokenny",
-        "subject": "Merge pull request #3427 from generalaction/v1.2.12",
+        "subject": "Merge pull request #3679 from tun1r/perf/3503-batch-worktree-discovery",
         "ai_signal": false
       },
       {
-        "sha": "244cfb2d",
-        "date": "2026-11-19T02:03:39Z",
+        "sha": "f5d271b4",
+        "date": "2026-12-07T02:47:09Z",
         "author": "kdcokenny",
-        "subject": "v1.2.12",
+        "subject": "fix(editor): drop pending moved backups, keep edits through a second rename, retry clears first",
         "ai_signal": false
       },
       {
-        "sha": "5d1c4965",
-        "date": "2026-11-19T02:00:20Z",
+        "sha": "8ab23f9e",
+        "date": "2026-12-07T02:19:12Z",
         "author": "kdcokenny",
-        "subject": "Merge pull request #3425 from generalaction/feat/waitlist-api-endpoint",
+        "subject": "fix(editor): complete renames and run one flush at a time under a locked backup store",
+        "ai_signal": false
+      },
+      {
+        "sha": "a5c4446f",
+        "date": "2026-12-07T02:18:31Z",
+        "author": "tun1r",
+        "subject": "fix(workspaces): batch config-invalid and config-unreadable overlay notices during scan",
+        "ai_signal": false
+      },
+      {
+        "sha": "49768ab3",
+        "date": "2026-12-07T02:15:53Z",
+        "author": "tun1r",
+        "subject": "fix(workspaces): handle scan-batch config invalidation, dispose guard, and test coverage",
+        "ai_signal": false
+      },
+      {
+        "sha": "91feae4d",
+        "date": "2026-12-07T01:45:25Z",
+        "author": "kdcokenny",
+        "subject": "fix(editor): replace the backup store's cooldown and unknown state with plain retries",
+        "ai_signal": false
+      },
+      {
+        "sha": "eadc4fd1",
+        "date": "2026-12-07T01:45:24Z",
+        "author": "kdcokenny",
+        "subject": "fix(editor): dismiss a conflict dialog whose file closed before it mounted",
+        "ai_signal": false
+      },
+      {
+        "sha": "b6fddaf3",
+        "date": "2026-12-07T01:14:55Z",
+        "author": "kdcokenny",
+        "subject": "Merge pull request #3678 from tun1r/fix/3489-stall-notice-and-burst-guard",
+        "ai_signal": false
+      },
+      {
+        "sha": "f86207bc",
+        "date": "2026-12-07T00:56:46Z",
+        "author": "tun1r",
+        "subject": "test(terminals): drop hardcoded numRuns and bias burst-guard property weights",
+        "ai_signal": false
+      },
+      {
+        "sha": "43b78006",
+        "date": "2026-12-07T00:48:58Z",
+        "author": "kdcokenny",
+        "subject": "fix(editor): treat a failed backup lookup as unknown, and run queued clears first",
+        "ai_signal": false
+      },
+      {
+        "sha": "2a95226d",
+        "date": "2026-12-07T00:46:03Z",
+        "author": "kdcokenny",
+        "subject": "fix(shutdown): await the backup store's close in its quit phase",
+        "ai_signal": false
+      },
+      {
+        "sha": "fc3e10b1",
+        "date": "2026-12-07T00:25:29Z",
+        "author": "kdcokenny",
+        "subject": "fix(editor): never block on a locked backup store, and never forget a failed clear",
+        "ai_signal": false
+      },
+      {
+        "sha": "68655c35",
+        "date": "2026-12-07T00:14:58Z",
+        "author": "kdcokenny",
+        "subject": "Merge pull request #3680 from tun1r/fix/3502-instant-stop-launching-subagent",
         "ai_signal": false
       }
     ]
@@ -350,7 +346,7 @@
   "top_contributors": [
     {
       "login": "jschwxrz",
-      "contributions": 2863
+      "contributions": 2904
     },
     {
       "login": "arnestrickmann",
@@ -365,8 +361,16 @@
       "contributions": 1123
     },
     {
+      "login": "kdcokenny",
+      "contributions": 934
+    },
+    {
       "login": "rabanspiegel",
       "contributions": 785
+    },
+    {
+      "login": "tun1r",
+      "contributions": 98
     },
     {
       "login": "matsjfunke",
@@ -379,41 +383,33 @@
     {
       "login": "prath47",
       "contributions": 47
-    },
-    {
-      "login": "kchung",
-      "contributions": 41
-    },
-    {
-      "login": "Musti7even",
-      "contributions": 39
     }
   ],
   "recent_releases": [
     {
+      "tag": "v1.2.16-canary.104",
+      "published_at": "2026-12-05T08:39:22Z",
+      "name": "v1.2.16-canary.104"
+    },
+    {
+      "tag": "v1.2.15",
+      "published_at": "2026-12-05T10:39:53Z",
+      "name": "v1.2.15"
+    },
+    {
+      "tag": "v1.2.15-canary.103",
+      "published_at": "2026-12-03T07:59:16Z",
+      "name": "v1.2.15-canary.103"
+    },
+    {
+      "tag": "v1.2.14",
+      "published_at": "2026-12-03T09:32:58Z",
+      "name": "v1.2.14"
+    },
+    {
       "tag": "v1.2.13",
       "published_at": "2026-11-19T20:04:27Z",
       "name": "v1.2.13"
-    },
-    {
-      "tag": "v1.2.12",
-      "published_at": "2026-11-19T02:41:27Z",
-      "name": "v1.2.12"
-    },
-    {
-      "tag": "v1.2.11",
-      "published_at": "2026-11-06T11:03:37Z",
-      "name": "v1.2.11"
-    },
-    {
-      "tag": "v1.2.10",
-      "published_at": "2026-10-30T12:59:45Z",
-      "name": "v1.2.10"
-    },
-    {
-      "tag": "v1.2.10-canary.102",
-      "published_at": "2026-10-26T16:28:05Z",
-      "name": "v1.2.10-canary.102"
     }
   ]
 }
