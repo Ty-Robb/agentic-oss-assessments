@@ -4,12 +4,12 @@
     "description": "Open source Ghostty-based macOS terminal with vertical tabs and notifications for AI coding agents. Built for multitasking, organization, and programmability.",
     "homepage": "https://cmux.com",
     "license": "NOASSERTION",
-    "stars": 28958,
-    "forks": 2707,
-    "open_issues": 11218,
+    "stars": 29097,
+    "forks": 2730,
+    "open_issues": 14323,
     "archived": false,
     "created_at": "2026-01-28T10:03:24Z",
-    "pushed_at": "2026-11-25T13:24:42Z",
+    "pushed_at": "2026-12-07T07:09:24Z",
     "default_branch": "main",
     "topics": [
       "amp",
@@ -33,20 +33,20 @@
     ]
   },
   "languages": {
-    "Swift": 115177120,
-    "Python": 21784547,
-    "Rust": 21344528,
-    "TypeScript": 20208859,
-    "Shell": 3886948,
+    "Swift": 115327983,
+    "Python": 23328902,
+    "Rust": 21354827,
+    "TypeScript": 20781394,
+    "Shell": 3972008,
     "HTML": 3568489,
-    "JavaScript": 3019050,
+    "JavaScript": 3079627,
     "Java": 2139750,
-    "C++": 2121854,
-    "Go": 1687147,
-    "Zig": 1223187,
-    "Ruby": 195725,
-    "CSS": 178267,
-    "C": 74785,
+    "C++": 2122006,
+    "Go": 1687468,
+    "Zig": 1224107,
+    "Ruby": 207390,
+    "CSS": 179105,
+    "C": 74806,
     "PLpgSQL": 57303,
     "Objective-C": 44737,
     "Dockerfile": 31348,
@@ -123,6 +123,7 @@
       "artifacts/",
       "biome.json",
       "bun.lock",
+      "chatgpt-plugin/",
       "cmux-Bridging-Header.h",
       "cmux-browser/",
       "cmux-helper.entitlements",
@@ -169,14 +170,12 @@
       "workers/"
     ],
     "workflows": [
-      "actions-artifact-prune.yml",
       "app-host-test-rerun.yml",
       "auth-refresh-tests.yml",
       "auto-journey.yml",
       "auto-resume-nightly-notarization.yml",
       "auto-triage.yml",
       "backend-migrations.yml",
-      "billing-e2e.yml",
       "billing-nightly.yml",
       "billing.yml",
       "build-ghosttykit.yml",
@@ -213,7 +212,7 @@
       "cla.yml",
       "classic-api-guard.yml",
       "classic-deploy-guard.yml",
-      "claude.yml",
+      "classic-pr-build.yml",
       "cloud-capture-provision.yml",
       "cloud-chat-proof-nightly-dispatch.yml",
       "cloud-chat-proof.yml",
@@ -222,7 +221,10 @@
       "cloud-composer-journey.yml",
       "cloud-harness-matrix.yml",
       "cloud-journey-prod.yml",
+      "cloud-machine-rollout-step.yml",
       "cloud-machine-tests.yml",
+      "cloud-mvp-nightly-readback.yml",
+      "cloud-probe-team-grant.yml",
       "cloud-rd-link-readback.yml",
       "cloud-task-local-tests.yml",
       "cloud-vm-env-audit.yml",
@@ -232,6 +234,7 @@
       "cloud-vm-image-full-bake.yml",
       "cloud-vm-image-promote.yml",
       "cloud-vm-image-reachability.yml",
+      "cloud-vm-image-roll-tick-dispatch.yml",
       "cloud-vm-migrate.yml",
       "cloud-vm-smoke-sweep.yml",
       "cloudflare-relay.yml",
@@ -239,6 +242,9 @@
       "cmux-browser.yml",
       "cmux-cloud-cli.yml",
       "cmux-next-cef-publish.yml",
+      "cmux-next-chromium-currency.yml",
+      "cmux-next-chromium-staleness.yml",
+      "cmux-next-crash-notice.yml",
       "cmux-next-cua-driver-sdk-publish.yml",
       "cmux-next-cua-helper-dev-sign.yml",
       "cmux-next-cua-helper-publish.yml",
@@ -246,6 +252,9 @@
       "cmux-next-dev-daily.yml",
       "cmux-next-frame-pacing.yml",
       "cmux-next-ios-kit.yml",
+      "cmux-next-ios-verify-auto.yml",
+      "cmux-next-pair-e2e-reconnect-nightly.yml",
+      "cmux-next-pair-e2e-vm.yml",
       "cmux-next-perf-bench.yml",
       "cmux-next-perf-cron-dispatch.yml",
       "cmux-next-post-merge-dispatch.yml",
@@ -276,12 +285,12 @@
       "coderouter-publish-npm.yml",
       "coderouter-publish-pypi.yml",
       "coderouter-release.yml",
-      "coderouter-team-claude-account.yml",
       "coderouter-verify-release.yml",
       "command-palette-search-benchmarks.yml",
       "contributor-welcome.yml",
       "cu-driver-eval-dispatch.yml",
       "cu-driver-eval.yml",
+      "customize-prompts-cold-model.yml",
       "debug-labs-keys-dispatch.yml",
       "debug-labs-keys-report.yml",
       "docs-channels.yml",
@@ -291,19 +300,22 @@
       "extensions-prod-crawl.yml",
       "fast-checks.yml",
       "feature-flag-review-drift.yml",
+      "first-user-journey-ios.yml",
       "first-user-journey-web-dispatch.yml",
       "first-user-journey-web.yml",
       "fixit-handoff.yml",
       "fleet-artifact-cdn.yml",
       "fleet-compile-check.yml",
+      "full-ci-idle-sweep.yml",
       "gateway-e2e.yml",
+      "human-gate-detector.yml",
       "indexnow-tests.yml",
       "indexnow.yml",
-      "intent-familiar-review.yml",
       "ios-app-review-readiness.yml",
       "ios-app-store.yml",
       "ios-appstore-upload.yml",
       "ios-asc-ops.yml",
+      "ios-asc-subscription-records.yml",
       "ios-e2e.yml",
       "ios-reliability-matrix.yml",
       "ios-screenshots.yml",
@@ -312,8 +324,10 @@
       "iroh-release-gate.yml",
       "iroh-v2-production-drift.yml",
       "iroh-v2.yml",
+      "key-glass-probe.yml",
       "labels-sync.yml",
       "language-boundaries.yml",
+      "linux-swift-targets.yml",
       "linux-tests.yml",
       "localization-catalog.yml",
       "machine-join-e2e.yml",
@@ -334,24 +348,22 @@
       "nightly-next-rollback.yml",
       "nightly-next-tick.yml",
       "nightly-next-train.yml",
+      "nightly-next-update-e2e.yml",
       "nightly-next-verdict.yml",
       "nightly-sign.yml",
       "nightly-tag-permission-probe.yml",
       "nightly.yml",
       "perf-activation.yml",
       "plain-paste-worker.yml",
+      "pr-labels.yml",
       "pr-media-privacy.yml",
-      "pr-media-prune.yml",
+      "pr-media-ready.yml",
       "pr-media.yml",
       "pr-status.yml",
       "presence.yml",
       "published-in.yml",
-      "r2-binaries-prune.yml",
-      "r2-cache-prune.yml",
-      "r2-storage-census.yml",
       "r2-upload-tests.yml",
       "rcodesign-parity-proof.yml",
-      "real-login-canaries.yml",
       "red-autofix.yml",
       "relay-publish-npm.yml",
       "relay-tls.yml",
@@ -364,6 +376,7 @@
       "resolve-dispatch-ref.yml",
       "resolve-runners.yml",
       "resume-nightly-notarization.yml",
+      "rfd0135-gates.yml",
       "risk-tier.yml",
       "runner-canary.yml",
       "screen-stream-eval-dispatch.yml",
@@ -381,8 +394,10 @@
       "seed-swiftpm-manifests.yml",
       "signing-keychain-macos.yml",
       "stable-next-rollback.yml",
+      "stable-next-update-e2e.yml",
       "stable-next.yml",
       "stale-agent-prs.yml",
+      "storage-maintenance.yml",
       "terminal-hang-diagnostics.yml",
       "test-e2e.yml",
       "test-feed-reply-providers.yml",
@@ -394,7 +409,9 @@
       "triage-radar.yml",
       "tui-publish-npm.yml",
       "tui-publish-pypi.yml",
+      "ui-proof-stale-sweep.yml",
       "update-homebrew.yml",
+      "vault-edge-e2e.yml",
       "vercel-auth-health.yml",
       "vercel-staging-env-apply.yml",
       "web-complexity-trusted.yml",
@@ -429,8 +446,6 @@
       "cloud-image-paste.md",
       "cloud-project-environments.md",
       "cloud-scp-transfers.md",
-      "cloud-startup-latency.md",
-      "cloud-startup-latency/",
       "cloud-userspace-wireguard.md",
       "cloud-vm-backend-rollout-todo.md",
       "cloud-work-environment.md",
@@ -448,12 +463,14 @@
       "custom-sidebars.md",
       "customizing-appearance.md",
       "data-driven-sidebar-plan.md",
+      "design/",
       "dev-fleet-warm-slots.md",
       "dock.md",
       "events.md",
-      "evidence/"
+      "evidence/",
+      "feed-data-flow.html"
     ],
-    "docs_count": 120,
+    "docs_count": 119,
     "agents_dir": [
       "skills"
     ],
@@ -489,6 +506,13 @@
       "truncated": true,
       "excerpt": "# Contributing to cmux\n\nNew here? Read [docs/start-here.md](docs/start-here.md) first: how to pick an\nissue, what you can fix without a Mac, and what happens to your pull request.\nThis file is the mechanics: setup, checks, CI and the pull request checklist.\n\nBe nice, assume the best: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Write issues\nand pull requests the way the short [writing guide](STYLE.md) says.\n\n## Prerequisites\n\nOnly needed for the native app. Docs, translations, Python tooling, `cmux-tui` and\n`web/` work on Linux; see [what you can fix without a Mac build](docs/start-here.md#2-things-you-can-fix-without-a-mac-build).\n\n- macOS 14+\n- Xcode 26 (the pinned toolchain). Xcode 16.2 on Intel Macs with macOS 14.5+ also\n  builds the app, best effort ([Swift 6.0 limits](skills/cmux-architecture/references/swift-6-0-compatibility.md)).\n- The Xcode 26 Metal compiler, which is a separate download. Select the Xcode you\n  build with first (`DEVELOPER_DIR` overrides `xcode-select`), then:\n\n  ```bash\n  xcodebuild -downloadComponent MetalToolchain\n  ```\n\n- [Zig](https://ziglang.org/): `brew install zig`\n- [Rust](https://rustup.rs). Every app build compiles the bundled `cmux-cua` engine\n  with `cargo`, and `scripts/setup.sh` looks for `rustup` in `~/.cargo/bin`, where\n  the official installer puts it:\n\n  ```bash\n  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\n  ```\n\n  Homebrew's `rustup` works too, but it is keg-only: add `$(brew --prefix rustup)/bin`\n  to `PATH` and run `rustup default stable` yourself.\n\n## Getting Started\n\n```bash\ngit clone --recursive https://github.com/manaflow-ai/cmux.git\ncd cmux\n./scripts/setup.sh\nCMUX_DEV_BACKEND_MODE=local ./scripts/reload.sh --tag my-feature\n```\n\n- `setup.sh` initializes the submodules, installs the pinned Rust toolchain, and\n  fetches a checksum-pinned prebuilt `GhosttyKit.xcframework` (it builds from source\n  with Zig if that fails; force that with `CMUX_GHOSTTYKIT_NO_PREBUILT=1`).\n- `reload.sh --tag <tag>` builds a tagged Debug app and prints its path. Add\n  `--launch` to open it, or `--build-only` to only compile.\n  `CMUX_DEV_BACKEND_MODE=local` points it at the local dev origin; without it a\n  tagged build expects the maintainers' shared backend and stops. See\n  [tagged builds](skills/cmux-dev-workflow/references/tagged-builds.md) for cache\n  reuse and Release variants.\n- `reload.sh` skips emitting the app's Swift module to make rebuilds a little\n  faster, except on Xcode 26.2 and 26.3, where that build stops at the module merge\n  with `error: type mismatch of function ... but used in a swift module as ...`.\n  If you see that error on another Xcode, rerun with\n  `CMUX_RELOAD_APP_EMIT_MODULE=1`.\n- After pulling changes to setup or the merge drivers, rerun\n  `./scripts/install-git-hooks.sh`. With a custom `core.hooksPath` it prints the\n  `pre-commit` and `post-merge` lines to add yourself; wire both.\n\nTeam members with a Stack account can also sign DEBUG builds in and attach an iOS\nbuild: see [team dev setup](docs/team-dev-setup.md).\n\n<a id=\"fast-checks-before-building-or-pushing\"></a>\n\n## Fast checks before committing or building\n\n```bash\npython3 scripts/verify-local.py\n```\n\nIt picks the static checks your diff touches (localization, project and test\nwiring, package grouping, generated policy, feature flags) and parses changed\nSwift. It compares against your local `upstream/HEAD`, then `origin/HEAD`, and\nfetches nothing. When a check fails it prints the rerun command, for example:\n\n```bash\npython3 scripts/verify-local.py --only project --only test-wiring\n```\n\n`--list` previews, `--all` runs the full static recipe CI uses, and `--receipt -`\nprints JSON ([details](docs/verification-receipts.md)). Parsing is not typechecking\nor testing. The script runs repository code, so use a\n[trusted checkout](docs/contributor-verification.md#trust-boundary). Git push does\nnot run it for you.\n\nFor `web/` and other JS/TS sources, run `bun run biome:check` from the repository\nroot. The root `biome.json` deliberately scopes that to maintained web and JS/TS\nsources, excluding generated bundles, build outputs, vendored trees and review-tool\nmetadata. Formatting and import sorting are off for now, so do not wire this into\nrequired CI until the remaining source lint diagnostics are paid down.\n\n## Tests and CI\n\nGo up the [verification ladder](docs/contributor-verification.md) as far as your\nchange needs: source checks, the owning package's tests, compiling the app and\ntests, then runtime and physical checks. In the pull request, say which of those\nyou ran. A parse or a build is not a test run.\n\n**You do not need to run the app-host or UI tests on your own Mac.** They launch\nthe app and need a disposable GUI session. If you can't run them, open the pull\nrequest anyway and say so under Testing. Opening the pull request is the request\nfor CI:\n\n- Static checks run on every pull request. The Linux guards run when your diff\n  touches what they cover.\n- Swift, package, app-host and tooling tests are routed from your diff: an edited\n  suite runs, and an app-source change runs the suites whose tests mention what\n  you changed. No label needed.\n- The broad macOS suite is label-gated. A maintainer adds `full-ci` when a change\n  needs it ([PR CI coverage](skills/cmux-testing/references/pr-ci-coverage.md)).\n  It is not a merge requirement.\n- No pull request job runs `cmuxUITests/` in full. If you touch that directory, the\n  `suite-coverage` check stays red until a maintainer runs the affected classes and\n  records it with `no-full-ci`.\n- On your first pull request, checks wait for a maintainer to approve the workflow\n  run. That's a GitHub default for new contributors, not a judgement on the patch.\n\nRead which tests actually ran on your commit, not the color of the checks list: a\nskipped job is green and is not coverage.\n\n## Ghostty Submodule\n\n`ghostty` points to [manaflow-ai/ghostty](https://github.com/manaflow-ai/ghostty),\nour fork of Ghostty. To change it, rebuild `G"
     },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 28237,
+      "line_count": 546,
+      "truncated": true,
+      "excerpt": "<h1 align=\"center\">cmux</h1>\n<p align=\"center\">A Ghostty-based macOS terminal with vertical tabs and notifications for AI coding agents</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/manaflow-ai/cmux/releases/latest/download/cmux-macos.dmg\">\n    <img src=\"./docs/assets/macos-badge.png\" alt=\"Download cmux for macOS\" width=\"180\" />\n  </a>\n</p>\n\n<p align=\"center\">\n  English | <a href=\"README.ja.md\">\u65e5\u672c\u8a9e</a> | <a href=\"README.vi.md\">Ti\u1ebfng Vi\u1ec7t</a> | <a href=\"README.zh-CN.md\">\u7b80\u4f53\u4e2d\u6587</a> | <a href=\"README.zh-TW.md\">\u7e41\u9ad4\u4e2d\u6587</a> | <a href=\"README.ko.md\">\ud55c\uad6d\uc5b4</a> | <a href=\"README.de.md\">Deutsch</a> | <a href=\"README.es.md\">Espa\u00f1ol</a> | <a href=\"README.fr.md\">Fran\u00e7ais</a> | <a href=\"README.it.md\">Italiano</a> | <a href=\"README.da.md\">Dansk</a> | <a href=\"README.pl.md\">Polski</a> | <a href=\"README.ru.md\">\u0420\u0443\u0441\u0441\u043a\u0438\u0439</a> | <a href=\"README.bs.md\">Bosanski</a> | <a href=\"README.ar.md\">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a> | <a href=\"README.no.md\">Norsk</a> | <a href=\"README.pt-BR.md\">Portugu\u00eas (Brasil)</a> | <a href=\"README.th.md\">\u0e44\u0e17\u0e22</a> | <a href=\"README.tr.md\">T\u00fcrk\u00e7e</a> | <a href=\"README.km.md\">\u1797\u17b6\u179f\u17b6\u1781\u17d2\u1798\u17c2\u179a</a> | <a href=\"README.uk.md\">\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://x.com/cmux\"><img src=\"https://img.shields.io/badge/@cmux-555?logo=x\" alt=\"X / Twitter\" /></a>\n  <a href=\"https://discord.gg/xsgFEVrWCZ\"><img src=\"https://img.shields.io/badge/Discord-555?logo=discord\" alt=\"Discord\" /></a>\n  <a href=\"https://github.com/manaflow-ai/cmux\"><img src=\"https://img.shields.io/github/stars/manaflow-ai/cmux?style=flat&logo=github&label=stars&color=4c71f2\" alt=\"GitHub stars\" /></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"./docs/assets/main-first-image.png\" alt=\"cmux screenshot\" width=\"900\" />\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.youtube.com/watch?v=i-WxO5YUTOs\">\u25b6 Demo video</a> \u00b7 <a href=\"https://cmux.com/blog/zen-of-cmux\">The Zen of cmux</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://cmux.com/docs/getting-started\">Docs</a> \u00b7 <a href=\"https://cmux.com/blog\">Blog</a> \u00b7 <a href=\"https://cmux.com/docs/changelog\">Changelog</a> \u00b7 <a href=\"https://cmux.com/community\">Community</a>\n</p>\n\n## Features\n\n<table>\n<tr>\n<td width=\"40%\" valign=\"middle\">\n<h3>Notification rings</h3>\nPanes get a blue ring and tabs light up when coding agents need your attention\n</td>\n<td width=\"60%\">\n<img src=\"./docs/assets/notification-rings.png\" alt=\"Notification rings\" width=\"100%\" />\n</td>\n</tr>\n<tr>\n<td width=\"40%\" valign=\"middle\">\n<h3>Notification panel</h3>\nSee all pending notifications in one place, jump to the most recent unread\n</td>\n<td width=\"60%\">\n<img src=\"./docs/assets/sidebar-notification-badge.png\" alt=\"Sidebar notification badge\" width=\"100%\" />\n</td>\n</tr>\n<tr>\n<td width=\"40%\" valign=\"middle\">\n<h3>In-app browser</h3>\nSplit a browser alongside your terminal with a scriptable API ported from <a href=\"https://github.com/vercel-labs/agent-browser\">agent-browser</a>\n</td>\n<td width=\"60%\">\n<img src=\"./docs/assets/built-in-browser.png\" alt=\"Built-in browser\" width=\"100%\" />\n</td>\n</tr>\n<tr>\n<td width=\"40%\" valign=\"middle\">\n<h3>Vertical + horizontal tabs</h3>\nSidebar shows git branch, linked PR status/number, working directory, listening ports, and latest notification text. Split horizontally and vertically.\n</td>\n<td width=\"60%\">\n<img src=\"./docs/assets/vertical-horizontal-tabs-and-splits.png\" alt=\"Vertical tabs and split panes\" width=\"100%\" />\n</td>\n</tr>\n<tr>\n<td width=\"40%\" valign=\"middle\">\n<h3>SSH</h3>\n<code>cmux ssh user@remote</code> creates a workspace for a remote machine. Pass <code>--command 'omp \"investigate auth\"'</code> to run an initial command once in its first remote terminal. Browser panes route through the remote network so localhost just works. Drag an image into a remote session to upload via scp.\n</td>\n<td width=\"60%\">\n<img src=\"./docs/assets/ssh.png\" alt=\"cmux SSH\" width=\"100%\" />\n</td>\n</tr>\n<tr>\n<td width=\"40%\" valign=\"middle\">\n<h3>Claude Code Teams</h3>\n<code>cmux claude-teams</code> runs Claude Code's teammate mode with one command. Teammates spawn as native splits with sidebar metadata and notifications. No tmux required.\n</td>\n<td width=\"60%\">\n<img src=\"./docs/assets/claude-code-teams.png\" alt=\"Claude Code Teams\" width=\"100%\" />\n</td>\n</tr>\n</table>\n\n- **Browser import** \u2014 Import cookies, history, and sessions from Chrome, Firefox, Arc, and 20+ browsers so browser panes start authenticated\n- **Custom commands** \u2014 Define project-specific actions in [`cmux.json`](https://cmux.com/docs/custom-commands) that launch from the command palette\n- **Programmable** \u2014 CLI and socket API to create workspaces, split panes, send keystrokes, and automate the browser\n- **Native macOS app** \u2014 Built with Swift and AppKit, not Electron. Fast startup, low memory.\n- **Ghostty compatible** \u2014 Reads your existing `~/.config/ghostty/config` for themes, fonts, and colors\n- **GPU-accelerated** \u2014 Powered by libghostty for smooth rendering\n- **Keyboard shortcuts** \u2014 [Extensive shortcuts](https://cmux.com/docs/keyboard-shortcuts) for workspaces, splits, browser, and more\n- **Open source** \u2014 Free and GPL-licensed\n\n## Install\n\n### DMG (recommended)\n\n<a href=\"https://github.com/manaflow-ai/cmux/releases/latest/download/cmux-macos.dmg\">\n  <img src=\"./docs/assets/macos-badge.png\" alt=\"Download cmux for macOS\" width=\"180\" />\n</a>\n\nOpen the `.dmg` and drag cmux to your Applications folder. cmux auto-updates via Sparkle, so you only need to download once.\n\n### Homebrew\n\n```bash\nbrew tap manaflow-ai/cmux\nbrew install --cask cmux\n```\n\nTo update later:\n\n```bash\nbrew upgrade --cask cmux\n```\n\nOn first launch, macOS may ask you to confirm opening an app from an identified developer. Click **Open** to proceed.\n\n### Shell completion\n\nThe Homebrew cask installs completions for zsh, bash, and fish. Start a new shell after installing. If they don't load, make sure Homebrew's completion directories are wired into your shell (see [Homebrew's shell completion docs](https://docs.brew.sh/Shell-Completion)).\n\nIf you installed cmux another way, add the match"
+    },
     "package.json": {
       "path": "package.json",
       "size_bytes": 935,
@@ -505,193 +529,197 @@
     }
   },
   "workflow_samples": {
-    "actions-artifact-prune.yml": {
-      "path": ".github/workflows/actions-artifact-prune.yml",
-      "size_bytes": 3016,
-      "line_count": 55,
-      "truncated": false,
-      "excerpt": "name: Prune Actions artifacts\n\n# Build artifacts that only feed a later job in their own run kept the 90-day\n# default until cmux#19180, and they are billed as Actions storage. This deletes\n# the ones past their rule (see scripts/ci/actions_artifact_prune.py), never a\n# release run's within 30 days. It is a dry run unless a dispatch asks to delete\n# or the repository variable ACTIONS_ARTIFACT_PRUNE_DELETE is 1. Each run stops\n# well inside the token's hourly API quota, so a backlog drains over several.\non:\n  schedule:\n    - cron: \"37 * * * *\"\n  workflow_dispatch:\n    inputs:\n      delete:\n        description: Send deletes. Unchecked reports what would be deleted.\n        required: false\n        default: false\n        type: boolean\n\npermissions: {}\n\nconcurrency:\n  group: actions-artifact-prune\n  cancel-in-progress: false\n\nenv:\n  # Temporary REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh, fetched at a fixed commit when the checkout has no copy).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; if [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; } && [ \"$(date -u +%Y%m%d%H)\" -lt 2026112300 ]; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/27647ffd3ae838c63be28ca3e5883dcd68c34518/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  prune:\n    name: Prune expired build artifacts\n    # Only main's copy of this script gets a token that can delete artifacts.\n    if: ${{ github.ref == 'refs/heads/main' }}\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || vars.CI_OVERFLOW_LINUX || 'cmux-linux' }}\n    timeout-minutes: 50\n    permissions:\n      contents: read\n      actions: write\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n        with:\n          persist-credentials: false\n\n      - name: Prune\n        env:\n          GITHUB_TOKEN: ${{ github.token }}\n          REPOSITORY: ${{ github.repository }}\n          # A dispatch decides by its input alone; the variable governs scheduled runs.\n          PRUNE_DELETE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.delete) || (github.event_name == 'schedule' && vars.ACTIONS_ARTIFACT_PRUNE_DELETE == '1')) && 'true' || 'false' }}\n        run: |\n          set -euo pipefail\n          args=(--repo \"$REPOSITORY\")\n          if [ \"$PRUNE_DELETE\" = true ]; then args+=(--delete); fi\n          python3 scripts/ci/actions_artifact_prune.py \"${args[@]}\" | tee -a \"$GITHUB_STEP_SUMMARY\"\n"
-    },
     "app-host-test-rerun.yml": {
       "path": ".github/workflows/app-host-test-rerun.yml",
-      "size_bytes": 24246,
+      "size_bytes": 24305,
       "line_count": 458,
       "truncated": true,
-      "excerpt": "name: App-host test rerun\nrun-name: >-\n  app-host test rerun @ ${{ inputs.ref }} \u00b7 ${{ inputs.only_testing }}${{ inputs.dispatch_id != '' && format(' [{0}]', inputs.dispatch_id) || '' }}\n\n# Reruns app-host tests for a change that touches only cmuxTests/. Instead of\n# compiling the app, it adopts the app-host products an upstream CI run already\n# compiled from a revision whose app is identical, recompiles only the cmuxTests\n# bundle against them, and runs the selected tests. See\n# scripts/ci/app_host_test_rerun.py for how the products are chosen and how the\n# test target is cut loose from its dependencies. A pull_request run compiled\n# refs/pull/N/merge, not its head_sha, so the plan compares against that merge.\n#\n# A change outside cmuxTests/ fails the plan job and names the files; use\n# test-depot.yml for a full build then.\n\non:\n  workflow_dispatch:\n    inputs:\n      ref:\n        description: Branch, tag, or full SHA to test. Everything outside cmuxTests/ must match a revision CI built.\n        required: true\n      only_testing:\n        description: \"Selectors, space/comma/newline separated: Suite/testName (XCTest) or Suite/testName() (Swift Testing). The cmuxTests/ prefix is optional.\"\n        required: true\n      test_iterations:\n        description: Run each selected test this many times (xcodebuild -test-iterations).\n        required: false\n        default: \"1\"\n      source_run_id:\n        description: Upstream CI run whose products to use. Empty picks the nearest eligible one.\n        required: false\n        default: \"\"\n      source_repository:\n        description: Repository whose CI products to adopt.\n        required: false\n        default: manaflow-ai/cmux\n      dispatch_id:\n        description: Optional caller-generated id echoed into the run name so dispatchers can find their run\n        required: false\n        default: \"\"\n      all_test_sources:\n        description: Compile every cmuxTests source instead of only those the selected suites reach.\n        required: false\n        type: boolean\n        default: false\n      baseline:\n        description: Also run the same selectors against the unmodified CI-built bundle, for a before/after.\n        required: false\n        type: boolean\n        default: false\n\npermissions:\n  contents: read\n  actions: read\n\nenv:\n  # Temporary REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh, fetched at a fixed commit when the checkout has no copy).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; if [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; } && [ \"$(date -u +%Y%m%d%H)\" -lt 2026112300 ]; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/27647ffd3ae838c63be28ca3e5883dcd68c34518/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  # Only whether the tested revision is a branch head of this repository,\n  # which decides whether the rerun may take an owned Mac.\n  resolve-ref:\n    uses: ./.github/workflows/resolve-dispatch-ref.yml\n    with:\n      ref: ${{ inputs.ref }}\n\n  plan:\n    # A requested ref that is not a branch head of this repository (a fork commit) runs off the persistent pool.\n    needs: resolve-ref\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || needs.resolve-ref.outputs.trusted_ref != 'true' && 'ubuntu-24.04' || vars.CI_OVERFLOW_LINUX || 'cmux-linux' }}\n    timeout-minutes: 10\n    outputs:\n      sha: ${{ steps.plan.outputs.sha }}\n      source_sha: ${{ steps.plan.outputs.source_sha }}\n      source_run_id: ${{ steps.plan.outputs.source_run_id }}\n      artifact_id: ${{ steps.plan.outputs.artifact_id }}\n      artifact_name: ${{ steps.plan.outputs.artifact_name }}\n      selectors: ${{ steps.plan.outputs.selectors }}\n      runner: ${{ steps.plan.outputs.runner }}\n    steps:\n      - name: Checkout\n        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n        with:\n          ref: ${{ inputs.ref }}\n          fetch-depth: 0\n          filter"
+      "excerpt": "name: App-host test rerun\nrun-name: >-\n  app-host test rerun @ ${{ inputs.ref }} \u00b7 ${{ inputs.only_testing }}${{ inputs.dispatch_id != '' && format(' [{0}]', inputs.dispatch_id) || '' }}\n\n# Reruns app-host tests for a change that touches only cmuxTests/. Instead of\n# compiling the app, it adopts the app-host products an upstream CI run already\n# compiled from a revision whose app is identical, recompiles only the cmuxTests\n# bundle against them, and runs the selected tests. See\n# scripts/ci/app_host_test_rerun.py for how the products are chosen and how the\n# test target is cut loose from its dependencies. A pull_request run compiled\n# refs/pull/N/merge, not its head_sha, so the plan compares against that merge.\n#\n# A change outside cmuxTests/ fails the plan job and names the files; use\n# test-depot.yml for a full build then.\n\non:\n  workflow_dispatch:\n    inputs:\n      ref:\n        description: Branch, tag, or full SHA to test. Everything outside cmuxTests/ must match a revision CI built.\n        required: true\n      only_testing:\n        description: \"Selectors, space/comma/newline separated: Suite/testName (XCTest) or Suite/testName() (Swift Testing). The cmuxTests/ prefix is optional.\"\n        required: true\n      test_iterations:\n        description: Run each selected test this many times (xcodebuild -test-iterations).\n        required: false\n        default: \"1\"\n      source_run_id:\n        description: Upstream CI run whose products to use. Empty picks the nearest eligible one.\n        required: false\n        default: \"\"\n      source_repository:\n        description: Repository whose CI products to adopt.\n        required: false\n        default: manaflow-ai/cmux\n      dispatch_id:\n        description: Optional caller-generated id echoed into the run name so dispatchers can find their run\n        required: false\n        default: \"\"\n      all_test_sources:\n        description: Compile every cmuxTests source instead of only those the selected suites reach.\n        required: false\n        type: boolean\n        default: false\n      baseline:\n        description: Also run the same selectors against the unmodified CI-built bundle, for a before/after.\n        required: false\n        type: boolean\n        default: false\n\npermissions:\n  contents: read\n  actions: read\n\nenv:\n  # REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh; the job's own commit when the checkout has no copy; repository variable API_CALL_LOG=off loads nothing).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; o=\"${{ vars.API_CALL_LOG }}\"; if [ \"$o\" != off ] && [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ \"$o\" != off ] && [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && [ -n \"${GITHUB_SHA:-}\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; }; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/$GITHUB_SHA/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  # Only whether the tested revision is a branch head of this repository,\n  # which decides whether the rerun may take an owned Mac.\n  resolve-ref:\n    uses: ./.github/workflows/resolve-dispatch-ref.yml\n    with:\n      ref: ${{ inputs.ref }}\n\n  plan:\n    # A requested ref that is not a branch head of this repository (a fork commit) runs off the persistent pool.\n    needs: resolve-ref\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || needs.resolve-ref.outputs.trusted_ref != 'true' && 'ubuntu-24.04' || vars.CI_OVERFLOW_LINUX || 'cmux-linux' }}\n    timeout-minutes: 10\n    outputs:\n      sha: ${{ steps.plan.outputs.sha }}\n      source_sha: ${{ steps.plan.outputs.source_sha }}\n      source_run_id: ${{ steps.plan.outputs.source_run_id }}\n      artifact_id: ${{ steps.plan.outputs.artifact_id }}\n      artifact_name: ${{ steps.plan.outputs.artifact_name }}\n      selectors: ${{ steps.plan.outputs.selectors }}\n      runner: ${{ steps.plan.outputs.runner }}\n    steps:\n      - name: Checkout\n        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n        with:\n          ref: "
     },
     "auth-refresh-tests.yml": {
       "path": ".github/workflows/auth-refresh-tests.yml",
-      "size_bytes": 3234,
+      "size_bytes": 3302,
       "line_count": 38,
       "truncated": false,
-      "excerpt": "name: Auth and session lifecycle\n\non:\n  pull_request:\n    paths:\n      - Packages/Shared/CmuxAuthRuntime/**\n      - Packages/Shared/CmuxIrxTransport/**\n      - vendor/stack-auth-swift-sdk-prerelease/**\n      - .github/workflows/auth-refresh-tests.yml\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: auth-refresh-${{ github.ref }}\n  cancel-in-progress: true\n\nenv:\n  # Temporary REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh, fetched at a fixed commit when the checkout has no copy).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; if [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; } && [ \"$(date -u +%Y%m%d%H)\" -lt 2026112300 ]; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/27647ffd3ae838c63be28ca3e5883dcd68c34518/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  auth-refresh-tests:\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'macos-26' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'blacksmith-6vcpu-macos-15' || vars.CI_PR_POOL_OWNED == '1' && contains(fromJSON('[\"pull_request\",\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event_name) && (github.run_attempt == 1 && (vars.CI_LIGHT_LANE_RUNNER || (vars.CI_SIDE_LANE_LABELS != '' && fromJSON(vars.CI_SIDE_LANE_LABELS) || vars.CI_SIDE_LANE_RUNNER)) || vars.CI_BLACKSMITH_MACOS != 'on' && (github.run_attempt <= 2 || github.triggering_actor != 'github-actions[bot]') && (vars.CI_SIDE_LANE_LABELS != '' && fromJSON(vars.CI_SIDE_LANE_LABELS) || vars.CI_SIDE_LANE_RUNNER)) || vars.CI_PAID_MACOS_OVERFLOW == '1' && vars.MACOS_RUNNER_DUAL_XCODE || 'blacksmith-6vcpu-macos-15') }}\n    timeout-minutes: 15\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n        with:\n          persist-credentials: false\n      - name: Select pinned Xcode\n        run: ./scripts/select-ci-xcode.sh\n      - name: Exercise shared refresh transport and deadlines without credentials\n        run: swift test --package-path vendor/stack-auth-swift-sdk-prerelease --filter 'RefreshLifecycleTests|RefreshDeadlineTests|RefreshTransportTimingTests|RateLimitRetryTests|TokenRefreshAlgorithmTests/[a-zA-Z]*Fresh'\n      - name: Exercise coordinator cancellation, sessions, and recovery\n        run: swift test --package-path Packages/Shared/CmuxAuthRuntime --filter 'AuthCoordinator|AuthError|HostBrowserSignInFlow|StackRateLimitBoundaryTests|StackTokenRefreshBoundaryTests'\n      - name: Verify retired session watcher completion over loopback\n        run: swift test --package-path Packages/Shared/CmuxIrxTransport --filter 'IrxLiveQUICTests.keepaliveAndAutoRedial'\n"
+      "excerpt": "name: Auth and session lifecycle\n\non:\n  pull_request:\n    paths:\n      - Packages/Shared/CmuxAuthRuntime/**\n      - Packages/Shared/CmuxIrxTransport/**\n      - vendor/stack-auth-swift-sdk-prerelease/**\n      - .github/workflows/auth-refresh-tests.yml\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: auth-refresh-${{ github.ref }}\n  cancel-in-progress: true\n\nenv:\n  # REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh; the job's own commit when the checkout has no copy; repository variable API_CALL_LOG=off loads nothing).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; o=\"${{ vars.API_CALL_LOG }}\"; if [ \"$o\" != off ] && [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ \"$o\" != off ] && [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && [ -n \"${GITHUB_SHA:-}\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; }; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/$GITHUB_SHA/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  auth-refresh-tests:\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'macos-26' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'blacksmith-6vcpu-macos-15' || vars.CI_PR_POOL_OWNED == '1' && contains(fromJSON('[\"pull_request\",\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event_name) && (github.run_attempt == 1 && (vars.CI_LIGHT_LANE_RUNNER || (vars.CI_SIDE_LANE_LABELS != '' && fromJSON(vars.CI_SIDE_LANE_LABELS) || vars.CI_SIDE_LANE_RUNNER)) || vars.CI_BLACKSMITH_MACOS != 'on' && (github.run_attempt <= 2 || github.triggering_actor != 'github-actions[bot]') && (vars.CI_SIDE_LANE_LABELS != '' && fromJSON(vars.CI_SIDE_LANE_LABELS) || vars.CI_SIDE_LANE_RUNNER)) || vars.CI_PAID_MACOS_OVERFLOW == '1' && vars.MACOS_RUNNER_DUAL_XCODE || 'blacksmith-6vcpu-macos-15') }}\n    timeout-minutes: 15\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n        with:\n          persist-credentials: false\n      - name: Select pinned Xcode\n        run: ./scripts/select-ci-xcode.sh\n      - name: Exercise shared refresh transport and deadlines without credentials\n        run: swift test --package-path vendor/stack-auth-swift-sdk-prerelease --filter 'RefreshLifecycleTests|RefreshDeadlineTests|RefreshTransportTimingTests|RateLimitRetryTests|TokenRefreshAlgorithmTests/[a-zA-Z]*Fresh'\n      - name: Exercise coordinator cancellation, sessions, and recovery\n        run: swift test --package-path Packages/Shared/CmuxAuthRuntime --filter 'AuthCoordinator|AuthError|HostBrowserSignInFlow|StackRateLimitBoundaryTests|StackTokenRefreshBoundaryTests'\n      - name: Verify retired session watcher completion over loopback\n        run: swift test --package-path Packages/Shared/CmuxIrxTransport --filter 'IrxLiveQUICTests.keepaliveAndAutoRedial'\n"
     },
     "auto-triage.yml": {
       "path": ".github/workflows/auto-triage.yml",
-      "size_bytes": 4793,
+      "size_bytes": 4214,
       "line_count": 87,
+      "truncated": false,
+      "excerpt": "name: Auto-triage\n\non:\n  issues:\n    types: [opened, reopened]\n  workflow_dispatch:\n    inputs:\n      backfill_limit:\n        description: \"Label at most this many untriaged open issues (0 = do nothing)\"\n        required: false\n        default: \"0\"\n      dry_run:\n        description: \"Print the plan without changing labels\"\n        required: false\n        type: boolean\n        default: true\n\npermissions: {}\n\n# One run per issue, and one backfill at a time. Queueing rather than\n# cancelling: a cancelled run can leave labels applied with no receipt line.\n# What actually stops a reopened issue being labelled twice is the check for an\n# existing triage label, not this group.\nconcurrency:\n  group: auto-triage-${{ github.event.issue.number || 'backfill' }}\n  cancel-in-progress: false\n\nenv:\n  # REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh; the job's own commit when the checkout has no copy; repository variable API_CALL_LOG=off loads nothing).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; o=\"${{ vars.API_CALL_LOG }}\"; if [ \"$o\" != off ] && [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ \"$o\" != off ] && [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && [ -n \"${GITHUB_SHA:-}\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; }; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/$GITHUB_SHA/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  triage:\n    permissions:\n      contents: read\n      issues: write\n    if: github.event_name == 'issues'\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || 'cmux-gcp-secret-jit-x64' }} # ephemeral-required: trusted issue-write token\n    timeout-minutes: 5\n    steps:\n      - name: Check out trusted triage code\n        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n        with:\n          persist-credentials: false\n      - name: Propose severity and area\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GH_REPO: ${{ github.repository }}\n          ISSUE_NUMBER: ${{ github.event.issue.number }}\n        # The event already carries the issue (state, labels, title, body): no GET of it\n        # on the repository token's shared REST budget. The label and comment writes stay\n        # on GITHUB_TOKEN, whose writes start no `issues: labeled` workflows.\n        run: python3 scripts/ci/auto_triage.py --issue \"$ISSUE_NUMBER\" --event \"$GITHUB_EVENT_PATH\"\n\n  backfill:\n    permissions:\n      contents: read\n      issues: write\n    if: github.event_name == 'workflow_dispatch' && fromJSON(inputs.backfill_limit || '0') > 0\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || 'cmux-gcp-secret-jit-x64' }} # ephemeral-required: trusted issue-write token\n    timeout-minutes: 30\n    steps:\n      - name: Check out trusted triage code\n        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n        with:\n          persist-credentials: false\n      - name: Label untriaged open issues\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GH_REPO: ${{ github.repository }}\n          BACKFILL_LIMIT: ${{ inputs.backfill_limit }}\n          DRY_RUN: ${{ inputs.dry_run }}\n        run: |\n          set -euo pipefail\n          args=(--backfill --limit \"$BACKFILL_LIMIT\" --receipt receipt.jsonl)\n          if [ \"$DRY_RUN\" = \"true\" ]; then\n            args+=(--dry-run)\n          fi\n          python3 scripts/ci/auto_triage.py \"${args[@]}\"\n      - name: Keep the receipt\n        if: always()\n        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1\n        with:\n          retention-days: 1\n          name: auto-triage-receipt-${{ github.run_id }}\n          path: receipt.jsonl\n          if-no-files-found: ignore\n"
+    },
+    "ci-artifact-canary.yml": {
+      "path": ".github/workflows/ci-artifact-canary.yml",
+      "size_bytes": 7299,
+      "line_count": 136,
       "truncated": true,
-      "excerpt": "name: Auto-triage\n\non:\n  issues:\n    types: [opened, reopened]\n  workflow_dispatch:\n    inputs:\n      backfill_limit:\n        description: \"Label at most this many untriaged open issues (0 = do nothing)\"\n        required: false\n        default: \"0\"\n      dry_run:\n        description: \"Print the plan without changing labels\"\n        required: false\n        type: boolean\n        default: true\n\npermissions: {}\n\n# One run per issue, and one backfill at a time. Queueing rather than\n# cancelling: a cancelled run can leave labels applied with no receipt line.\n# What actually stops a reopened issue being labelled twice is the check for an\n# existing triage label, not this group.\nconcurrency:\n  group: auto-triage-${{ github.event.issue.number || 'backfill' }}\n  cancel-in-progress: false\n\nenv:\n  # Temporary REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh, fetched at a fixed commit when the checkout has no copy).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; if [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; } && [ \"$(date -u +%Y%m%d%H)\" -lt 2026112300 ]; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/27647ffd3ae838c63be28ca3e5883dcd68c34518/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  triage:\n    permissions:\n      contents: read\n      issues: write\n    if: github.event_name == 'issues'\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || vars.CI_PR_CONTROL_SKIP_FLEET != '1' && 'cmux-gcp-pr-control-jit-x64' || contains(fromJSON('[\"blacksmith-2vcpu-ubuntu-2404\",\"blacksmith-4vcpu-ubuntu-2404\",\"blacksmith-8vcpu-ubuntu-2404\",\"cmux-gcp-secret-jit-x64\"]'), vars.CI_TRUSTED_RUNNER) && vars.CI_TRUSTED_RUNNER || 'blacksmith-4vcpu-ubuntu-2404' }} # ephemeral-required: trusted issue-write token; CI_TRUSTED_RUNNER picks the Blacksmith size\n    timeout-minutes: 5\n    steps:\n      - name: Check out trusted triage code\n        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n        with:\n          persist-credentials: false\n      - name: Propose severity and area\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GH_REPO: ${{ github.repository }}\n          ISSUE_NUMBER: ${{ github.event.issue.number }}\n        # The event already carries the issue (state, labels, title, body): no GET of it\n        # on the repository token's shared REST budget. The label and comment writes stay\n        # on GITHUB_TOKEN, whose writes start no `issues: labeled` workflows.\n        run: python3 scripts/ci/auto_triage.py --issue \"$ISSUE_NUMBER\" --event \"$GITHUB_EVENT_PATH\"\n\n  backfill:\n    permissions:\n      contents: read\n      issues: write\n    if: github.event_name == 'workflow_dispatch' && fromJSON(inputs.backfill_limit || '0') > 0\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || vars.CI_PR_CONTROL_SKIP_FLEET != '1' && 'cmux-gcp-pr-control-jit-x64' || contains(fromJSON('[\"blacksmith-2vcpu-ubuntu-2404\",\"blacksmith-4vcpu-ubuntu-2404\",\"blacksmith-8vcpu-ubuntu-2404\",\"cmux-gcp-secret-jit-x64\"]'), vars.CI_TRUSTED_RUNNER) && vars.CI_TRUSTED_RUNNER || 'blacksmith-4vcpu-ubuntu-2404' }} # ephemeral-required: trusted issue-write token; CI_TRUSTED_RUNNER picks the Blacksmith size\n    timeout-minutes: 30\n    steps:\n      - name: Check out trusted triage code\n        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n        with:\n          persist-credentials: false\n      - name: Label untriaged open issues\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GH_REPO: ${{ github.repository }}\n          BACKFILL_LIMIT: ${{ inputs.backfill_limit }}\n          DRY_RUN: ${{ inputs.dry_run }}\n        run: |\n          set -euo pipefail\n          args=(--backfill --limit \"$BACKFILL_LIMIT\" --receipt receipt.jsonl)\n          if [ \"$DRY_RUN\" = \"true\" ]; then\n            args+=(--dry-run)\n          fi\n          python3 scripts/ci/auto_triage.py \"${args[@]}\"\n      - name"
+      "excerpt": "name: CI artifact transport canary\n\non:\n  workflow_dispatch:\n\npermissions:\n  contents: read\n  actions: read\n\nconcurrency:\n  group: ci-artifact-transport-canary\n  cancel-in-progress: false\n\nenv:\n  # REST budget attribution: one gh-call line per GitHub API call (scripts/ci/api_call_log/env.sh; the job's own commit when the checkout has no copy; repository variable API_CALL_LOG=off loads nothing).\n  BASH_ENV: '$({ w=\"${GITHUB_WORKSPACE:-/nonexistent}/scripts/ci/api_call_log/env.sh\"; t=\"${RUNNER_TEMP:-/nonexistent}/api-call-log-src\"; o=\"${{ vars.API_CALL_LOG }}\"; if [ \"$o\" != off ] && [ -f \"$w\" ]; then echo \"$w\"; elif [ -n \"${RUNNER_TEMP:-}\" ]; then if [ \"$o\" != off ] && [ ! -f \"$t/env.sh\" ] && [ ! -e \"$t.tried\" ] && [ -n \"${GITHUB_SHA:-}\" ] && { [ \"${RUNNER_OS:-}\" = Linux ] || [ \"${RUNNER_OS:-}\" = macOS ]; }; then : > \"$t.tried\"; mkdir -p \"$t.part\" && for x in env.sh gh sitecustomize.py isolated.py; do curl -fsSL --max-time 5 -o \"$t.part/$x\" \"https://raw.githubusercontent.com/manaflow-ai/cmux/$GITHUB_SHA/scripts/ci/api_call_log/$x\" || break; done; [ -s \"$t.part/isolated.py\" ] && mv \"$t.part\" \"$t\"; fi; if [ -f \"$t/env.sh\" ]; then echo \"$t/env.sh\"; else echo unset BASH_ENV > \"$t.off.sh\" && echo \"$t.off.sh\"; fi; fi; } 2>/dev/null)'\n\njobs:\n  canary:\n    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'\n    runs-on: ${{ github.repository_owner != 'manaflow-ai' && 'ubuntu-24.04' || 'cmux-gcp-secret-jit-x64' }}\n    timeout-minutes: 20\n    env:\n      WRANGLER_SEND_METRICS: 'false'\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0\n        with:\n          node-version: '24'\n      - name: Install pinned Worker tools\n        working-directory: workers/ci-artifacts\n        run: npm ci --ignore-scripts --no-audit --no-fund\n      - name: Test canary provisioning and measurement failure paths\n        run: python3 tests/test_ci_r2_canary.py\n      - name: Validate code and canary gate\n        working-directory: workers/ci-artifacts\n        run: npm run check\n      - name: Validate the allowlisted artifact before any deployment\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: python3 -c 'import runpy; runpy.run_path(\"scripts/ci/verify-r2-canary.py\")[\"metadata\"]()'\n      - name: Check private R2 and Workers capabilities\n        id: preflight\n        env:\n          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}\n        run: python3 scripts/ci/r2-canary-cloudflare.py preflight\n      - name: Render this run's isolated Worker and bucket names\n        run: python3 scripts/ci/r2-canary-cloudflare.py config\n      - name: Prepare short-lived canary secrets\n        id: secret\n        env:\n          GITHUB_ARTIFACT_TOKEN: ${{ github.token }}\n        run: |\n          python3 - <<'PYTHON'\n          import json, os, secrets\n          from pathlib import Path\n          token = secrets.token_hex(32)\n          target = Path(os.environ[\"RUNNER_TEMP\"]) / \"cmux-r2-canary-access-token\"\n          target.touch(mode=0o600)\n          target.write_text(token)\n          bundle = Path(os.environ[\"RUNNER_TEMP\"]) / \"cmux-r2-canary-secrets.json\"\n          bundle.touch(mode=0o600)\n          bundle.write_text(json.dumps({\"GITHUB_ARTIFACT_TOKEN\": os.environ[\"GITHUB_ARTIFACT_TOKEN\"], \"CANARY_ACCESS_TOKEN\": token}))\n          PYTHON\n      - name: Deploy the exact-artifact canary for twenty minutes\n        id: deploy\n        working-directory: workers/ci-artifacts\n        env:\n          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}\n        run: |\n          expiry=$(date -u -d '+20 minutes' +%Y-%m-%dT%H:%M:%SZ)\n          ./node_modules/.bin/wrangler deploy --config wrangler.canary.runtime.json --var CANARY_ENABLED:true --var \"CANARY_EXPIRES_AT:$expiry\" --secrets-file \"$RUNNER_TEMP/cmux-r2-canary-secrets.json\"\n      - name: Measure cold import then warm read on Linux\n        env:\n          GH_TOKEN: ${{ github.token }}\n          CANARY_ORIGIN: ${{ steps.preflight.outputs.origin }}\n        run: python3 scripts/ci/verify-r2-canary.py --origin \"$CANARY_ORIGIN\" --receipt artifacts/r2-canary/receipt.json\n      - name: Disable the canary\n        if: always() && steps.deploy.outcome != 'skipped' && steps."
     }
   },
   "commit_stats_last_50": {
     "count": 50,
     "date_span": {
-      "newest": "2026-11-25T13:10:53Z",
-      "oldest": "2026-11-25T03:26:30Z"
+      "newest": "2026-12-07T07:01:24Z",
+      "oldest": "2026-12-06T11:38:33Z"
     },
-    "conventional_pct": 40.0,
-    "fix_revert_pct": 2.0,
-    "ai_coauthor_pct": 100.0,
+    "conventional_pct": 34.0,
+    "fix_revert_pct": 0.0,
+    "ai_coauthor_pct": 82.0,
     "top_recent_authors": [
       [
         "teamleaderleo",
-        49
+        29
       ],
       [
-        "austinywang",
+        "lawrencecchen",
+        20
+      ],
+      [
+        "azooz2003-bit",
         1
       ]
     ],
     "sample_commits": [
       {
-        "sha": "9cd99ccb",
-        "date": "2026-11-25T13:10:53Z",
-        "author": "austinywang",
-        "subject": "pr-media plan: the source run from the event, the build state only for a head a tour shows (#56611)",
+        "sha": "441a7be5",
+        "date": "2026-12-07T07:01:24Z",
+        "author": "teamleaderleo",
+        "subject": "nightly-next fill: never repeat a published head (#76361)",
         "ai_signal": true
       },
       {
-        "sha": "e3cc0b32",
-        "date": "2026-11-25T12:39:09Z",
+        "sha": "ad3930a3",
+        "date": "2026-12-07T06:48:19Z",
         "author": "teamleaderleo",
-        "subject": "classic nightly: verify the cmux-tui manifest offline from a published Sigstore bundle (#56215)",
+        "subject": "ci-owned-pool-rescue: a dispatched watch ends at a started-delivery hold (#76349)",
         "ai_signal": true
       },
       {
-        "sha": "8a0d6a39",
-        "date": "2026-11-25T12:16:55Z",
+        "sha": "b8c1822c",
+        "date": "2026-12-07T05:41:10Z",
         "author": "teamleaderleo",
-        "subject": "red-autofix: read job logs with escapes, wait out the rate limit, show the fixer's failure (#56430)",
+        "subject": "cloud journey (prod): idle_pause dispatch input times pause and resume (#76347)",
         "ai_signal": true
       },
       {
-        "sha": "60f3dddc",
-        "date": "2026-11-25T12:02:59Z",
-        "author": "teamleaderleo",
-        "subject": "ci: production Cloud journey runs a Codex stub row every 15 minutes (main twin) (#56076)",
+        "sha": "4b162d7f",
+        "date": "2026-12-07T05:06:52Z",
+        "author": "lawrencecchen",
+        "subject": "Merge pull request #76335 from manaflow-ai/next-name-switch",
+        "ai_signal": false
+      },
+      {
+        "sha": "6048ef6e",
+        "date": "2026-12-07T05:03:33Z",
+        "author": "lawrencecchen",
+        "subject": "Merge pull request #76324 from manaflow-ai/ci-web-status-always",
+        "ai_signal": false
+      },
+      {
+        "sha": "213ab341",
+        "date": "2026-12-07T04:56:29Z",
+        "author": "lawrencecchen",
+        "subject": "test: read the message files without Bun's import.meta.dir",
         "ai_signal": true
       },
       {
-        "sha": "eaeaaa0f",
-        "date": "2026-11-25T11:57:14Z",
-        "author": "teamleaderleo",
-        "subject": "cloud-journey-prod: the hourly real tick reads whether the newest real run got a reply, not whether its step was green (#56343)",
+        "sha": "00f3fdcf",
+        "date": "2026-12-07T04:52:53Z",
+        "author": "lawrencecchen",
+        "subject": "web: the /next name switches to cmux 1.0 with the launch flag",
         "ai_signal": true
       },
       {
-        "sha": "a8c09378",
-        "date": "2026-11-25T11:39:40Z",
+        "sha": "52fdef4b",
+        "date": "2026-12-07T04:52:42Z",
         "author": "teamleaderleo",
-        "subject": "Ghostty Zig workflow guard: take feat-cmux-next's checker, which reads auto-journey's init (#56094)",
+        "subject": "ci: triage radar retries GitHub 5xx, resets and timeouts before failing main (#75987)",
+        "ai_signal": false
+      },
+      {
+        "sha": "9eacfd51",
+        "date": "2026-12-07T04:50:33Z",
+        "author": "teamleaderleo",
+        "subject": "nightly-next tick: fill idle signer slots with parallel candidates (#76320)",
         "ai_signal": true
       },
       {
-        "sha": "bd137ca4",
-        "date": "2026-11-25T11:38:47Z",
-        "author": "teamleaderleo",
-        "subject": "nightly-next-rollback-drill: publish and pull daily, not Mondays (#55904)",
+        "sha": "4a4150d0",
+        "date": "2026-12-07T04:49:34Z",
+        "author": "lawrencecchen",
+        "subject": "test: the web workflow call runs on every pull request",
         "ai_signal": true
       },
       {
-        "sha": "6cb0b0b7",
-        "date": "2026-11-25T11:18:46Z",
-        "author": "teamleaderleo",
-        "subject": "language-boundaries: skip title and body edits, which change nothing it reads (#56378)",
+        "sha": "dc912944",
+        "date": "2026-12-07T04:41:57Z",
+        "author": "lawrencecchen",
+        "subject": "ci: run the web workflow on every pull request",
         "ai_signal": true
       },
       {
-        "sha": "8dc35d40",
-        "date": "2026-11-25T11:04:42Z",
-        "author": "teamleaderleo",
-        "subject": "pr_runner_pool: skip an owned pool the janitor saw starved when the runners are unread (#56213)",
+        "sha": "3dd3446a",
+        "date": "2026-12-07T04:41:36Z",
+        "author": "azooz2003-bit",
+        "subject": "privacy policy: describe the iPhone app's diagnostics and usage telemetry (#75213)",
         "ai_signal": true
       },
       {
-        "sha": "0f214e7a",
-        "date": "2026-11-25T11:04:09Z",
-        "author": "teamleaderleo",
-        "subject": "nightly: publish main on an hourly :17 tick; decide on Linux JIT (#56246)",
+        "sha": "80c380ca",
+        "date": "2026-12-07T04:22:15Z",
+        "author": "lawrencecchen",
+        "subject": "Merge pull request #76308 from manaflow-ai/next-browser-shot",
+        "ai_signal": false
+      },
+      {
+        "sha": "a953e219",
+        "date": "2026-12-07T04:19:02Z",
+        "author": "lawrencecchen",
+        "subject": "web: /next shows a real Chromium tab beside a terminal",
         "ai_signal": true
       },
       {
-        "sha": "079d294b",
-        "date": "2026-11-25T10:55:47Z",
+        "sha": "527d46ad",
+        "date": "2026-12-07T04:15:07Z",
         "author": "teamleaderleo",
-        "subject": "ci: main's fast guards green again (two unwired tests, auto-journey warm source) (#55835)",
+        "subject": "nightly-next tick: compile verdicts from one GraphQL walk, golden ref from git (#76291)",
         "ai_signal": true
       },
       {
-        "sha": "6799dc7f",
-        "date": "2026-11-25T10:34:29Z",
+        "sha": "67883cb5",
+        "date": "2026-12-07T03:42:03Z",
         "author": "teamleaderleo",
-        "subject": "Revert \"cmux ssh keeps its new workspace open when the connection to cmux drops (#53582)\" (#55929)",
+        "subject": "test-e2e: offer the Xcode 27.2 owned-Mac pool in the runner choice (#76240)",
         "ai_signal": true
       },
       {
-        "sha": "bba4ed4e",
-        "date": "2026-11-25T10:29:54Z",
+        "sha": "04b0018a",
+        "date": "2026-12-07T03:24:56Z",
         "author": "teamleaderleo",
-        "subject": "ci(repo variables): pass CI_FORK_LINUX_RUNNER to the runs-on check (#56196)",
+        "subject": "ci: pr-media-ready dispatch passes on an installation rate limit (#76242)",
         "ai_signal": true
       },
       {
-        "sha": "3a08d7e1",
-        "date": "2026-11-25T10:09:21Z",
+        "sha": "5921f3cb",
+        "date": "2026-12-07T03:05:16Z",
+        "author": "lawrencecchen",
+        "subject": "Merge pull request #76213 from manaflow-ai/next-copy-one-app",
+        "ai_signal": false
+      },
+      {
+        "sha": "b4128543",
+        "date": "2026-12-07T02:40:03Z",
         "author": "teamleaderleo",
-        "subject": "web: serve NEXT Start docs from main (#52725)",
+        "subject": "CI: Namespace is the second Linux overflow sponsor after Blacksmith (#76148)",
         "ai_signal": true
       },
       {
-        "sha": "00ce38f5",
-        "date": "2026-11-25T09:44:18Z",
-        "author": "teamleaderleo",
-        "subject": "ci: red-autofix, a fix-forward and revert race for every base and nightly red (#55868)",
-        "ai_signal": true
-      },
-      {
-        "sha": "e75bdcd0",
-        "date": "2026-11-25T09:17:54Z",
-        "author": "teamleaderleo",
-        "subject": "docs: How cmux stays responsive (top fixes, borrowing Chrome's main-thread model) (#47710)",
-        "ai_signal": true
-      },
-      {
-        "sha": "94ff3791",
-        "date": "2026-11-25T09:12:30Z",
-        "author": "teamleaderleo",
-        "subject": "nightly picker: an unread runner list no longer pins every build to one mini (#56057)",
-        "ai_signal": true
-      },
-      {
-        "sha": "635413c5",
-        "date": "2026-11-25T09:10:59Z",
-        "author": "teamleaderleo",
-        "subject": "CI attribution: 'passes' only when every check on the head is green (#55382)",
-        "ai_signal": true
-      },
-      {
-        "sha": "b08f54a5",
-        "date": "2026-11-25T09:09:12Z",
-        "author": "teamleaderleo",
-        "subject": "namespace autofix: rewrite only the PR's own files, not every file base changed (#55891)",
-        "ai_signal": true
-      },
-      {
-        "sha": "d8da6d6e",
-        "date": "2026-11-25T09:08:32Z",
-        "author": "teamleaderleo",
-        "subject": "auto-journey.yml on main: a dispatch stub, so main's fast guards go green (#55942)",
+        "sha": "6d27100b",
+        "date": "2026-12-07T02:14:22Z",
+        "author": "lawrencecchen",
+        "subject": "web: /next leads with cmux's one-app pitch",
         "ai_signal": true
       }
     ]
@@ -699,19 +727,19 @@
   "top_contributors": [
     {
       "login": "lawrencecchen",
-      "contributions": 7790
+      "contributions": 7835
     },
     {
       "login": "austinywang",
-      "contributions": 7585
+      "contributions": 7590
     },
     {
       "login": "teamleaderleo",
-      "contributions": 2964
+      "contributions": 3484
     },
     {
       "login": "azooz2003-bit",
-      "contributions": 1871
+      "contributions": 1879
     },
     {
       "login": "ejc3",
@@ -747,22 +775,22 @@
     {
       "tag": "nightly",
       "published_at": "2026-02-15T09:46:50Z",
-      "name": "cmux nightly 4556063727101"
+      "name": "cmux nightly 4775435756301"
     },
     {
-      "tag": "cmux-app-ffi-f3f4c0a7aea294c665a54ccb2f56c2f78ae11385",
-      "published_at": "2026-11-25T10:43:43Z",
-      "name": "cmux-app-ffi-f3f4c0a7aea294c665a54ccb2f56c2f78ae11385"
+      "tag": "cmux-app-ffi-bb82d0125a21057814bcc34b007acb4259cd5066",
+      "published_at": "2026-12-07T07:08:30Z",
+      "name": "cmux-app-ffi-bb82d0125a21057814bcc34b007acb4259cd5066"
     },
     {
-      "tag": "cmux-app-ffi-f3378792b154e65787f76c57c4e97dde4e8cf873",
-      "published_at": "2026-11-25T00:57:25Z",
-      "name": "cmux-app-ffi-f3378792b154e65787f76c57c4e97dde4e8cf873"
+      "tag": "cmux-app-ffi-8dd80136c1d5168ea535a19e5e804cf38136a6a5",
+      "published_at": "2026-12-07T06:34:53Z",
+      "name": "cmux-app-ffi-8dd80136c1d5168ea535a19e5e804cf38136a6a5"
     },
     {
-      "tag": "cmux-app-ffi-e11a4050d204daf1665b9b8c8816cd32ca16a1ec",
-      "published_at": "2026-11-25T08:10:34Z",
-      "name": "cmux-app-ffi-e11a4050d204daf1665b9b8c8816cd32ca16a1ec"
+      "tag": "cmux-app-ffi-1ad0ba7946bd9235e512dfa97bf0ec8cdccab757",
+      "published_at": "2026-12-07T03:33:35Z",
+      "name": "cmux-app-ffi-1ad0ba7946bd9235e512dfa97bf0ec8cdccab757"
     }
   ]
 }

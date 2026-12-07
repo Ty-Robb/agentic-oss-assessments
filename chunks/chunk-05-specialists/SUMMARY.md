@@ -2,13 +2,15 @@
 
 *Snapshot date: 2026-11-25. Combined stars in this chunk: **183,643★**.*
 
+*Monthly refresh 2026-12-07: rows marked † were re-checked on 2026-12-07 because their evidence changed. Their other columns show the 2026-12-07 values. The Stars column and the combined star totals stay at the 2026-11-25 snapshot; each assessment gives current stars.*
+
 ## Side-by-Side Matrix
 
 | Repo | Stars | Open Issues | Primary Stack | `AGENTS.md` / Skills | Signature Mechanical Gate | CI Workflows | Last-50 Velocity & Hygiene |
 | --- | ---: | ---: | --- | --- | --- | ---: | --- |
 | **[`getpaseo/paseo`](paseo.md)** | 25.3k | 2,203 | TS (51.2 MB) + Expo/Electron + Noise NK E2EE relay + plugins | 205-line `AGENTS.md` + **54 subject docs** + anti-slop `Doc voice` + 2 skills | `.oxlintrc.json` (632 lines) + per-file/per-API `paseo/no-sync-io` debt allowlist + unit-tested lint/CI contracts + `lockfile-lint` + "PRs closed by default" | 12 | 50 commits / **2.4 days** · 44% conv · 26% fix · 28% AI (`paseo-bot[bot]` = 15/50) |
 | **[`slopus/happy`](happy.md)** | 24.8k | 1,154 | **Native Swift UIKit (22.3 MB) + Kotlin Compose (14.6 MB)** + TS CLI/relay + Lean | 40-line incident-cited `AGENTS.md` + 9 skills + 31 docs | Local `pnpm env:up/seed/tailscale` dev harness + `release` skill (`main == origin/main`) + **explicit ban on adding CI** | **1** | 50 commits / **8.4 days** · 40% conv · 20% fix · 4% AI (2-person core = 48/50) |
-| **[`manaflow-ai/cmux`](cmux.md)** | 29.0k | **11,218** | **Swift (115.2 MB)** + Python (21.8 MB) + Rust (21.3 MB) + TS (20.2 MB) + Ghostty | 111-line `AGENTS.md` + **`REVIEW.md`** + 120 docs + task skills | `scripts/verify-local.py` (`--receipt -`), `app-host-test-rerun.yml` (compiled-product reuse), `red-autofix.yml`, deny-by-default `RemoteRelayCommandPolicy`, autonomous `gh-merge-green` | **231** | 50 commits / **9.7 hrs** · 40% conv · 2% fix · **100% AI co-author signal** (`teamleaderleo` = 49/50) |
+| **[`manaflow-ai/cmux`](cmux.md)** † | 29.0k | **14,323** | **Swift (115.3 MB)** + Python (23.3 MB) + Rust (21.4 MB) + TS (20.8 MB) + Ghostty | 111-line `AGENTS.md` + **`REVIEW.md`** + 119 docs + task skills | `scripts/verify-local.py` (`--receipt -`), `app-host-test-rerun.yml` (compiled-product reuse), `red-autofix.yml`, deny-by-default `RemoteRelayCommandPolicy`, autonomous `gh-merge-green` | **247** (231 on 11-25) | 50 commits / **19.4 hrs** · 34% conv · 0% fix · **82% AI co-author signal** (`teamleaderleo` 29/50, `lawrencecchen` 20/50) |
 | **[`smtg-ai/claude-squad`](claude-squad.md)** | 8.9k | **54** | **263 KB Go** (Bubble Tea) + `tmux` + `git worktree` + `gh` | None (162-line README) | `golangci-lint --only-new-issues` + `gofmt` + GoReleaser | 5 | 50 commits / **17 mos** · 82% conv · 36% fix · 16% AI |
 | **[`stackblitz-labs/bolt.diy`](bolt-diy.md)** | 20.1k | **2** | TS (3.4 MB), React Router + WebContainers + AI SDK + Electron + CF Workers | None (260-line `CONTRIBUTING.md`) | Prod Docker build + `curl` smoke test in CI, `.performance-budgets.json` + Lighthouse CI, fork-safe CF preview | 13 | 50 commits / **5.3 days** · 34% conv · 6% fix · 0% AI (**Bus factor 1**: `dustinwloring1988` = 50/50) |
 | **[`code-yeongyu/oh-my-openagent`](oh-my-openagent.md)** | 71.1k | 2,823 | TS (58.0 MB) + Rust (5.3 MB), **45 pkgs + 23 crates**, `senpi` (Pi fork), Bun | **70.8 KB / 479-line ALL-CAPS `AGENTS.md`** + 14 skills | Local-only `.omo/evidence/` + `sha256sum` PR proof + `tracked-evidence-paths-audit.test.ts`, hermetic `$HOME`/temp-leak tests, unconditional `lint-ratchet`, `get-worker-ci.yml` installer tests | 43 | 50 commits / **19.2 hrs** · 52% conv · 8% fix · 0% AI (`code-yeongyu` = 50/50; 31k total!) |
@@ -16,8 +18,8 @@
 
 ## Key Patterns Across Chunk 5
 
-1. **The CI Inversion Paradox (`Happy` = 1 workflow vs. `cmux` = 231 workflows):**
-   - Chunk 5 spans the entire spectrum of CI investment. `slopus/happy` explicitly bans GitHub Actions in `AGENTS.md` (*"Actions minutes cost real money"*) and ships top-rated native iOS/Android apps with 2 engineers. `manaflow-ai/cmux` has **231 YAML workflows** and an autonomous merge process. About 17 of the 20 stored Nov 25 commit subjects concerned CI, runners, or release automation. The snapshot records 11,218 open issues and PRs.
+1. **The CI Inversion Paradox (`Happy` = 1 workflow vs. `cmux` = 247 workflows at 2026-12-07, 231 on 2026-11-25):**
+   - Chunk 5 spans the entire spectrum of CI investment. `slopus/happy` explicitly bans GitHub Actions in `AGENTS.md` (*"Actions minutes cost real money"*) and ships top-rated native iOS/Android apps with 2 engineers. `manaflow-ai/cmux` had **231 YAML workflows** on 2026-11-25 and **247** on 2026-12-07, plus an autonomous merge process. About 17 of the 20 stored Nov 25 commit subjects concerned CI, runners or release automation (about 12 of 20 on 2026-12-07). Open issues and PRs grew from 11,218 to 14,323 between the two snapshots.
    - **`getpaseo/paseo` hits the sweet spot:** **12 workflows**, path-filtered CI, unit-tested lint/CI contracts, `lockfile-lint`, strict `oxlint` with per-file/per-API debt allowlists, and checkout-local `.dev/` state.
 
 2. **Two opposite mobile bets — both validated by real engineering constraints:**
