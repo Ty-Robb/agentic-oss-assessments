@@ -1,6 +1,6 @@
 # Chunk 6 Summary — Agent Skill, Spec & Workflow Stacks
 
-*Snapshot date: 2026-11-25 (path-scoped `cursor/plugins/pstack` collected 2026-11-26). Combined stars in this chunk: **1,168,180★** across 10 star-counted repositories (the 11th, path-scoped `cursor/plugins/pstack`, is excluded from the star sum because host monorepo stars are not pstack-only). The full study is now **36 public repositories**; the combined total remains **3,040,947★ / ~3.04M** from the original 35 standalone repos.*
+*Snapshot date: 2026-11-25 (path-scoped `cursor/plugins/pstack` collected 2026-11-26). Combined stars in this chunk: **1,168,180★** across 10 star-counted repositories (the 11th, path-scoped `cursor/plugins/pstack`, is excluded from the star sum because host monorepo stars are not pstack-only). The full study is now **38 public repositories** (36 as of 2026-11-26; `qm` and `mistral-vibe` joined in Chunk 7 on 2026-12-07). The combined total is **3,062,987★ / ~3.06M** from 37 standalone repos: **3,040,947★** from the original 35 as of 2026-11-25, plus 22,040★ from Chunk 7.*
 
 *Monthly refresh 2026-12-07: rows marked † were re-checked on 2026-12-07 because their evidence changed. Their other columns show the 2026-12-07 values. The Stars column and the combined star totals stay at the 2026-11-25 snapshot; each assessment gives current stars.*
 
