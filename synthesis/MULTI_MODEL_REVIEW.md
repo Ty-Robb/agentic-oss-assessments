@@ -73,3 +73,13 @@ The 3-model review above audited the original **35** standalone repositories. A 
 
 - Combined star total remains **`3,040,947`**: host monorepo `cursor/plugins` stars, forks, and open issues are not pstack-only and are excluded from the sum.
 - Lean / TLA+ attribution was corrected: **`lean/Model/WatchPoll.lean` (`51,998` bytes) and `tla/PiScheduler.tla` belong only to `michael-denyer/pstack-claude`**. Upstream and the `backnotprop/pstack` mirror ship the TLA+ statechart corpus (`30,612` bytes) and no Lean files.
+
+---
+
+## Addendum — Chunk 7 (`yc-software/qm`, `mistralai/mistral-vibe`, 2026-12-07)
+
+The weekly new-tool scan added two entries as repos #37 and #38: [`yc-software/qm`](../chunks/chunk-07-new-tool-scan/qm.md) and [`mistralai/mistral-vibe`](../chunks/chunk-07-new-tool-scan/mistral-vibe.md). They were **not** run through the three-model panel above.
+
+- The 38-repo headline, workflow-band count (**16 of 38**; `qm` runs 9 workflows, `mistral-vibe` 4) and combined star total (**`3,062,987`**) include them. The total is the original 35 repos as of 2026-11-25 (`3,040,947`) plus `qm` and `mistral-vibe` (`22,040`) as of 2026-12-07.
+- Repo #36 remains path-scoped, and its stars are still excluded from the sum.
+- Everything above this addendum, including the counts of **35** and **36** repos, describes the study as audited on 2026-11-25/26.

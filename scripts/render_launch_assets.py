@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Render the X and article PNGs on macOS with Python 3 and Pillow 11.3.0.
+"""Render the X and article PNGs with Python 3 and Pillow 11.3.0.
+
+On macOS it uses Arial, Arial Black and Menlo. On Linux it falls back to Liberation Sans,
+Archivo Black and DejaVu Sans Mono, so output differs slightly from a Mac render.
 
 Install Pillow in a virtual environment, then run:
     python scripts/render_launch_assets.py
@@ -17,13 +20,20 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "distribution" / "assets"
 PROMPT = ROOT / "distribution" / "upgrade-prompt.txt"
 FONTS = Path("/System/Library/Fonts")
-FONT_FILES = {
-    "sans": FONTS / "Supplemental/Arial.ttf",
-    "bold": FONTS / "Supplemental/Arial Bold.ttf",
-    "heavy": FONTS / "Supplemental/Arial Black.ttf",
-    "mono": FONTS / "Menlo.ttc",
-    "code": FONTS / "Menlo.ttc",
+LINUX = Path("/usr/share/fonts/truetype")
+# macOS fonts come first, so a Mac render is unchanged. On Linux the script falls back to
+# metric-compatible fonts: Liberation Sans for Arial, Archivo Black for Arial Black and
+# DejaVu Sans Mono for Menlo (which is derived from it).
+FONT_CANDIDATES = {
+    "sans": [FONTS / "Supplemental/Arial.ttf", LINUX / "liberation/LiberationSans-Regular.ttf"],
+    "bold": [FONTS / "Supplemental/Arial Bold.ttf", LINUX / "liberation/LiberationSans-Bold.ttf"],
+    "heavy": [FONTS / "Supplemental/Arial Black.ttf",
+              LINUX / "sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf"],
+    "mono": [FONTS / "Menlo.ttc", LINUX / "dejavu/DejaVuSansMono.ttf"],
+    "code": [FONTS / "Menlo.ttc", LINUX / "dejavu/DejaVuSansMono-Bold.ttf"],
 }
+FONT_FILES = {face: next((f for f in files if f.exists()), files[0])
+              for face, files in FONT_CANDIDATES.items()}
 
 INK, MUTED, FAINT = "#0f172a", "#475d78", "#617590"
 WHITE, SOFT, DIM = "#f3f6fd", "#a3b4ca", "#8397af"
@@ -34,16 +44,16 @@ RED, ORANGE = "#f94a4e", "#fb7823"
 LGREEN, LBLUE, LPURPLE, LAMBER = "#007f64", "#006fa8", "#6a32c9", "#985100"
 LRED, LORANGE = "#c52026", "#b54406"
 
-PUBLIC = "36 PUBLIC REPOS"
-STARS = "3,040,947"
-DATE = "Nov 25–26, 2026"
+PUBLIC = "38 PUBLIC REPOS"
+STARS = "3,062,987"
+DATE = "Nov 25–Dec 7, 2026"
 SOURCE = "agentic-oss-assessments"
 
 OPEN_ITEMS = [
     ("openai/codex", 28619, "136.4k stars · Open tracker", RED, LRED),
-    ("manaflow-ai/cmux", 11218, "29.0k stars · Autonomous agent factory", ORANGE, LORANGE),
-    ("stablyai/orca", 9918, "137.8k stars · Fixes # gate for outsiders", "#f48b25", "#a65a04"),
-    ("openclaw/openclaw", 9182, "395.2k stars · 20-PR author cap + sweepers", AMBER, LAMBER),
+    ("manaflow-ai/cmux", 14323, "29.0k stars · Autonomous agent factory", ORANGE, LORANGE),
+    ("stablyai/orca", 11471, "137.8k stars · Fixes # gate for outsiders", "#f48b25", "#a65a04"),
+    ("openclaw/openclaw", 9571, "395.2k stars · 20-PR author cap + sweepers", AMBER, LAMBER),
     ("pingdotgg/t3code", 3681, "78.8k stars · VOUCHED.td + PR caps", SKY, LBLUE),
     ("aaif-goose/goose", 512, "57.0k stars · Ready-board gate", GREEN, LGREEN),
     ("obra/superpowers", 372, "326.5k stars · 94% PR rejection reported", GREEN, LGREEN),
@@ -51,16 +61,18 @@ OPEN_ITEMS = [
 ]
 
 LEAN_CI = [
-    ("mattpocock/sandcastle", 8), ("paseo", 12), ("pi", 16),
-    ("spec-kit", 19), ("opencode", 21), ("Paradev", 22),
+    ("mattpocock/sandcastle", 8), ("qm", 9), ("paseo", 12), ("pi", 16),
+    ("spec-kit", 19), ("Paradev", 22), ("opencode", 24),
     ("OpenHands", 25), ("codex", 28), ("t3code", 29),
 ]
-HEAVY_CI = [("gstack", 38), ("gemini-cli", 47), ("orca", 67), ("openclaw", 133), ("cmux", 231)]
+HEAVY_CI = [("gstack", 36), ("gemini-cli", 47), ("orca", 57), ("openclaw", 134), ("cmux", 247)]
 
 
 @lru_cache(maxsize=None)
 def font(face, pixels):
-    return ImageFont.truetype(str(FONT_FILES[face]), pixels, index=int(face == "code"))
+    path = FONT_FILES[face]
+    index = int(face == "code") if path.suffix == ".ttc" else 0
+    return ImageFont.truetype(str(path), pixels, index=index)
 
 
 def gradient(size, start, end):
@@ -145,10 +157,10 @@ class Canvas:
 
 def article_cover():
     c = Canvas(cover=True)
-    c.text(60, 53, f"PRIMARY-SOURCE GITHUB AUDIT  ·  {PUBLIC}  ·  3.04M STARS",
+    c.text(60, 53, f"PRIMARY-SOURCE GITHUB AUDIT  ·  {PUBLIC}  ·  3.06M STARS",
            11, MUTED, "code")
     c.rect(60, 106, 164, 164, INK, 32)
-    c.text(142, 140, "36", 79, WHITE, "heavy", anchor="mt")
+    c.text(142, 140, "38", 79, WHITE, "heavy", anchor="mt")
     c.text(142, 224, "PUBLIC REPOS", 13, "#adbdd1", "code", anchor="mt")
     layers = [
         ("Lean AGENTS.md + REVIEW.md", "openclaw · orca · paseo · BMAD", LGREEN, "#daf2e9", "#96d8c3"),
@@ -179,11 +191,11 @@ def article_cover():
     c.lines(60, 339, ["Agentic engineering.", "What actually works."], 44, 59, INK, "heavy", width=540)
     c.lines(60, 477, [
         "Inside the AGENTS.md files, lint rules, skill stacks, CI gates,",
-        "and postmortems of 36 public AI coding projects.",
+        "and postmortems of 38 public AI coding projects.",
     ], 17, 24, MUTED, width=530)
     c.lines(60, 535, [
-        "3.04M stars from 35 standalone repos",
-        "34 OSI open-source · 2 source-available",
+        "3.06M stars from 37 standalone repos",
+        "36 OSI open-source · 2 source-available",
     ], 12.5, 18, MUTED, "mono")
     c.text(60, 596, f"{SOURCE}  ·  Snapshot {DATE}", 10.6, FAINT, "mono")
     return c
@@ -194,8 +206,8 @@ def hero():
     c.pill(52, 49, f"PRIMARY-SOURCE GITHUB AUDIT  ·  {PUBLIC}  ·  NOV 2026",
            GREEN, "#103530", "#155349")
     c.lines(52, 101, [
-        "I Audited 36 Public",
-        "AI Coding Repos (3.04M Stars).",
+        "I Audited 38 Public",
+        "AI Coding Repos (3.06M Stars).",
     ], 49, 60, WHITE, "bold", width=1045)
     c.text(52, 237, "How AI coding harnesses, orchestrators, and skill stacks handle CI, reviews, and maintenance.",
            19, SOFT, width=1045)
@@ -203,7 +215,7 @@ def hero():
         ("93.2×", "Open items, codex vs pi", ["codex had 28,619 open items.", "pi had 307 and auto-closes", "unapproved intake."], GREEN),
         ("58 vs 61", "gstack self-benchmark", ["Opus 5.5 solved 58/100 tasks with", "gstack and 61/99 without it."], RED),
         ("8–30", "YAML workflow range", ["sandcastle, paseo, pi, spec-kit,", "opencode, Paradev, OpenHands,", "codex, and t3code fit this range."], SKY),
-        ("4 / 35", "Archived or sunsetting", ["Standalone repos: 1code,", "vibe-kanban, Roo-Code,", "and get-shit-done."], AMBER),
+        ("4 / 37", "Archived or sunsetting", ["Standalone repos: 1code,", "vibe-kanban, Roo-Code,", "and get-shit-done."], AMBER),
     ]
     for i, (number, label, detail, color) in enumerate(metrics):
         x = 52 + i * 265.5
@@ -213,11 +225,11 @@ def hero():
         c.text(x + 18, 407, label, 16, WHITE, "bold", width=210)
         c.lines(x + 18, 436, detail, 13.1, 19, SOFT, width=210)
     c.lines(52, 548, [
-        "Standalone: orca · openclaw · opencode · pi · codex · OpenHands · t3code · cmux · sandcastle · gstack · superpowers",
+        "Standalone: orca · openclaw · opencode · pi · codex · OpenHands · t3code · cmux · sandcastle · gstack · qm · mistral-vibe",
         "Path-scoped #36: cursor/plugins/pstack",
     ], 10.6, 16, DIM, "mono", width=1045)
     c.dark_footer(
-        f"{PUBLIC}  ·  {STARS} combined stars from 35 standalone repos  ·  #36 is path-scoped and excluded",
+        f"{PUBLIC}  ·  {STARS} combined stars from 37 standalone repos  ·  #36 is path-scoped and excluded",
         right=DATE,
     )
     return c
@@ -236,10 +248,10 @@ def prompt_fragments(value, width):
 
 def prompt_card():
     c = Canvas(portrait=True)
-    c.text(41, 29, f"RESEARCH NOTE  ·  REPO UPGRADE PROMPT  ·  {PUBLIC}  ·  3.04M STARS",
+    c.text(41, 29, f"RESEARCH NOTE  ·  REPO UPGRADE PROMPT  ·  {PUBLIC}  ·  3.06M STARS",
            10.2, MUTED, "code")
     c.rect(41, 57, 50, 50, INK, 12)
-    c.text(66, 70, "36", 25, WHITE, "heavy", anchor="mt")
+    c.text(66, 70, "38", 25, WHITE, "heavy", anchor="mt")
     c.text(105, 62, "Agentic Repo Playbook", 27, INK, "bold")
     c.text(105, 95, "A Week 1 prompt for coding agents", 12, MUTED, "bold")
     c.line([(41, 126), (879, 126)], RULE)
@@ -268,11 +280,11 @@ def prompt_card():
             raise ValueError("Prompt text overlaps the receipts")
 
     c.rect(41, 957, 838, 107, "#f0faf6", 12, "#b2dfd0")
-    c.text(55, 971, "36-REPO RECEIPTS", 10.5, LGREEN, "code")
+    c.text(55, 971, "38-REPO RECEIPTS", 10.5, LGREEN, "code")
     c.lines(55, 995, [
         'Orca calls tests the exception. Sandcastle’s lint-shrink.yml lowers lint and typecheck baselines.',
         "gstack’s self-eval found 58/100 solved with gstack and 61/99 without it.",
-        f"{STARS} stars from 35 standalone repos. Path-scoped cursor/plugins/pstack is excluded.",
+        f"{STARS} stars from 37 standalone repos. Path-scoped cursor/plugins/pstack is excluded.",
     ], 11.6, 18, MUTED, width=810)
     c.line([(41, 1090), (879, 1090)], RULE)
     c.text(41, 1106, "Plain-text prompt in distribution/upgrade-prompt.txt", 10, MUTED, "mono")
@@ -302,14 +314,14 @@ def open_issue_chart():
         c.text(x + bar + 10, y + 4, f"{count:,}", 16.3, color, "code")
         if name == "earendil-works/pi":
             c.pill(480, y + 0.5, "CODEX HAD 93.2× PI’S COUNT", GREEN, "#134333", size=9.7)
-    c.dark_footer("Source: GitHub API open_issues_count (open issues + open PRs)  ·  Snapshot Nov 25, 2026")
+    c.dark_footer("Source: GitHub API open_issues_count (open issues + open PRs)  ·  Snapshot Nov 25, 2026 (cmux, orca, openclaw: Dec 7)")
     return c
 
 
 def ci_chart():
     c = Canvas(dark=True)
     c.dark_header("FINDING 05  ·  CI ARCHITECTURE", "The CI Goldilocks Zone",
-                  "GitHub Actions workflow counts across 36 public repos. Team size and CI scope vary.",
+                  "GitHub Actions workflow counts across 38 public repos. Team size and CI scope vary.",
                   AMBER, "#3c290e")
     for x, y, height, fill, border in (
         (52, 177, 399, PANEL, BORDER),
@@ -319,7 +331,7 @@ def ci_chart():
         c.rect(x, y, 332, height, fill, 16, border)
     c.pill(70, 196, "0–1 YAML WORKFLOWS", RED, "#3b1c23")
     c.pill(428, 190, "8–30 YAML WORKFLOWS", GREEN, "#133d32")
-    c.pill(785, 196, "38–231 WORKFLOWS", AMBER, "#3e2b13")
+    c.pill(785, 196, "36–247 WORKFLOWS", AMBER, "#3e2b13")
     c.text(70, 236, "Little or no public CI", 23, WHITE, "bold")
     c.text(428, 230, "Lean CI examples", 23, WHITE, "bold")
     c.text(785, 236, "Heavy CI stacks", 23, WHITE, "bold")
@@ -335,10 +347,10 @@ def ci_chart():
         c.text(353, y + 12, count, 14, RED, "code", anchor="rt")
         c.lines(82, y + 37, detail, 12.6, 17, SOFT, width=272)
     for i, (repo, count) in enumerate(LEAN_CI):
-        y = 263 + i * 29
-        c.rect(426, y, 298, 25, "#0f191b", 6, "#21453b")
-        c.text(438, y + 6, repo, 12.6, WHITE, "code")
-        c.text(712, y + 5, str(count), 14, GREEN, "code", anchor="rt")
+        y = 262 + i * 26
+        c.rect(426, y, 298, 22, "#0f191b", 6, "#21453b")
+        c.text(438, y + 4, repo, 12.6, WHITE, "code")
+        c.text(712, y + 3, str(count), 14, GREEN, "code", anchor="rt")
     c.lines(428, 536, [
         "Path filters, one CI required aggregator,",
         "and one cached local check.",
@@ -350,8 +362,9 @@ def ci_chart():
         c.text(1068, y + 6, str(count), 14, AMBER, "code", anchor="rt")
     c.lines(785, 455, [
         "17 of 20 Nov 25 cmux commits touched",
-        "CI, runner, or release infra.",
-        "One maintainer authored 19 of the 20.",
+        "CI, runner, or release infra (about",
+        "12 of 20 on Dec 7). One maintainer",
+        "authored 19 of the 20 on Nov 25.",
     ], 13.3, 19, SOFT, width=295)
     c.dark_footer("Source: .github/workflows/ YAML file counts and stored cmux commit subjects  ·  " + DATE)
     return c
@@ -360,12 +373,12 @@ def ci_chart():
 def rollout():
     c = Canvas(dark=True)
     c.dark_header("ADOPTION PLAYBOOK  ·  WEEKS 1–3", "The Week 1 Patch and What Follows",
-                  "Six changes from the audit of 36 public repos. Start with four in Week 1.",
+                  "Six changes from the audit of 38 public repos. Start with four in Week 1.",
                   GREEN, "#12392f")
     steps = [
         ("WEEK 1", "Keep AGENTS.md lean", [
             "Open with the check command and add one line",
-            "(@AGENTS.md) in CLAUDE.md. Cite incidents.",
+            "(@AGENTS.md) in CLAUDE.md. Cite the PR.",
             'Include Orca’s “Tests are the exception” rule,',
             "Doc voice, good compromises, and Git safety.",
         ], "orca · openclaw · paseo · pi", GREEN),
@@ -409,7 +422,7 @@ def rollout():
         c.text(x + 86, y + 22, label, 16, WHITE, "bold", width=232)
         c.lines(x + 17, y + 54, lines, 13.2, 18, SOFT, width=301)
         c.text(x + 17, y + 158, source, 10.2, color, "mono", width=301)
-    c.dark_footer(f"Week 1–3 rollout  ·  36 public repos  ·  Snapshot {DATE}")
+    c.dark_footer(f"Week 1–3 rollout  ·  38 public repos  ·  Snapshot {DATE}")
     return c
 
 
@@ -420,7 +433,7 @@ def infographic():
             (0, 5), (-7, 9), (-5, 2), (-10, -3), (-3, -3)]
     c.draw.polygon([(c.px(60 + x), c.px(45 + y)) for x, y in star], LGREEN)
     c.text(89, 28, "How Top Agentic Coding Repos Stay Fast", 24, INK, "bold")
-    c.text(89, 57, f"Primary-source GitHub API audit  ·  36 public repos  ·  {DATE}",
+    c.text(89, 57, f"Primary-source GitHub API audit  ·  38 public repos  ·  {DATE}",
            10.2, MUTED, "mono")
     c.line([(40, 80), (880, 80)], RULE)
 
@@ -439,10 +452,10 @@ def infographic():
         ], LGREEN, "#e9f7f1"),
         ("superpowers & pstack", "PR rejection and verification", [
             "superpowers reports 94% PR rejection",
-            "in AGENTS.md, line 7. pstack-claude ships",
-            "Lean (52 KB) + TLA+. Upstream",
-            "cursor/plugins/pstack and backnotprop",
-            "ship TLA+ (30.6 KB) and no Lean.",
+            "in AGENTS.md, line 7. Upstream pstack",
+            "ships TLA+ (30.6 KB) and, since Nov 29,",
+            "Lean 4 proofs (60.8 KB). The mirror has",
+            "them too. pstack-claude adds WatchPoll.lean.",
         ], LPURPLE, "#f0eafc"),
     ]
     for i, (tag, title, detail, color, tint) in enumerate(skill_cards):
@@ -453,11 +466,11 @@ def infographic():
         c.text(x + 11, 155, title, 13.4, INK, "bold", width=252)
         c.lines(x + 11, 175, detail, 11.4, 13.5, MUTED, width=252)
 
-    c.text(40, 267, "2  Lint rules, CI, and incident-cited instructions", 15, INK, "bold")
+    c.text(40, 267, "2  Lint rules, CI, and cited instructions", 15, INK, "bold")
     evidence = [
-        ("openclaw · Incident-cited AGENTS.md", [
-            "openclaw caps its instructions at 20,000 characters and cites",
-            "incidents. paseo has a Doc voice rule. cmux uses REVIEW.md.",
+        ("openclaw · PR-cited AGENTS.md rules", [
+            "openclaw caps its instructions at 20,000 characters. New rules",
+            "cite their PR, issue or commit in the PR body. paseo: Doc voice.",
         ], LGREEN),
         ("opencode · Custom lint rules", [
             "oxlint and ast-grep catch repeat mistakes. emdash configures",
@@ -500,12 +513,12 @@ def infographic():
     ranges = [
         ("0–1", ["1code 0 · superpowers 0 · happy 1",
                  "superpowers runs an external CLI evaluation lab."], LRED, "#fbefee", "#f0cbcc"),
-        ("8–30", ["sandcastle 8 · paseo 12 · pi 16 · spec-kit 19",
-                  "opencode 21 · Paradev 22 · OpenHands 25 · codex 28 · t3code 29"],
+        ("8–30", ["sandcastle 8 · qm 9 · paseo 12 · pi 16 · spec-kit 19",
+                  "Paradev 22 · opencode 24 · OpenHands 25 · codex 28 · t3code 29"],
          LGREEN, "#eaf8f2", "#b8ded3"),
-        ("38–231", ["gstack 38 · gemini-cli 47 · orca 67 · openclaw 133 · cmux 231",
+        ("36–247", ["gstack 36 · gemini-cli 47 · orca 57 · openclaw 134 · cmux 247",
                     "17 of 20 sampled Nov 25 cmux commits touched CI, runners,",
-                    "or releases. One maintainer authored 19 of the 20."],
+                    "or releases (about 12 of 20 on Dec 7)."],
          LAMBER, "#fcf5e6", "#ead6b2"),
     ]
     for y, (label, detail, color, tint, outline) in zip((806, 856, 906), ranges):
@@ -527,11 +540,11 @@ def infographic():
 
     c.line([(40, 1009), (880, 1009)], INK, 1.25)
     metrics = [
-        ("36", "public repos", "35 standalone + 1 path-scoped"),
-        (STARS, "combined stars", "From 35 standalone repos"),
+        ("38", "public repos", "37 standalone + 1 path-scoped"),
+        (STARS, "combined stars", "From 37 standalone repos"),
         ("93.2×", "open item ratio", "codex 28,619 vs pi 307"),
         ("58 vs 61", "gstack self-eval", "58/100 with · 61/99 without"),
-        ("4 / 35", "archived or sunsetting", "Standalone repos"),
+        ("4 / 37", "archived or sunsetting", "Standalone repos"),
     ]
     for i, (number, label, detail) in enumerate(metrics):
         x = 40 + 168 * i

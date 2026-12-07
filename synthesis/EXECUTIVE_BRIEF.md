@@ -1,6 +1,6 @@
-# Everything You Need to Know: Lessons from 36 Agentic OSS Repositories
+# Everything You Need to Know: Lessons from 38 Agentic OSS Repositories
 
-*Executive brief distilled from primary-source GitHub API audits of **36 public coding agent, harness, orchestration, and skill-stack repositories** (**3,040,947 / ~3.04M combined stars** from the 35 standalone repos, snapshot date: **2026-11-25**; path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum). Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`) reviewed the initial 35 entries. For the full 36-repo matrix, caveats, and Week 1–3 plan, see [`PLAYBOOK.md`](PLAYBOOK.md) and [`MULTI_MODEL_REVIEW.md`](MULTI_MODEL_REVIEW.md).*
+*Executive brief distilled from primary-source GitHub API audits of **38 public coding agent, harness, orchestration, and skill-stack repositories** (**3,062,987 / ~3.06M combined stars** from the 37 standalone repos (the original 35 repos as of **2026-11-25**, 3,040,947, plus `qm` and `mistral-vibe` as of **2026-12-07**, 22,040); path-scoped `cursor/plugins/pstack` added 2026-11-26 and excluded from the star sum). Codex (`gpt-6.2-astra`), Claude (`claude-opus-5-5`), and Grok (`grok-4.7`) reviewed the initial 35 entries; `qm` and `mistral-vibe` (Chunk 7, added 2026-12-07) were not panel-reviewed. For the full 38-repo matrix, caveats, and Week 1–3 plan, see [`PLAYBOOK.md`](PLAYBOOK.md) and [`MULTI_MODEL_REVIEW.md`](MULTI_MODEL_REVIEW.md).*
 
 *Monthly refresh 2026-12-07: ten entries were re-checked because their evidence changed; see the [Playbook methodology note](PLAYBOOK.md) and the individual assessments. Figures below are from 2026-11-25 unless they are marked 2026-12-07.*
 
@@ -8,9 +8,9 @@
 
 ## 1. The Macro Picture: Who Thrives and Who Stalled
 
-Across all 36 public repositories, **durable velocity correlates with mechanical discipline and scope matched to team size — not launch hype.**
+Across all 38 public repositories, **durable velocity correlates with mechanical discipline and scope matched to team size — not launch hype.**
 
-- **What archived or sunset (4 of the 35 star-counted repos, for distinct reasons):**
+- **What archived or sunset (4 of the 37 star-counted repos, for distinct reasons):**
   - **`21st-dev/1code`** (5.6k★, **archived**, 7 weeks creation-to-last-push): One-way public mirror (`sync-to-public.sh`) with zero public CI/tests, dual lockfiles, and stale WIP docs.
   - **`BloopAI/vibe-kanban`** (28.8k★, **sunsetting**): Strong Rust craft (`ts-rs`, `sqlx`, `clippy -D warnings`), carrying 30 Rust crates + ElectricSQL + WebRTC relay + Tauri + Rust nightly on a small team.
   - **`RooCodeInc/Roo-Code`** (24.2k★, **archived May 2026**): Remained coupled to a VS Code extension while surviving peers (`Cline`, `OpenHands`, `Goose`) decoupled into SDKs + multi-surface ACP control planes.
@@ -51,7 +51,7 @@ When an agent makes a mistake twice, **move the rule out of prose and into a lin
 
 ## 4. CI, Supply Chain, Data & LLM Ops
 
-- **Match CI to team size.** 15 of the 36 entries have 8–30 YAML workflows.
+- **Match CI to team size.** 16 of the 38 entries have 8–30 YAML workflows (`qm`, added 2026-12-07, runs 9; `mistral-vibe` runs 4).
   - Pair path-filtered CI with one **`if: always()` `CI required` aggregator** (explicitly failing on `failure`/`cancelled`, treating `skipped` as success only when caused by path filters) and one **cached diff-scoped local command** (`pnpm check:changed` — *"do not also re-run the full suite"*).
   - High-workflow stacks (`openclaw` 133, `orca` 67, `gemini-cli` 47) require dedicated runner/cache maintenance; at the extreme (`cmux`, 231 YAML workflows), ~17 of 20 stored Nov 25 commit subjects (19/20 by `teamleaderleo`, 1 CI commit by `austinywang`) touched CI/release maintenance. *2026-12-07 refresh:* `cmux` 247, `openclaw` 134, `orca` 57 (cut from 67), with about 12 of the 20 newest `cmux` commit subjects still CI or runner work.
 - **Supply-chain locks (`codex`, `openclaw`, `orca`, `OpenSpec`, `paseo`):** `minimumReleaseAge` (3d `4320` or 7d `10080`), commented `allowBuilds`, dated expiry comments + sweeper, GHSA overrides in `pnpm-workspace.yaml`, and `lockfile-lint`.
@@ -70,6 +70,8 @@ When an agent makes a mistake twice, **move the rule out of prose and into a lin
 
 - **Workflow discipline vs. raw fix rate:** In `garrytan/gstack`'s self-reported 100-task Opus 5.5 benchmark, the model solved **58% (58/100) with `gstack`** vs. **61.6% (61/99) without it** (29/60 each on security fixes). Use skills for alignment, review checklists, and safety workflows — rely on mechanical repo gates for code quality.
 - **Standout mechanical wins from Chunk 6:** `sandcastle`'s 5-category `oxlint` + `lint-shrink.yml` + `tests/docs-guide.test.ts`; `mattpocock/skills`'s installer-parser YAML check + dual Claude (`disable-model-invocation: true`) & Codex (`agents/openai.yaml`) parity; `gstack`'s `catalog-budget.test.ts` (`2,292` tokens) + `egress-receipt-wiring.test.ts`; `github/spec-kit`'s firewall-sandboxed `gh-aw` workflows (19 YAML workflows); `OpenSpec`'s `startup-modules.test.ts`; and `pstack-claude`'s `tools/forks.json` fork tracker plus port-only Lean `WatchPoll.lean` and extra TLA+ (`PiScheduler.tla`); upstream `cursor/plugins/pstack` ships the TLA+ corpus and formal-verification skills without Lean.
+
+- **Chunk 7 additions (2026-12-07, not panel-reviewed):** `yc-software/qm` (16.5k★) enforces a 21-lens "Wall of shame" review checklist in CI against the PR description and selects only the tests a change can reach; `mistralai/mistral-vibe` (5.6k★) keeps `AGENTS.md` to a 74-line ADR routing table and pushes domain rules into `.agents/skills/`. See [Chunk 7](../chunks/chunk-07-new-tool-scan/SUMMARY.md).
 
 ---
 

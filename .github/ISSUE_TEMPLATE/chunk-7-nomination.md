@@ -1,7 +1,7 @@
 ---
-name: Chunk 7 repository nomination
+name: Next-chunk repository nomination
 about: Suggest a public GitHub repository or monorepo path for the next audit.
-title: "[Chunk 7] "
+title: "[Chunk 8] "
 ---
 
 ## Repository

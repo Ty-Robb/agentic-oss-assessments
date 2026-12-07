@@ -13,7 +13,7 @@
 - **Minor flaws:** `CLAUDE.md` is a byte-for-byte duplicate of `AGENTS.md`, and root contains stray audit/report artifacts (`PR-10599-AUDIT.md`, `cx-ci-failfast.report.md`, `reports.md`, `TODO.md`) plus private `cmuxterm-hq` links that 404 for external contributors.
 
 ## 2. Mechanical Gates & Quality Control
-- **247 GitHub Actions workflows at 2026-12-07 (231 on 2026-11-25) — the largest CI surface in the entire 36-repo study (nearly 2× OpenClaw's 134):**
+- **247 GitHub Actions workflows at 2026-12-07 (231 on 2026-11-25) — the largest CI surface in the entire 38-repo study (nearly 2× OpenClaw's 134):**
   - Spans owned macOS Mac mini pools + GCP JIT x64 runners + Blacksmith overflow + R2 binary/cache pruning + nightly rollback drills (`nightly-next-rollback-drill.yml`) + production synthetic canaries (`cloud-journey-prod.yml`; `real-login-canaries.yml` was removed by 2026-12-07) + `required-checks-drift.yml` + `language-boundaries.yml`.
 - **Standout mechanical innovations worth studying:**
   1. **`scripts/verify-local.py` with diff-scoped static checks + JSON `--receipt -`:** Compares against local `upstream/HEAD` without fetching, runs only touched checks (localization, Xcode/test wiring, feature flags, Swift parse), prints exact `--only` rerun commands on failure, and emits machine-readable verification receipts.

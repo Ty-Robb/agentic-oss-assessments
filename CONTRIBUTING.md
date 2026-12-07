@@ -10,6 +10,6 @@ This research dataset records primary-source GitHub API snapshots. When you prop
 
 Maintainers will close AI-generated pull requests that lack verifiable primary-source evidence. Check every citation and claim before submitting.
 
-## Nominate a repository for Chunk 7
+## Nominate a repository for the next chunk
 
-Use the [Chunk 7 nomination template](https://github.com/Ty-Robb/agentic-oss-assessments/issues/new?template=chunk-7-nomination.md). Include the public GitHub URL, the path if you want us to assess part of a monorepo, and the practice or comparison worth investigating. Link the upstream files or commits that show it.
+Use the [next-chunk nomination template](https://github.com/Ty-Robb/agentic-oss-assessments/issues/new?template=chunk-7-nomination.md). Include the public GitHub URL, the path if you want us to assess part of a monorepo, and the practice or comparison worth investigating. Link the upstream files or commits that show it.

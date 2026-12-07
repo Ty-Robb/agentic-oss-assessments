@@ -15,7 +15,7 @@
   - **Design-system guard:** Points all UI work to `docs/STYLEGUIDE.md`, `src/renderer/src/assets/main.css`, and `src/renderer/src/components/ui/`.
 
 ## 2. Mechanical Gates & Quality Control
-One of the deepest **performance-first static analysis & CI verification** rigs in the entire 36-repo study:
+One of the deepest **performance-first static analysis & CI verification** rigs in the entire 38-repo study:
 - **6 surgical custom `oxlint` plugins (`config/oxlint-plugins/`; 5 at the 2026-11-25 snapshot, `zod-prefer-lazy-schema.mjs` added by 2026-12-07):**
   - `anti-slop-prefilter.mjs`
   - `app-store-performance.mjs`
