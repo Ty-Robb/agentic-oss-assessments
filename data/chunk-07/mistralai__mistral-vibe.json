@@ -1,0 +1,385 @@
+{
+  "repo": "mistralai/mistral-vibe",
+  "meta": {
+    "description": "Minimal CLI coding agent by Mistral",
+    "homepage": "",
+    "license": "Apache-2.0",
+    "stars": 5586,
+    "forks": 837,
+    "open_issues": 325,
+    "archived": false,
+    "created_at": "2025-12-08T18:56:59Z",
+    "pushed_at": "2026-12-03T15:33:00Z",
+    "default_branch": "main",
+    "topics": []
+  },
+  "languages": {
+    "Python": 28940669,
+    "Rust": 10674690,
+    "Shell": 28345,
+    "Nix": 19068,
+    "Makefile": 4693,
+    "C": 4470
+  },
+  "structure": {
+    "root": [
+      ".agents/",
+      ".github/",
+      ".gitignore",
+      ".pre-commit-config.yaml",
+      ".python-version",
+      ".typos.toml",
+      ".vibe/",
+      ".vscode/",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "SECURITY.md",
+      "action.yml",
+      "build_backend/",
+      "client-e2e/",
+      "distribution/",
+      "docs/",
+      "flake.lock",
+      "flake.nix",
+      "harness/",
+      "lgtm.yaml",
+      "pyinstaller/",
+      "pyproject.toml",
+      "pytest_vibe.py",
+      "rust-toolchain.toml",
+      "scripts/",
+      "tests/",
+      "uv.lock",
+      "vibe-acp.spec",
+      "vibe-app-server.spec",
+      "vibe/"
+    ],
+    "workflows": [
+      "build-and-upload.yml",
+      "ci.yml",
+      "issue-labeler.yml",
+      "release.yml"
+    ],
+    "docs": [
+      "README.md",
+      "acp-setup.md",
+      "adr/",
+      "managed-shell-tools.md",
+      "programmatic-mode.md",
+      "proxy-setup.md",
+      "reference/"
+    ],
+    "docs_count": 7,
+    "agents_dir": [
+      "skills/"
+    ],
+    "agents_skills": [
+      "vibe-async/",
+      "vibe-ci-supply-chain/",
+      "vibe-cross-platform/",
+      "vibe-python-style/",
+      "vibe-rust-tui/"
+    ],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 9680,
+      "line_count": 74,
+      "truncated": false,
+      "excerpt": "# AGENTS.md\n\nConventions for AI agents and humans contributing to **Mistral Vibe** \u2014 a CLI coding assistant: a Rust terminal UI over a Python 3.12+ app server managed with `uv`.\n\nLayout: Unified Harness Core and Runtime are external dependencies that execute and persist sessions; `vibe/app_server` hosts sessions and exposes product features and RPCs to every client, including Vibe Desktop; `vibe/core` retains shared config, tool, permission and other utilities; `vibe/cli-rust` is the terminal UI (Rust, Ratatui), a thin client over `vibe-app-server`; `vibe/cli` holds the `vibe` launcher that execs it and the audio helpers the app server's `voice/*` capability uses; `vibe/acp` bridges to the Agent Client Protocol; `vibe/setup` holds auth and onboarding config shared by the app server and `vibe-acp`. Tests live in `tests/` with autouse fixtures in `conftest.py` and test doubles in `tests/stubs/`.\n\n## Architecture Decisions\n\nBefore architecture-affecting changes, read [0002 Ownership Boundaries](docs/adr/0002-core-engine-and-delivery-surfaces.md) and the matching ADR below. For new agent capabilities, also read [0018](docs/adr/0018-modular-app-server-capabilities.md), including its Runtime/Core scope rule. \"Runtime/Core\" there means the Unified Harness, not `vibe/core`: extend a `vibe/core` utility that owns a shared format, per [0001](docs/adr/0001-architecture-principles.md). Flag conflicts with ADR direction before implementing. When writing ADRs, follow the `write-vibe-adr` skill.\n\n| Change area | ADR |\n| --- | --- |\n| Architecture principles, module boundaries, startup/runtime speed, simple changes, or a new route, event, listener, lock, on-disk format or helper | [0001 Architecture Principles](docs/adr/0001-architecture-principles.md) |\n| Core/Runtime/app-server ownership, session hosting, adapters, delivery clients, or a client deciding from shared state | [0002 Ownership Boundaries](docs/adr/0002-core-engine-and-delivery-surfaces.md) |\n| Tool contracts, permissions, tool output, UI metadata, or tool adapters | [0004 Typed Permissioned Tools](docs/adr/0004-typed-permissioned-tools.md) |\n| Config models, layering, defaults, migrations, reloads, or runtime overrides | [0005 Layered Configuration](docs/adr/0005-layered-configuration.md) |\n| Session logging, resume, rewind, transcript metadata, migrations, or the app server's per-Session files (`meta.json`, `tool-calls.jsonl`) | [0006 Local Sessions](docs/adr/0006-local-sessions.md) |\n| Skills, agents, subagents, hooks, MCP, connectors, custom tools, or discovery | [0007 Extension Mechanisms](docs/adr/0007-extension-mechanisms.md) |\n| Adding or changing analytics instrumentation, telemetry events, or event properties | [0008 Feature Instrumentation](docs/adr/0008-feature-instrumentation.md) |\n| Client protocol, streaming, cancellation, projections, ordering, callbacks, or transports | [0009 App Server Client Boundary](docs/adr/0009-app-server-boundary.md) |\n| Slash commands running while busy, side-channel commands, or idle-only settings persistence | [0012 Slash Commands While Busy](docs/adr/0012-two-phase-slash-command-execution.md) |\n| Queued-prompt selection/edit mode, copy-on-write consumed edits, or promotion-race widget-identity tracking | [0013 Queue Selection and Edit Mode](docs/adr/0013-queue-edit-mode.md) |\n| Parsing backend responses, connector/MCP bootstrap fields, or any client/backend wire-contract change that must tolerate self-hosted version skew | [0014 Backend Contract Compatibility](docs/adr/0014-backend-contract-compatibility.md) |\n| Outbound TLS connections, certificate roots, or `enable_system_trust_store` | [0015 Outbound TLS Trust Policy](docs/adr/0015-outbound-tls-trust-policy.md) |\n| Rust CLI delivery surface, thin-client boundary, unidirectional state, or bounded-resource rules | [0016 Rust CLI Delivery Surface](docs/adr/0016-rust-cli-delivery-surface.md) |\n| Narration playback, TTS, audio output device following, or the `AudioPlayer`/`DeviceFollower`/`NarrationController` classes | [0017 Narration Playback in the ACP Subprocess](docs/adr/0017-narration-playback-in-subprocess.md) |\n| Adding agent behavior, custom tools, built-in plugins/skills, RPC families, or feature-module dependencies | [0018 Modular App-Server Capabilities](docs/adr/0018-modular-app-server-capabilities.md) |\n| Adding state shared by every channel or session of the process, a remote value refreshed for all sessions, or an app-server entry point | [0019 Process Services](docs/adr/0019-process-services.md) |\n| Calling the runtime from the app server, adding a direct runtime call or a `vibe.*` extension item, the Session API path switch, the target runtime opt-in or a Session's saved runtime, or moving work between the app server and the runtime | [0020 Runtime Access Through the Session API](docs/adr/0020-runtime-access-through-the-session-api.md) |\n| Registry skill resolution, the machine's skill store, its sync, leases or cleanup, or the sandbox copy of registry skills | [0021 Registry Skills Resolution and Store](docs/adr/0021-registry-skills-resolution-and-store.md) |\n\nSuperseded records: [0003](docs/adr/0003-event-driven-agent-loop.md) \u2192 0009; [0011](docs/adr/0011-unified-harness-backend.md) \u2192 0002. Their paths remain for existing links.\n\n## Cross-Surface Features\n\nVibe CLI and Vibe Desktop share the app server. When a CLI feature may also belong on Desktop, follow `.agents/skills/vibe-workflow/cross-surface.md` at the root of the dashboard monorepo. Skip this outside the dashboard monorepo.\n\n## Terminal UI changes\n\nThe terminal UI is `vibe/cli-rust`. Follow `vibe/cli-rust/AGENTS.md` and the `vibe-rust-tui` skill, and cover every user-visible change with a `client-e2e` scenario and golden (see `client-e2e/AGENTS.md`).\n\n- Put server-owned behavior (session, config and persistence, tools, network; see the ownership table in ADR 0002) behind an app-server method or notification so the TUI, Vibe Desktop, and `vibe-acp` only render it. Keep presentation state (widgets, layout, focus, selection, editing) in the client.\n- `vibe-acp --setup` runs the Rust onboarding wizard (`vibe-rs --setup` with `VIBE_SETUP_ENTRYPOINT=acp`); change onboarding UI there only.\n\n## Commands\n\nAlways go through `uv` \u2014 never invoke bare `python` or `pip`.\n\n- `uv run vibe` / `uv run vibe-acp` \u2014 the two entry points.\n- `uv run pytest` \u2014 full suite (parallel via `pytest-xdist`).\n- `uv run pyright` \u2014 strict type check.\n- `uv run ruff check --fix .` and `uv run ruff format .` \u2014 run both after every code change and report the files modified.\n- `uv run pre-commit run --all-files` \u2014 full lint pass. Install once with `uv tool install pre-commit && uv run pre-commit install`.\n- Useful uv basics: `uv sync --all-extras`, `uv add <pkg>`, `uv remove <pkg>`.\n\nNever stop processes by name or pattern (`pkill`, `killall`, `pgrep | xargs kill`): names and patterns such as `vibe`, `vibe-rs`, `vibe-app-server`, `vibe-acp` or `client-e2e` match every Vibe session, IDE integration and test run on the machine, including the user's own. Stop only processes you started, by the PID or process group you recorded when you started them; if you do not have it, ask the user instead of guessing.\n\n## Project layout & module conventions\n\n- `__init__.py` exposes the public API via an explicit `__all__`.\n- Private modules are prefixed with `_` (e.g. `_settings.py`, `_config.py`).\n- Pydantic config models live in `models.py`; shared config defaults live in `_defaults.py`; the effective config schema lives in `vibe_schema.py`.\n- Abstract interfaces use the `_port.py` suffix (hexagonal-style ports).\n- Tests mirror the source layout: a test lives in the directory mirroring its source module's package. Tests for a `vibe/core` subpackage go under the matching `tests/core/<subpackage>/` (e.g. `vibe/core/utils/retry.py` \u2192 `tests/core/utils/test_retry.py`); tests for modules that sit directly in `vibe/core/` (e.g. `loop.py`, `types.py`) stay flat in `tests/core/`. No `__init__.py` is needed in test subdirectories \u2014 pytest runs in `--import-mode=importlib`. Test doubles in `tests/stubs/` are named `Fake*`.\n\n## Autoimprovement\n\n- When a change request can be generalized as a rule, prefer adding it to the relevant `.agents/skills/` SKILL.md rather than appending to AGENTS.md. AGENTS.md should stay small and universal; domain-specific conventions belong in skills so they load only when needed. Create a new skill when no existing one fits.\n- Keep `README.md` a short landing page: install, getting started, highlights and links. Document feature details on docs.mistral.ai (`mistralai/websites`) or in `docs/`, never in the README.\n- Keep the built-in skills that describe Vibe up-to-date in the PR that changes the behavior they describe:\n  - `vibe:vibe` (`vibe/plugins/builtins/vibe/skills/vibe/SKILL.md`): what every Vibe app shares, such as config options and persistence, sessions, built-in agents, skills, hooks, MCP, plugins, file discovery logic.\n  - `vibe-cli:cli` (`vibe/plugins/cli/vibe-cli/skills/cli/SKILL.md`): what only the CLI has, such as args, flags, slash commands, keybindings and the terminal UI. A unit test fails when a slash command is missing from it.\n  - `desktop:desktop` (`../ts/apps/le-chat-desktop/plugins/desktop/skills/desktop/`): what Vibe Desktop supports and does not. Update it when an app-server change adds, removes or changes something Desktop users can do.\n- When adding or changing Vibe config fields, check whether Settings Manager's Vibe Code managed-config UI and Le Chat Web's backend allowlist/schema must be updated. If no update is needed, say so explicitly in the change notes.\n"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 8151,
+      "line_count": 261,
+      "truncated": true,
+      "excerpt": "# Contributing to Mistral Vibe\n\nThank you for your interest in Mistral Vibe! We appreciate your enthusiasm and support.\n\n## We Do Not Accept Pull Requests\n\n**Mistral Vibe does not accept pull requests from the community.** Only maintainers can open pull requests on this repository.\n\nInstead, tell us what you need, and our team will take it from there:\n\n- **Found a bug?** [Open an issue](https://github.com/mistralai/mistral-vibe/issues/new/choose).\n- **Want a feature or a documentation improvement?** [Open a feature request](https://github.com/mistralai/mistral-vibe/issues/new?template=feature-request.yml).\n\n**We especially encourage**:\n\n- **Bug reports** \u2013 Help us uncover and squash issues\n- **Feedback & ideas** \u2013 Tell us what works, what doesn't, and what could be even better\n- **Documentation improvements** \u2013 Suggest clarity improvements or highlight missing pieces\n\nMistral Vibe is in active development and our team iterates quickly, so we may take some time to answer issues.\n\n## How to Provide Feedback\n\n### Bug Reports\n\nIf you encounter a bug, please open an issue with the following information:\n\n1. **Description**: A clear description of the bug\n2. **Steps to Reproduce**: Detailed steps to reproduce the issue\n3. **Expected Behavior**: What you expected to happen\n4. **Actual Behavior**: What actually happened\n5. **Environment**:\n   - Python version\n   - Operating system\n   - Vibe version\n6. **Error Messages**: Any error messages or stack traces\n7. **Configuration**: Relevant parts of your `config.toml` (redact any sensitive information)\n\n### Feature Requests and Feedback\n\nWe'd love to hear your ideas! When submitting feedback or a feature request:\n\n1. **Avoid duplicates**: Check open issues before creating a new one\n2. **Clear Description**: Explain what you'd like to see or improve\n3. **Use Case**: Describe your use case and why this would be valuable\n4. **Alternatives**: If applicable, mention any alternatives you've considered\n\n## Development Setup\n\nThis section is for developers who want to set up the repository for local development, for example to reproduce a bug before reporting it. We do not accept pull requests.\n\n### Prerequisites\n\n- Python 3.12 or higher\n- [uv](https://github.com/astral-sh/uv) - Modern Python package manager\n- [Rust](https://rustup.rs) - Builds the `vibe-rs` terminal UI\n\n### Setup\n\n1. Clone the repository:\n\n   ```bash\n   git clone <repository-url>\n   cd mistral-vibe\n   ```\n\n2. Install dependencies:\n\n   ```bash\n   uv sync --all-extras\n   ```\n\n   This will install both runtime and development dependencies.\n\n3. (Optional) Install pre-commit hooks:\n\n   ```bash\n   uv run pre-commit install\n   ```\n\n   Pre-commit hooks will automatically run checks before each commit.\n\n4. Run Vibe:\n\n   ```bash\n   uv run vibe\n   ```\n\n   In a source checkout, the first run builds the `vibe-rs` terminal UI from\n   `vibe/cli-rust` with cargo. After changing the Rust sources, rebuild it with\n   `make build`.\n\n### Building distributions\n\n`uv build --wheel` produces one platform-specific wheel containing the Python\npackage (`vibe-acp` and `vibe-app-server`), the Rust terminal UI, and the\nUnified Harness runtime. The build requires a working Rust toolchain and fails\nif either native component cannot be built.\nOn Linux, a wheel built from a checkout is a portable `manylinux_2_28` wheel:\nthe terminal UI is linked with zig for glibc 2.28, like the published Linux\nwheels. Voice mode needs no audio development package: miniaudio loads ALSA or\nPulseAudio at runtime. `CARGO_BUILD_FLAGS=--no-default-features` builds the\nterminal UI without voice mode.\n\n`VIBE_SKIP_RUST_TUI=1` may be used by development-only checks that do not need\nthe terminal binary, and by test-only vibe-acp bundles that skip the setup\nwizard (vibe-acp bundles the terminal binary for `--setup`). Public releases always build both native\ncomponents. The source distribution bundles both Rust sources, so building from\nit needs Rust.\n\n### Logging Configuration\n\nLogs are written to `~/.vibe/logs/vibe.log` by default. Control logging via environment variables:\n\n| Variable | Description | Default |\n|----------|-------------|---------|\n| `LOG_LEVEL` | Logging level (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`) | `WARNING` |\n| `LOG_MAX_BYTES` | Max log file size in bytes before rotation | `10485760` (10 MB) |\n| `DEBUG_MODE` | When `true`, forces `DEBUG` logging | - |\n\nExample:\n\n```bash\nLOG_LEVEL=DEBUG uv run vibe\n```\n\n#### Runtime log level\n\nYou can change the log level at runtime without restarting:\n\n```text\n/log-level                       # show current levels (session, env, config, effective)\n/log-level set DEBUG             # override for this process\n/log-level set-global INFO       # also persist to config.toml\n/log-level unset                 # clear the session override\n```\n\nYou can also set `log_level` in `config.toml` (optional, defaults to `WARNING` when absent):\n\n```toml\nlog_level = \"DEBUG\"\n```\n\nPrecedence: session override > `LOG_LEVEL` env var > `log_level` in config.toml > default.\n\nThe debug console (`Ctrl+\\`) streams the file log in real time \u2014 change the level with `/log-level` and new entries appear immediately.\n\n#### Logging conventions for contributors\n\n- Import the logger from `vibe.observability.logging`:\n  ```python\n  from vibe.observability.logging import logger\n  ```\n- Pass variables as `%s` positional args, not f-string interpolation \u2014 this defers formatting to the logging framework (skipped entirely when the level gates the message out):\n  ```python\n  logger.info(\"Model call completed model=%s duration_ms=%d\", alias, duration_ms)\n  ```\n- Use `DEBUG` for \"about to do X\" diagnostics and `INFO` for \"here's what happened\" outcomes with metadata (duration, token counts, error type). Never log raw model messages, tool arguments, or tool output \u2014 only metadata.\n\n### Running Tests\n\nRun all tests:\n\n```bash\nuv run pytest\n```\n\nBy default, local runs use `max(1, ceil(available CPUs / 2) - 1)` workers to\nleave resources"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 3849,
+      "line_count": 84,
+      "truncated": false,
+      "excerpt": "# Mistral Vibe\n\n[![PyPI Version](https://img.shields.io/pypi/v/mistral-vibe)](https://pypi.org/project/mistral-vibe)\n[![Python Version](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/downloads/release/python-3120/)\n[![CI Status](https://github.com/mistralai/mistral-vibe/actions/workflows/ci.yml/badge.svg)](https://github.com/mistralai/mistral-vibe/actions/workflows/ci.yml)\n[![License](https://img.shields.io/github/license/mistralai/mistral-vibe)](https://github.com/mistralai/mistral-vibe/blob/main/LICENSE)\n\n```\n\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\n\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\n\u2588\u2588\u2588\u2588  \u2588\u2588\u2588\u2588\u2588\u2588  \u2588\u2588\u2588\u2588\u2591\u2591\n\u2588\u2588\u2588\u2588    \u2588\u2588    \u2588\u2588\u2588\u2588\u2591\u2591\n\u2588\u2588\u2588\u2588          \u2588\u2588\u2588\u2588\u2591\u2591\n\u2588\u2588\u2588\u2588  \u2588\u2588  \u2588\u2588  \u2588\u2588\u2588\u2588\u2591\u2591\n\u2588\u2588      \u2588\u2588      \u2588\u2588\u2591\u2591\n\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\n\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\n```\n\nMistral Vibe is an open-source coding agent for your terminal. Describe what you want, and it reads your code, edits files and runs commands, asking before it does anything risky.\n\n**Read the [documentation](https://docs.mistral.ai/vibe/code/overview) to learn more.**\n\n## Get started\n\nInstall Vibe on macOS or Linux:\n\n```bash\ncurl -LsSf https://mistral.ai/vibe/install.sh | bash\n```\n\nOn Windows, install [uv](https://docs.astral.sh/uv/) first:\n\n```powershell\npowershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"\n```\n\nThen, in a new terminal:\n\n```powershell\nuv tool install --python 3.14 mistral-vibe\n```\n\nIf you already use uv, `uv tool install --python 3.14 mistral-vibe` works on any platform.\n\nOnce installed, run `vibe` in your project and sign in with your Mistral account or an API key. Type `/help` to see every command.\n\n<details>\n<summary>Install troubleshooting</summary>\n\nIf a new terminal says `vibe` is not found, run `uv tool update-shell` and open a new terminal.\n\n`--python 3.14` keeps uv off Python versions some of Vibe's dependencies don't ship wheels for yet, such as 3.15. uv downloads Python 3.14 if you don't have it. If an existing install hangs or fails while upgrading, the install is likely running on such a Python version; reinstall it on 3.14 with `uv tool install --force --python 3.14 mistral-vibe`.\n\nVibe needs a GIL-enabled build of Python 3.12 or later. If uv still picks a free-threaded (no-GIL) Python and the install fails, use the GIL build of Python 3.14:\n\n```bash\nuv python install cpython-3.14\nuv tool install --python cpython-3.14+gil mistral-vibe\n```\n\n</details>\n\n## Documentation\n\n- [Work with the CLI](https://docs.mistral.ai/vibe/code/cli/work-with-cli)\n- [Configuration](https://docs.mistral.ai/vibe/code/cli/configuration)\n- [Commands and shortcuts](https://docs.mistral.ai/vibe/code/cli/commands-shortcuts)\n- [Safety, approvals and permissions](https://docs.mistral.ai/vibe/code/safety-approvals-permissions)\n- [Use Vibe in other IDEs](https://docs.mistral.ai/vibe/code/use-vibe-in-other-ides)\n- [Programmatic mode, managed shell tools and proxy setup](https://github.com/mistralai/mistral-vibe/blob/main/docs/README.md)\n- [Changelog](https://github.com/mistralai/mistral-vibe/blob/main/CHANGELOG.md)\n\n## Feedback\n\nBug reports and feature requests are welcome; we do not accept pull requests. See [CONTRIBUTING](https://github.com/mistralai/mistral-vibe/blob/main/CONTRIBUTING.md).\n\n## Data collection and usage\n\nUse of Vibe is subject to our [Privacy Policy](https://legal.mistral.ai/terms/privacy-policy). Set `enable_telemetry = false` in `config.toml` to turn off telemetry and crash reporting.\n\n## License\n\nCopyright 2025 Mistral AI. Licensed under the [Apache License, Version 2.0](https://github.com/mistralai/mistral-vibe/blob/main/LICENSE).\n"
+    },
+    "pyproject.toml": {
+      "path": "pyproject.toml",
+      "size_bytes": 10293,
+      "line_count": 338,
+      "truncated": true,
+      "excerpt": "[project]\nname = \"mistral-vibe\"\nversion = \"3.2.1\"\ndescription = \"Minimal CLI coding agent by Mistral\"\nreadme = \"README.md\"\nrequires-python = \">=3.12\"\nlicense = { text = \"Apache-2.0\" }\nauthors = [{ name = \"Mistral AI\" }]\nkeywords = [\n    \"ai\",\n    \"cli\",\n    \"coding-assistant\",\n    \"mistral\",\n    \"llm\",\n    \"developer-tools\",\n]\nclassifiers = [\n    \"Development Status :: 5 - Production/Stable\",\n    \"Intended Audience :: Developers\",\n    \"License :: OSI Approved :: Apache Software License\",\n    \"Programming Language :: Python\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n    \"Topic :: Software Development\",\n    \"Topic :: Software Development :: Libraries :: Python Modules\",\n    \"Topic :: Utilities\",\n]\ndependencies = [\n    \"agent-client-protocol==1.0.0\",\n    \"annotated-types==0.7.0\",\n    \"anyio==4.15.1\",\n    \"attrs==26.1.0\",\n    \"authlib==1.9.1\",\n    \"beautifulsoup4==4.14.3\",\n    \"brotli==1.2.1 ; platform_python_implementation == 'CPython'\",\n    \"brotlicffi==1.2.1.0 ; platform_python_implementation != 'CPython'\",\n    \"cachetools==7.0.6\",\n    \"certifi==2026.10.19\",\n    \"cffi==2.1.1\",\n    \"charset-normalizer==3.4.7\",\n    \"click==8.3.3 ; sys_platform != 'emscripten'\",\n    \"colorama==0.4.6 ; sys_platform == 'win32'\",\n    \"croniter==6.2.4\",\n    \"cryptography==50.0.0\",\n    \"eval-type-backport==0.3.1\",\n    \"filelock==4.2.1\",\n    \"gitdb==4.0.12\",\n    \"gitpython==3.2.1\",\n    \"giturlparse==0.15.0\",\n    \"google-auth==2.62.0\",\n    \"googleapis-common-protos==1.74.0\",\n    \"h11==0.16.0\",\n    \"httpcore==1.0.9\",\n    \"httpcore2==2.16.0 ; sys_platform != 'emscripten'\",\n    \"httpx==0.28.1\",\n    \"httpx2==2.16.0\",\n    \"httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'\",\n    \"humanize==4.16.0\",\n    \"idna==3.18\",\n    \"jaraco-classes==3.4.0\",\n    \"jaraco-context==6.1.2\",\n    \"jaraco-functools==4.4.0\",\n    \"jeepney==0.9.0 ; sys_platform == 'linux'\",\n    \"joserfc==1.7.7\",\n    \"jsonpatch==1.48\",\n    \"jsonpath-python==1.1.5\",\n    \"jsonpointer==3.12\",\n    \"jsonschema==4.26.0\",\n    \"jsonschema-specifications==2025.9.1\",\n    \"keyring==25.7.0\",\n    \"markdownify==1.2.3\",\n    \"mcp==2.3.0\",\n    \"mcp-types==2.3.0\",\n    \"miniaudio==1.73\",\n    \"mistralai==3.5.0\",\n    \"mistralai-otel-observability==0.5.2\",\n    \"mistralai-vibe-harness==0.1.33\",\n    \"more-itertools==11.0.2\",\n    \"opentelemetry-api==1.45.1\",\n    \"opentelemetry-exporter-http-transport==0.66b1\",\n    \"opentelemetry-exporter-otlp-common==0.66b1\",\n    \"opentelemetry-exporter-otlp-proto-common==1.45.1\",\n    \"opentelemetry-exporter-otlp-proto-http==1.45.1\",\n    \"opentelemetry-proto==1.45.1\",\n    \"opentelemetry-sdk==1.45.1\",\n    \"opentelemetry-semantic-conventions==0.66b1\",\n    \"packaging==26.3\",\n    \"pexpect==4.9.0\",\n    \"protobuf==6.33.6\",\n    \"ptyprocess==0.7.0\",\n    \"pyasn1==0.6.5\",\n    \"pyasn1-modules==0.4.2\",\n    \"pycparser==3.0 ; implementation_name != 'PyPy'\",\n    \"pydantic==2.14.3\",\n    \"pydantic-core==2.50.4\",\n    \"pydantic-settings==2.14.2\",\n    \"pyjwt==2.15.1\",\n    \"python-dateutil==2.9.0.post0\",\n    \"python-dotenv==1.2.2\",\n    \"python-multipart==0.0.32\",\n    \"pywin32==312 ; sys_platform == 'win32'\",\n    \"pywin32-ctypes==0.2.3 ; sys_platform == 'win32'\",\n    \"pywinpty==3.1.2 ; sys_platform == 'win32'\",\n    \"pyyaml==6.0.3\",\n    \"referencing==0.37.0\",\n    \"requests==2.34.2\",\n    \"rfc8785==0.1.4\",\n    \"rpds-py==2026.9.1\",\n    \"secretstorage==3.5.0 ; sys_platform == 'linux'\",\n    \"sentry-sdk==2.73.0\",\n    \"setproctitle==1.3.8\",\n    \"six==1.17.0\",\n    \"smmap==5.0.3\",\n    \"socksio==1.0.0\",\n    \"soupsieve==4.0\",\n    \"sse-starlette==3.4.1\",\n    \"starlette==1.3.1\",\n    \"structlog==26.1.0\",\n    \"tenacity==9.2.1\",\n    \"tomlkit==0.15.2\",\n    \"tree-sitter==0.26.0\",\n    \"tree-sitter-bash==0.25.1\",\n    \"truststore==0.10.4\",\n    \"typing-extensions==4.16.0\",\n    \"typing-inspection==0.4.5\",\n    \"urllib3==2.8.0\",\n    \"uuid-utils==1.2.0\",\n    \"uvicorn==0.46.0 ; sys_platform != 'emscripten'\",\n    \"watchfiles==1.3.0\",\n    \"websockets==16.0\",\n]\n\n[project.urls]\nHomepage = \"https://github.com/mistralai/mistral-vibe\"\nRepository = \"https://github.com/mistralai/mistral-vibe\"\nIssues = \"https://github.com/mistralai/mistral-vibe/issues\"\nDocumentation = \"https://github.com/mistralai/mistral-vibe#readme\"\n\n[build-system]\nrequires = [\"maturin==1.14.1\"]\nbuild-backend = \"maturin_backend\"\nbackend-path = [\"build_backend\"]\n\n[[tool.uv.index]]\ndefault = true\nname = \"pypi\"\nurl = \"https://pypi.org/simple\"\n\n# CI puts the private Gemfury index first, and Gemfury has Harness builds that\n# are not on PyPI. Pinning the index keeps every lock on PyPI releases, which\n# the public release needs. The release sync renames this index to `pypi`.\n[tool.uv.sources]\nmistralai-vibe-harness = { index = \"pypi\" }\n\n[tool.maturin]\nmanifest-path = \".native-build/harness-core/Cargo.toml\"\nmodule-name = \"mistralai_vibe_local_harness._native\"\npython-source = \".\"\npython-packages = [\"vibe\", \"mistralai_vibe_local_harness\"]\ninclude = [\n    { path = \"vibe/_bin/*\", format = \"wheel\" },\n    # The runtime is staged during the build and ignored by Git. Include it\n    # explicitly so Maturin does not filter its Python sources out.\n    { path = \"mistralai_vibe_local_harness/*\", format = \"wheel\" },\n    { path = \"mistralai_vibe_local_harness/**/*\", format = \"wheel\" },\n]\nexclude = [\n    \"**/__pycache__/**\",\n    \"**/*.pyc\",\n    \"vibe/cli-rust/**\",\n]\nfeatures = [\"extension-module\"]\n\n[project.scripts]\nvibe = \"vibe.cli.launcher:main\"\nvibe-acp = \"vibe.acp.entrypoint:main\"\nvibe-app-server = \"vibe.app_server.stdio:main\"\n\n[tool.uv]\nconstraint-dependencies = [\n  \"filelock>=4.2.1\",\n  \"setuptools>=84.1.0\",\n  \"virtualenv>=21.14.13\",\n]\nexclude-newer = \"2 days\"\nexclude-newer-package = { \"mistralai\" = false, \"mistralai-vibe-harness\" = false }\ncache-keys = [\n    { file = \"pyproject.toml\" },\n    { file = \"build_backend/**/*.py\" },\n    { file = \"vibe/cli-rust/Cargo.toml\" },\n    { file = \"vibe/cli-rust/Cargo.lock\" },\n    { file ="
+    }
+  },
+  "workflow_samples": {
+    "ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 7906,
+      "line_count": 238,
+      "truncated": true,
+      "excerpt": "name: CI\n\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n\nenv:\n  PYTHON_VERSION: \"3.12\"\n\njobs:\n  pre-commit:\n    name: Pre-commit\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0\n\n      - name: Install uv with caching\n        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0\n        with:\n          version: \"latest\"\n          enable-cache: true\n          cache-dependency-glob: \"uv.lock\"\n\n      - name: Set up Python\n        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0\n        with:\n          python-version: ${{ env.PYTHON_VERSION }}\n\n      # rust-toolchain.toml pins the version every CI and dev machine uses.\n      - name: Read the pinned Rust toolchain\n        id: rust\n        shell: bash\n        run: echo \"channel=$(sed -n 's/^channel *= *\"\\([^\"]*\\)\".*/\\1/p' rust-toolchain.toml)\" >> \"$GITHUB_OUTPUT\"\n\n      - name: Set up Rust toolchain\n        uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1\n        with:\n          toolchain: ${{ steps.rust.outputs.channel }}\n          # The cli-rust-lint hook runs `cargo fmt --check` and clippy.\n          components: rustfmt, clippy\n\n      - name: Sync dependencies\n        run: uv sync --all-extras\n\n      - name: Install pip (required by pre-commit)\n        run: uv pip install pip\n\n      - name: Add virtual environment to PATH\n        run: echo \"$(pwd)/.venv/bin\" >> $GITHUB_PATH\n\n      - name: Cache pre-commit\n        uses: actions/cache@2c8a9bd7457de244a408f35966fab2fb45fda9c8 # v6.0.0\n        with:\n          path: ~/.cache/pre-commit\n          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}\n\n      - name: Run pre-commit\n        run: uv run pre-commit run --all-files --show-diff-on-failure\n\n  tests:\n    name: Tests\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0\n\n      - name: Install uv with caching\n        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0\n        with:\n          version: \"latest\"\n          enable-cache: true\n          cache-dependency-glob: \"uv.lock\"\n\n      - name: Set up Python\n        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0\n        with:\n          python-version: ${{ env.PYTHON_VERSION }}\n\n      # rust-toolchain.toml pins the version every CI and dev machine uses.\n      - name: Read the pinned Rust toolchain\n        id: rust\n        shell: bash\n        run: echo \"channel=$(sed -n 's/^channel *= *\"\\([^\"]*\\)\".*/\\1/p' rust-toolchain.toml)\" >> \"$GITHUB_OUTPUT\"\n\n      - name: Set up Rust toolchain\n        uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1\n        with:\n          toolchain: ${{ steps.rust.outputs.channel }}\n          components: rustfmt, clippy\n\n      - name: Sync dependencies\n        run: uv sync --all-extras\n\n      # Built up front so the first `vibe` launch, in a test's pexpect timeout,\n      # does not pay for the release build.\n      - name: Build the Rust CLI\n        run: cargo build --release --locked --manifest-path vibe/cli-rust/Cargo.toml --bin vibe-rs\n\n      - name: Verify CLI can start\n        run: |\n          uv run vibe --help\n          uv run vibe-acp --help\n\n      - name: Install ripgrep\n        run: sudo apt-get update && sudo apt-get install -y ripgrep\n\n      - name: Run tests\n        shell: bash\n        run: |\n          uv run pytest && exit 0\n          for attempt in 2 3; do\n            echo \"::warning::pytest failed; retrying last-failed tests (attempt ${attempt}/3)\"\n            uv run pytest --lf && exit 0\n          done\n          exit 1\n\n  build-install-smoke:\n    name: \"Build+install smoke: ${{ matrix.os }}-${{ matrix.arch }}${{ matrix.from_sdist && ' (sdist)' || '' }}\"\n    permissions:\n      contents: read\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          # This gate builds the real wheel (non-editable, so\n          # the combined build backend bundles both native components), installs\n          # it, then launches the installed `vibe` console script, which execs\n          # the bundled Rust TUI.\n          - runner: ubuntu-22.04\n            os: linux\n            arch: x86_64\n          - runner: ubuntu-22.04-arm\n     "
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-03T15:31:31Z",
+      "oldest": "2026-06-16T08:43:46Z"
+    },
+    "conventional_pct": 6.0,
+    "fix_revert_pct": 6.0,
+    "ai_coauthor_pct": 70.0,
+    "top_recent_authors": [
+      [
+        "maiengineering",
+        26
+      ],
+      [
+        "mistral-warden[bot]",
+        13
+      ],
+      [
+        "mgesbert",
+        3
+      ],
+      [
+        "Nemtecl",
+        3
+      ],
+      [
+        "bermanmaxim",
+        1
+      ],
+      [
+        "angelapopopo",
+        1
+      ],
+      [
+        "aymeric-agre",
+        1
+      ],
+      [
+        "NicoMourad",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "0634fdb8",
+        "date": "2026-12-03T15:31:31Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.2.1 (#1757)",
+        "ai_signal": true
+      },
+      {
+        "sha": "4f1f29be",
+        "date": "2026-12-01T10:26:52Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.2.0 (#1716)",
+        "ai_signal": true
+      },
+      {
+        "sha": "fb7511a7",
+        "date": "2026-11-24T16:18:18Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.1.5 (#1630)",
+        "ai_signal": true
+      },
+      {
+        "sha": "e76235b2",
+        "date": "2026-11-20T15:41:05Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.1.4 (#1605)",
+        "ai_signal": true
+      },
+      {
+        "sha": "63dab302",
+        "date": "2026-11-17T17:48:19Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.1.3 (#1549)",
+        "ai_signal": true
+      },
+      {
+        "sha": "b20313e0",
+        "date": "2026-11-10T16:54:30Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.1.2 (#1494)",
+        "ai_signal": true
+      },
+      {
+        "sha": "97e31350",
+        "date": "2026-11-09T17:54:17Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.1.1 (#1479)",
+        "ai_signal": true
+      },
+      {
+        "sha": "c96a6dbb",
+        "date": "2026-11-04T07:55:06Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.1.0 (#1414)",
+        "ai_signal": true
+      },
+      {
+        "sha": "338ad4bf",
+        "date": "2026-10-30T11:01:26Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.0.4 (#1378)",
+        "ai_signal": true
+      },
+      {
+        "sha": "7bb48f21",
+        "date": "2026-10-26T21:37:45Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.0.3 (#1346)",
+        "ai_signal": true
+      },
+      {
+        "sha": "63d0e8f1",
+        "date": "2026-10-22T20:42:29Z",
+        "author": "bermanmaxim",
+        "subject": "Revert \"fix(harness): honor umask for new... (#1321)\" (#1322)",
+        "ai_signal": false
+      },
+      {
+        "sha": "1ffeaa13",
+        "date": "2026-10-22T17:57:01Z",
+        "author": "angelapopopo",
+        "subject": "fix(harness): honor umask for new workspace files (#1321)",
+        "ai_signal": false
+      },
+      {
+        "sha": "36f7b3a4",
+        "date": "2026-10-22T14:59:26Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.0.2 (#1320)",
+        "ai_signal": true
+      },
+      {
+        "sha": "dd2c04ce",
+        "date": "2026-10-20T13:53:12Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.0.1 (#1302)",
+        "ai_signal": true
+      },
+      {
+        "sha": "a0c78d0a",
+        "date": "2026-10-19T15:59:26Z",
+        "author": "mistral-warden[bot]",
+        "subject": "v3.0.0 (#1294)",
+        "ai_signal": true
+      },
+      {
+        "sha": "4ae5c595",
+        "date": "2026-10-09T14:55:15Z",
+        "author": "maiengineering",
+        "subject": "v2.26.1 (#1215)",
+        "ai_signal": true
+      },
+      {
+        "sha": "7cb91894",
+        "date": "2026-10-06T12:53:29Z",
+        "author": "aymeric-agre",
+        "subject": "fix(ci): pin the release sdist wheel build and test the sdist path in CI (#1191)",
+        "ai_signal": false
+      },
+      {
+        "sha": "376f6a33",
+        "date": "2026-10-06T10:07:40Z",
+        "author": "maiengineering",
+        "subject": "v2.26.0 (#1181)",
+        "ai_signal": true
+      },
+      {
+        "sha": "7c19608a",
+        "date": "2026-09-23T15:02:11Z",
+        "author": "maiengineering",
+        "subject": "v2.25.8 (#1136)",
+        "ai_signal": true
+      },
+      {
+        "sha": "4a960031",
+        "date": "2026-09-22T08:19:38Z",
+        "author": "maiengineering",
+        "subject": "v2.25.7 (#1125)",
+        "ai_signal": true
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "mgesbert",
+      "contributions": 37
+    },
+    {
+      "login": "maiengineering",
+      "contributions": 26
+    },
+    {
+      "login": "mistral-warden[bot]",
+      "contributions": 13
+    },
+    {
+      "login": "Nemtecl",
+      "contributions": 11
+    },
+    {
+      "login": "qtrrb",
+      "contributions": 8
+    },
+    {
+      "login": "clementsirieix",
+      "contributions": 4
+    },
+    {
+      "login": "michelTho",
+      "contributions": 4
+    },
+    {
+      "login": "aymeric-agre",
+      "contributions": 1
+    },
+    {
+      "login": "guillaumelgf",
+      "contributions": 1
+    },
+    {
+      "login": "laure0303",
+      "contributions": 1
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "v3.2.1",
+      "published_at": "2026-12-03T15:33:00Z",
+      "name": "v3.2.1"
+    },
+    {
+      "tag": "v3.2.0",
+      "published_at": "2026-12-01T10:32:35Z",
+      "name": "v3.2.0"
+    },
+    {
+      "tag": "v3.1.5",
+      "published_at": "2026-11-24T16:19:56Z",
+      "name": "v3.1.5"
+    },
+    {
+      "tag": "v3.1.4",
+      "published_at": "2026-11-20T15:46:35Z",
+      "name": "v3.1.4"
+    },
+    {
+      "tag": "v3.1.3",
+      "published_at": "2026-11-18T08:02:43Z",
+      "name": "v3.1.3"
+    }
+  ]
+}

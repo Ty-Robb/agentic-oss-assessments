@@ -1,0 +1,457 @@
+{
+  "repo": "yc-software/qm",
+  "meta": {
+    "description": "Multiplayer agent harness for teams",
+    "homepage": "https://labs.ycombinator.com/qm",
+    "license": "MIT",
+    "stars": 16454,
+    "forks": 2036,
+    "open_issues": 1197,
+    "archived": false,
+    "created_at": "2026-07-29T20:03:08Z",
+    "pushed_at": "2026-12-07T05:01:21Z",
+    "default_branch": "main",
+    "topics": [
+      "ai",
+      "assistant",
+      "harness",
+      "qm"
+    ]
+  },
+  "languages": {
+    "TypeScript": 24812231,
+    "Swift": 1416967,
+    "CSS": 609395,
+    "Rust": 387669,
+    "JavaScript": 357270,
+    "PLpgSQL": 286321,
+    "Python": 51664,
+    "HCL": 47073,
+    "Shell": 24250,
+    "Dockerfile": 16499,
+    "HTML": 11538,
+    "Objective-C": 3624,
+    "Go Template": 2428,
+    "Metal": 1871
+  },
+  "structure": {
+    "root": [
+      ".claude/",
+      ".codex/",
+      ".dockerignore",
+      ".env.example",
+      ".github/",
+      ".gitignore",
+      ".husky/",
+      ".node-version",
+      ".npmrc",
+      ".oxlintrc.json",
+      ".prettierignore",
+      ".prettierrc.json",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "adrs/",
+      "apps-seed/",
+      "cli/",
+      "db/",
+      "deploy/",
+      "deployment.md",
+      "desktop/",
+      "docs/",
+      "eslint.config.mjs",
+      "fly/",
+      "ios/",
+      "knip.json",
+      "local/",
+      "package-lock.json",
+      "package.json",
+      "plugins/",
+      "porter/",
+      "scripts/",
+      "skills-seed/",
+      "src/",
+      "superserve/",
+      "test/",
+      "tsconfig.contract.json",
+      "tsconfig.json",
+      "vendor/"
+    ],
+    "workflows": [
+      "cicd.yml",
+      "desk-native.yml",
+      "full-suite.yml",
+      "ios-native.yml",
+      "pgbouncer.yml",
+      "publish-cli.yml",
+      "release-package.yml",
+      "release.yml",
+      "wall-of-shame.yml"
+    ],
+    "docs": [
+      "SPEC.md",
+      "admin-model-verification.md",
+      "capability-tokens.md",
+      "combined-services.md",
+      "composio.md",
+      "contracts/",
+      "credential-refresh-handoff.md",
+      "demos/",
+      "deploy-directory.md",
+      "deployment-broker-credentials.md",
+      "do-managed-agents.md",
+      "document-inputs.md",
+      "e2b-template.md",
+      "error-reporting.md",
+      "external-slack.md",
+      "files-publication.md",
+      "getting-started.md",
+      "images/",
+      "loop-ingestion.md",
+      "mcp-connectors.md",
+      "memory-providers.md",
+      "memory-records.md",
+      "modal-image.md",
+      "model-gateway.md",
+      "ollama.md",
+      "persistent-subagent-sessions.md",
+      "personas.md",
+      "pgbouncer.md",
+      "porter.md",
+      "postgres-connections.md",
+      "principal-links.md",
+      "qa/",
+      "sandbox-preservation.md",
+      "sandbox-resources.md",
+      "session-sharing.md",
+      "skill-registry.md",
+      "superserve.md",
+      "swarms.md",
+      "tenant-tokens.md",
+      "upgrading-runtime.md"
+    ],
+    "docs_count": 40,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [
+      "settings.json",
+      "skills/"
+    ],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 16674,
+      "line_count": 230,
+      "truncated": true,
+      "excerpt": "# qm\n\n**Read [`docs/SPEC.md`](./docs/SPEC.md) first.** It is the short source of truth for QM's north stars, subsystems and past mistakes. Where another doc disagrees, the spec wins.\n\nTo run and test, see [`README.md`](./README.md).\n\n## Working on the code\n\nTwo habits that keep task-focused changes from scarring the rest of the repo:\n\n- **Know which deployments your change reaches.** QM has no single production: package,\n  platform-hosted, source-built and multi-tenant deployments all take their code from\n  `main`, each with different integrations switched on (see\n  [Deployment shapes](./docs/SPEC.md#deployment-shapes)). Before relying on Slack, app\n  connections (Composio), a model gateway, S3, one sandbox or deploy provider, or one\n  organization per database, check [Core and optional](./docs/SPEC.md#core-and-optional):\n  each is optional or differs between deployments, and the code must work without it.\n- **Do not add AI authorship attribution to commits or pull requests.** Omit\n  `Co-authored-by` trailers for Codex, Claude, or other AI tools, and omit\n  tool-generated attribution footers such as `Generated with Codex`. Preserve\n  legitimate human coauthors. CI rejects AI coauthor trailers on new PR commits;\n  do not rewrite existing repository history to remove attribution.\n- **Fix every instance, not just the reported one.** When you find a bug or a pattern\n  worth changing, grep the whole repo (`src/`, `plugins/`, `test/`, `scripts/`) for the\n  same pattern and fix all of it in the same change. One autocorrected call site with\n  five untouched siblings is a regression waiting to be rediscovered.\n- **Fixes should make the system simpler, not more complex.** Prefer removing or\n  consolidating code over adding a new layer, flag, or special case. If a fix grows the\n  system's surface area, look for the version that shrinks it.\n- **Never leave comments in the repo.** The standard is zero comments: no explanatory\n  comments or docblocks, TODO/FIXME notes, lint/type suppression directives, or commented-out\n  code. Express intent through names, structure, and tests; put rationale in commit messages or\n  PR descriptions. Interpreter shebangs are executable directives, not comments.\n- **Solve at the layer all paths flow through.** Before patching a call site, ask\n  whether the fix belongs in the shared helper, the store interface, or the base\n  module instead. Check for an existing helper before writing a new one-liner.\n  The helper homes: `src/util/errors.ts` (errMessage/swallow), `src/util/async.ts`\n  (sleep, createKeyedQueue), `src/util/sweeper.ts` (periodic loops),\n  `src/sandbox/process-poll.ts` (process polling/liveness), `src/memory/notebook.ts`\n  (memory line grammar). Plugins are separate packages and keep their own local\n  copies rather than importing core code \u2014 the one exception is the shared\n  `plugins/chassis` package (the sanctioned home for the plugin\u2194core plumbing:\n  source-auth signer, signed core-client, node:http helpers, error helpers, CORE_*\n  env), imported by relative path and never importing core. The bar cuts both ways:\n  don't manufacture an abstraction for a pattern with one caller.\n- **Land PRs through the merge queue.** When a PR's checks and reviews pass,\n  `gh pr merge <number>` queues it rather than merging it. The queue runs the tests the\n  PR's changes can reach (`scripts/select-ci.ts`) on the exact commit that will land,\n  reusing the PR's run when `main` has not moved. `main`'s CI/CD reuses the queue's run, and\n  the Full suite workflow runs everything on each `main` push.\n  Never bypass the queue with `--admin`.\n- **Check the plan against the Wall of shame before writing code.** Before building,\n  hold what you plan to add against each lens in the\n  [Wall of shame](./docs/SPEC.md#wall-of-shame) below and change the plan where it would\n  draw a finding. Changing the plan is free; the same finding at review costs a rewrite. The spec holds each lens's full text and examples.\n  - **Overengineering:** a subsystem, layer, flag, hook or option the change does not\n    need. Prefer deleting; net-negative lines are rewarded.\n  - **Band-aid fixes:** hiding a symptom with a special case, a string match or one more\n    branch instead of fixing the cause.\n  - **Duplication:** a second implementation or source of truth for something that\n    already has an owner.\n  - **Hand-rolling:** reimplementing what an SDK, library or supported API provides.\n  - **Non-durability:** state the system relies on kept in process memory, not Postgres.\n  - **Config-matrix expansion:** new env vars, settings or schema, and implicit modes\n    picked by conditionals, text matching or flags.\n  - **Historylessness:** shims, dual paths or special handling for old data shapes\n    instead of one migration.\n  - **Provider drift:** sandbox providers giving the agent different machines.\n  - **God files:** one file or module taking on unrelated responsibilities.\n  - **Mismatched UI:** interface that disagrees with the product around it instead of\n    reusing its components.\n  - **Over-indexing on YC:** architecture bent around YC's own usage.\n  - **Regex:** reaching for regular expressions.\n  - **YC info leaking into public qm:** organization-specific names, details or\n    references in the public repository.\n  - **Discarded error evidence:** replacing or swallowing a failure so it cannot be\n    diagnosed.\n  - **Arbitrary limits:** a cap, timeout or retry budget no real constraint requires.\n  - **Explaining-away UI:** copy that justifies the UI not doing what the person asked.\n  - **Category gate without census:** gating on a category without listing everything\n    that falls into it.\n  - **Over-testing:** net test lines above the source lines added; CI counts it.\n  - **Prod-like QA:** a behavior change not exercised on the real system and the\n    production path before merge.\n  - **Performance:** unnecessary, repeated or serialized work, N+1 queries and\n    unbounded reads.\n  - **Token performance:** anything added to the system prompt or per-turn context that\n    does not earn its place.\n- **Run independent Wall of shame reviews in parallel for every PR.** First triage with\n  one fast, cheap model, the latest Haiku: give it the diff and every lens in the current\n  [Wall of shame](./docs/SPEC.md#wall-of-shame), and have it mark each lens relevant or\n  not, keeping any lens it is unsure about. Lenses marked _always reviewed_ in the spec\n  skip triage and always get a reviewer. Then dispatch a separate fresh-context\n  subagent or independent reviewer for each relevant lens. Lenses marked _reviewed on\n  Sonnet_ get a reviewer on the latest Sonnet; the rest use the author's model. Launch\n  reviews asynchronously and in parallel within available capacity, queuing any overflow. Do not wait for\n  reviews before opening or updating the PR, running checks, or continuing other work.\n  Give each reviewer the raw evidence (diff, commands, logs, provider config), never the\n  author's summary of it. Each reviewer reads their lens and examples, examines the diff and affected paths,\n  and returns **accept** or **request changes**, a **score out of 100** (higher is\n  better), and **1\u20132 sentences** explaining their assessment. Cite concrete findings\n  and state the smallest correction needed; explain when a lens has no applicable\n  concerns. Scores are informational, with no aggregate score or numeric merge threshold.\n  Put each reviewer's actual verdict, score, and concise assessment in the **PR\n  description**, labeled by lens and reviewer and tied to the reviewed commit. Update\n  the description as reviews arrive; mark pending reviews honestly and never invent\n  results or substitute the author's self-review. After edits, have independent\n  reviewers reassess affected lenses and explicitly carry forward unaffected results.\n  These reviews run alongside PR work; before merging, every relevant lens must have accepted\n  and all requested changes must be resolved. Only a human maintainer can waive a lens, for\n  one PR: keep the reviewer's actual score, set the verdict to `Waived`, and write the\n  assessment as `Waived by <name>:` followed by the objection that was waived. Never\n  write a waiver the maintainer did not give, and never record one as Accept. The\n  `Wall of shame review` CI check fails until the description's report covers every lens\n  for the PR head: relevant lenses with an Accept or Waived verdict, and the rest as\n  `Not relevant` with the triage model as reviewer and its one-line reason as the\n  assessment. Lenses marked _checked by CI_ are computed by that check from the diff: skip\n  them in triage and review, and give them a row only to record a waiver.\n- **Disclose configuration changes in the PR description.** Name added, removed,\n  or changed settings, flags, modes, and providers, including defaults, precedence,\n  and supported combinations. Explain why; keep this proportional to the change.\n- **Keep humans in the loop on schema and data types.** Humans must see and review\n  changes to tables and persisted/API payload shapes. Surface them in chat and the\n  PR description as you make them: complete affected old and new shapes, including\n  keys, indexes, constraints, enum variants, and JSON fields, with representative\n  before/after rows. Label invented examples. Account for every field kept, moved,\n  transformed, or dropped; explain migration, backfill, rollout, and compatibility\n  effects. Distinguish approved design, implemented code, and live schema. A migration\n  diff alone is not enough. If configuration or schema is unchanged, say so explicitly.\n  Schema changes are new files in `db/migrations/` plus a regenerated `db/schema.sql`; see `db/README.md`.\n- **Verify locally with the affected tests, not the whole suite.** Run the tests covering\n  what you changed plus typecheck and `npm run lint:ci` (exactly CI's Lint job, cached),\n  then push and let CI be the full gate \u2014 CI\n  shards the suite across parallel runners, and reproducing that serially costs several\n  times the wall clock for the same signal. Judge \"affected\" by callers rather than by diff\n  size \u2014 a one-line edit to a helper with fifty importers reaches all fifty; run everything\n  locally when you can't tell what a change reaches.\n- **Test what a user or caller sees, never the source.** Run the code and assert on its\n  output; don't assert on source text, CSS, or prompt wording. A bug fix's test must fail\n  on the old code through the real path and assert the correct behavior, not the inverse\n  of the specific fix. Don't write checks that can't fail \u2014 a fixture compared against\n  itself, a job that always reports success. When a feature is removed, delete its tests.\n  CI enforces the spec's Over-testing limit on test lines per PR; remove or reshape\n  existing tests to stay within it.\n- **Verify non-trivial behavior changes in a live dev instance before opening a PR.**\n  When a change is substantial enough that unit tests alone won't prove it works\n  end-to-end \u2014 new or changed agent behavior, or anything touching the Slack/web\n  surfaces, orchestrator, directory, or cron flows \u2014 boot this worktree with the\n  `/dev-instance` skill and exercise it through a browser against the configured Slack\n  development workspace before opening a PR; a run against the Slack twin does not count.\n  Do this Slack QA in **Firefox**, never the\n  Slack Mac app, and don't ask permission first \u2014 do it on your own; don't wait to be\n  asked. Skip it for trivial refactors, docs, config, or pure-logic changes already\n  covered by tests.\n  Leave review instances running until the PR merges, unless the user asks to stop\n  earlier. After merge, tear down that worktree's instance and verify its processes\n  and lease are gone before removing the worktree. Preserve shared Postgres and\n  persistent data. If the user asks to keep an instance beyond merge, keep its\n  worktree too.\n- **Keep screenshots out of Git and app assets.** Never commit screenshots or create\n  a tracked screenshots directory, including under docs or QA. Capture review images\n  in a temporary directory outside the checkout or an ignored local output directory,\n  and attach them to the PR or host them externally. Do not bundle review screenshots\n  into the app. Only actual product assets, such as icons and instructional media,\n  belong in the app bundle. `.gitignore` ignores image files and CI fails when a tracked\n  file is ignored; a product asset needs its own `!path` line there.\n- **Demo every front-end change in the PR.** Anything an operator or user sees\n  rendered \u2014 admin/web/portal UI, Slack surfaces, emails \u2014 ships with a way for a\n  reviewer to see the result without booting it. Prefer a link to a live demo app\n  (e.g. the built UI served against a small mock API, published internally) so the\n  reviewer can click around the real thing; note in the PR what's mocked. Fall back\n  to screenshots only when a live demo isn't practical (e.g. Slack surfaces, emails),\n  and then show the after state (before/after for changes to something that existed),\n  rendered against realistic data. Attach or externally host these screenshots; never\n  commit them to satisfy this requirement.\n\n## Deployment repositories and source forks\n\nBefore acting, run `git remote -v` and inspect the checkout. `origin` pointing at\n`yc-software/qm` identifies upstream. Another origin alone does not identify a source\nfork: a package deployment has its own `qm.config.jsonc` and pinned `@yc-software/qm`\ndependency, while a source fork carries the QM source tree and upstream ancestry.\n\nPackage deployments customize config, tools, skills, and services without copying core.\nSource forks may modify core freely, including runtime, plugins, CLI, docs, and CI;\ncontributing those changes upstream is optional. Keep private deployment material under\n`deploy/layers/<org>/` in private source forks or in a separate private deployment\nrepository for public source checkouts. Secrets never enter Git. The README section\n\"Customize your instance\" documents both paths and explicit source builds.\n\nCreate private source forks as standalone repositories outside GitHub's fork network.\nSeed only `main` and set the default branch explicitly; never use `git push --mirror`.\nUse `update-qm` to merge source updates without rebasing published history or discarding\nintentional local changes. Land source-sync PRs without squashing or rebasing away their\nupstream ancestry. Package deployments update their dependency instead.\n\nIn downstream repositories, pass `--repo` to every `gh` command so the upstream remote\ncannot redirect an operation. When contributing from private work, use `upstream-pr`\nto prepare a clean branch and scrub outgoing content and history. Never reference an\nupstream issue or PR by number in private repository PRs, issues, comments, or commit\nmessages: GitHub cross-references can disclose their existence and titles upstream.\nName upstream work in plain words instead.\n\n## Database\n\n- `db/schema.sql` is the single generated source of truth for the current Postgres schema\n  (never edit by hand); `db/vector.sql` is the optional pgvector schema.\n- To change the schema or add a data migration, add `db/migrations/NNNN-what-it-does.sql`,\n  run `DATABASE_URL=... npm run db:schema` against Postgres 16 (or set `PG_DUMP` to a\n  Postgres 16 `pg_dump`), and commit both files. CI regenerates `db/schema.sql` and fails on\n  any diff.\n- Never edit a migration once merged; add a new one. A file containing only a single\n  `CREATE INDEX CONCURRENTLY IF NOT EXISTS` runs outside a transaction automatically; use\n  `SET LOCAL lock_timeout` when altering busy tables. See [`db/README.md`](./db/README.md)\n  for full details.\n\n## Durable by default\n\nA recurring mistake: stashing state the system later relies on in process memory. The\ncore runs blue-green and multi-instance \u2014 an in-memory `Map` or ring buffer is\nper-instance and wiped by every deploy. Anything an operator or"
+    },
+    "CLAUDE.md": {
+      "path": "CLAUDE.md",
+      "size_bytes": 16674,
+      "line_count": 230,
+      "truncated": true,
+      "excerpt": "# qm\n\n**Read [`docs/SPEC.md`](./docs/SPEC.md) first.** It is the short source of truth for QM's north stars, subsystems and past mistakes. Where another doc disagrees, the spec wins.\n\nTo run and test, see [`README.md`](./README.md).\n\n## Working on the code\n\nTwo habits that keep task-focused changes from scarring the rest of the repo:\n\n- **Know which deployments your change reaches.** QM has no single production: package,\n  platform-hosted, source-built and multi-tenant deployments all take their code from\n  `main`, each with different integrations switched on (see\n  [Deployment shapes](./docs/SPEC.md#deployment-shapes)). Before relying on Slack, app\n  connections (Composio), a model gateway, S3, one sandbox or deploy provider, or one\n  organization per database, check [Core and optional](./docs/SPEC.md#core-and-optional):\n  each is optional or differs between deployments, and the code must work without it.\n- **Do not add AI authorship attribution to commits or pull requests.** Omit\n  `Co-authored-by` trailers for Codex, Claude, or other AI tools, and omit\n  tool-generated attribution footers such as `Generated with Codex`. Preserve\n  legitimate human coauthors. CI rejects AI coauthor trailers on new PR commits;\n  do not rewrite existing repository history to remove attribution.\n- **Fix every instance, not just the reported one.** When you find a bug or a pattern\n  worth changing, grep the whole repo (`src/`, `plugins/`, `test/`, `scripts/`) for the\n  same pattern and fix all of it in the same change. One autocorrected call site with\n  five untouched siblings is a regression waiting to be rediscovered.\n- **Fixes should make the system simpler, not more complex.** Prefer removing or\n  consolidating code over adding a new layer, flag, or special case. If a fix grows the\n  system's surface area, look for the version that shrinks it.\n- **Never leave comments in the repo.** The standard is zero comments: no explanatory\n  comments or docblocks, TODO/FIXME notes, lint/type suppression directives, or commented-out\n  code. Express intent through names, structure, and tests; put rationale in commit messages or\n  PR descriptions. Interpreter shebangs are executable directives, not comments.\n- **Solve at the layer all paths flow through.** Before patching a call site, ask\n  whether the fix belongs in the shared helper, the store interface, or the base\n  module instead. Check for an existing helper before writing a new one-liner.\n  The helper homes: `src/util/errors.ts` (errMessage/swallow), `src/util/async.ts`\n  (sleep, createKeyedQueue), `src/util/sweeper.ts` (periodic loops),\n  `src/sandbox/process-poll.ts` (process polling/liveness), `src/memory/notebook.ts`\n  (memory line grammar). Plugins are separate packages and keep their own local\n  copies rather than importing core code \u2014 the one exception is the shared\n  `plugins/chassis` package (the sanctioned home for the plugin\u2194core plumbing:\n  source-auth signer, signed core-client, node:http helpers, error helpers, CORE_*\n  env), imported by relative path and never importing core. The bar cuts both ways:\n  don't manufacture an abstraction for a pattern with one caller.\n- **Land PRs through the merge queue.** When a PR's checks and reviews pass,\n  `gh pr merge <number>` queues it rather than merging it. The queue runs the tests the\n  PR's changes can reach (`scripts/select-ci.ts`) on the exact commit that will land,\n  reusing the PR's run when `main` has not moved. `main`'s CI/CD reuses the queue's run, and\n  the Full suite workflow runs everything on each `main` push.\n  Never bypass the queue with `--admin`.\n- **Check the plan against the Wall of shame before writing code.** Before building,\n  hold what you plan to add against each lens in the\n  [Wall of shame](./docs/SPEC.md#wall-of-shame) below and change the plan where it would\n  draw a finding. Changing the plan is free; the same finding at review costs a rewrite. The spec holds each lens's full text and examples.\n  - **Overengineering:** a subsystem, layer, flag, hook or option the change does not\n    need. Prefer deleting; net-negative lines are rewarded.\n  - **Band-aid fixes:** hiding a symptom with a special case, a string match or one more\n    branch instead of fixing the cause.\n  - **Duplication:** a second implementation or source of truth for something that\n    already has an owner.\n  - **Hand-rolling:** reimplementing what an SDK, library or supported API provides.\n  - **Non-durability:** state the system relies on kept in process memory, not Postgres.\n  - **Config-matrix expansion:** new env vars, settings or schema, and implicit modes\n    picked by conditionals, text matching or flags.\n  - **Historylessness:** shims, dual paths or special handling for old data shapes\n    instead of one migration.\n  - **Provider drift:** sandbox providers giving the agent different machines.\n  - **God files:** one file or module taking on unrelated responsibilities.\n  - **Mismatched UI:** interface that disagrees with the product around it instead of\n    reusing its components.\n  - **Over-indexing on YC:** architecture bent around YC's own usage.\n  - **Regex:** reaching for regular expressions.\n  - **YC info leaking into public qm:** organization-specific names, details or\n    references in the public repository.\n  - **Discarded error evidence:** replacing or swallowing a failure so it cannot be\n    diagnosed.\n  - **Arbitrary limits:** a cap, timeout or retry budget no real constraint requires.\n  - **Explaining-away UI:** copy that justifies the UI not doing what the person asked.\n  - **Category gate without census:** gating on a category without listing everything\n    that falls into it.\n  - **Over-testing:** net test lines above the source lines added; CI counts it.\n  - **Prod-like QA:** a behavior change not exercised on the real system and the\n    production path before merge.\n  - **Performance:** unnecessary, repeated or serialized work, N+1 queries and\n    unbounded reads.\n  - **Token performance:** anything added to the system prompt or per-turn context that\n    does not earn its place.\n- **Run independent Wall of shame reviews in parallel for every PR.** First triage with\n  one fast, cheap model, the latest Haiku: give it the diff and every lens in the current\n  [Wall of shame](./docs/SPEC.md#wall-of-shame), and have it mark each lens relevant or\n  not, keeping any lens it is unsure about. Lenses marked _always reviewed_ in the spec\n  skip triage and always get a reviewer. Then dispatch a separate fresh-context\n  subagent or independent reviewer for each relevant lens. Lenses marked _reviewed on\n  Sonnet_ get a reviewer on the latest Sonnet; the rest use the author's model. Launch\n  reviews asynchronously and in parallel within available capacity, queuing any overflow. Do not wait for\n  reviews before opening or updating the PR, running checks, or continuing other work.\n  Give each reviewer the raw evidence (diff, commands, logs, provider config), never the\n  author's summary of it. Each reviewer reads their lens and examples, examines the diff and affected paths,\n  and returns **accept** or **request changes**, a **score out of 100** (higher is\n  better), and **1\u20132 sentences** explaining their assessment. Cite concrete findings\n  and state the smallest correction needed; explain when a lens has no applicable\n  concerns. Scores are informational, with no aggregate score or numeric merge threshold.\n  Put each reviewer's actual verdict, score, and concise assessment in the **PR\n  description**, labeled by lens and reviewer and tied to the reviewed commit. Update\n  the description as reviews arrive; mark pending reviews honestly and never invent\n  results or substitute the author's self-review. After edits, have independent\n  reviewers reassess affected lenses and explicitly carry forward unaffected results.\n  These reviews run alongside PR work; before merging, every relevant lens must have accepted\n  and all requested changes must be resolved. Only a human maintainer can waive a lens, for\n  one PR: keep the reviewer's actual score, set the verdict to `Waived`, and write the\n  assessment as `Waived by <name>:` followed by the objection that was waived. Never\n  write a waiver the maintainer did not give, and never record one as Accept. The\n  `Wall of shame review` CI check fails until the description's report covers every lens\n  for the PR head: relevant lenses with an Accept or Waived verdict, and the rest as\n  `Not relevant` with the triage model as reviewer and its one-line reason as the\n  assessment. Lenses marked _checked by CI_ are computed by that check from the diff: skip\n  them in triage and review, and give them a row only to record a waiver.\n- **Disclose configuration changes in the PR description.** Name added, removed,\n  or changed settings, flags, modes, and providers, including defaults, precedence,\n  and supported combinations. Explain why; keep this proportional to the change.\n- **Keep humans in the loop on schema and data types.** Humans must see and review\n  changes to tables and persisted/API payload shapes. Surface them in chat and the\n  PR description as you make them: complete affected old and new shapes, including\n  keys, indexes, constraints, enum variants, and JSON fields, with representative\n  before/after rows. Label invented examples. Account for every field kept, moved,\n  transformed, or dropped; explain migration, backfill, rollout, and compatibility\n  effects. Distinguish approved design, implemented code, and live schema. A migration\n  diff alone is not enough. If configuration or schema is unchanged, say so explicitly.\n  Schema changes are new files in `db/migrations/` plus a regenerated `db/schema.sql`; see `db/README.md`.\n- **Verify locally with the affected tests, not the whole suite.** Run the tests covering\n  what you changed plus typecheck and `npm run lint:ci` (exactly CI's Lint job, cached),\n  then push and let CI be the full gate \u2014 CI\n  shards the suite across parallel runners, and reproducing that serially costs several\n  times the wall clock for the same signal. Judge \"affected\" by callers rather than by diff\n  size \u2014 a one-line edit to a helper with fifty importers reaches all fifty; run everything\n  locally when you can't tell what a change reaches.\n- **Test what a user or caller sees, never the source.** Run the code and assert on its\n  output; don't assert on source text, CSS, or prompt wording. A bug fix's test must fail\n  on the old code through the real path and assert the correct behavior, not the inverse\n  of the specific fix. Don't write checks that can't fail \u2014 a fixture compared against\n  itself, a job that always reports success. When a feature is removed, delete its tests.\n  CI enforces the spec's Over-testing limit on test lines per PR; remove or reshape\n  existing tests to stay within it.\n- **Verify non-trivial behavior changes in a live dev instance before opening a PR.**\n  When a change is substantial enough that unit tests alone won't prove it works\n  end-to-end \u2014 new or changed agent behavior, or anything touching the Slack/web\n  surfaces, orchestrator, directory, or cron flows \u2014 boot this worktree with the\n  `/dev-instance` skill and exercise it through a browser against the configured Slack\n  development workspace before opening a PR; a run against the Slack twin does not count.\n  Do this Slack QA in **Firefox**, never the\n  Slack Mac app, and don't ask permission first \u2014 do it on your own; don't wait to be\n  asked. Skip it for trivial refactors, docs, config, or pure-logic changes already\n  covered by tests.\n  Leave review instances running until the PR merges, unless the user asks to stop\n  earlier. After merge, tear down that worktree's instance and verify its processes\n  and lease are gone before removing the worktree. Preserve shared Postgres and\n  persistent data. If the user asks to keep an instance beyond merge, keep its\n  worktree too.\n- **Keep screenshots out of Git and app assets.** Never commit screenshots or create\n  a tracked screenshots directory, including under docs or QA. Capture review images\n  in a temporary directory outside the checkout or an ignored local output directory,\n  and attach them to the PR or host them externally. Do not bundle review screenshots\n  into the app. Only actual product assets, such as icons and instructional media,\n  belong in the app bundle. `.gitignore` ignores image files and CI fails when a tracked\n  file is ignored; a product asset needs its own `!path` line there.\n- **Demo every front-end change in the PR.** Anything an operator or user sees\n  rendered \u2014 admin/web/portal UI, Slack surfaces, emails \u2014 ships with a way for a\n  reviewer to see the result without booting it. Prefer a link to a live demo app\n  (e.g. the built UI served against a small mock API, published internally) so the\n  reviewer can click around the real thing; note in the PR what's mocked. Fall back\n  to screenshots only when a live demo isn't practical (e.g. Slack surfaces, emails),\n  and then show the after state (before/after for changes to something that existed),\n  rendered against realistic data. Attach or externally host these screenshots; never\n  commit them to satisfy this requirement.\n\n## Deployment repositories and source forks\n\nBefore acting, run `git remote -v` and inspect the checkout. `origin` pointing at\n`yc-software/qm` identifies upstream. Another origin alone does not identify a source\nfork: a package deployment has its own `qm.config.jsonc` and pinned `@yc-software/qm`\ndependency, while a source fork carries the QM source tree and upstream ancestry.\n\nPackage deployments customize config, tools, skills, and services without copying core.\nSource forks may modify core freely, including runtime, plugins, CLI, docs, and CI;\ncontributing those changes upstream is optional. Keep private deployment material under\n`deploy/layers/<org>/` in private source forks or in a separate private deployment\nrepository for public source checkouts. Secrets never enter Git. The README section\n\"Customize your instance\" documents both paths and explicit source builds.\n\nCreate private source forks as standalone repositories outside GitHub's fork network.\nSeed only `main` and set the default branch explicitly; never use `git push --mirror`.\nUse `update-qm` to merge source updates without rebasing published history or discarding\nintentional local changes. Land source-sync PRs without squashing or rebasing away their\nupstream ancestry. Package deployments update their dependency instead.\n\nIn downstream repositories, pass `--repo` to every `gh` command so the upstream remote\ncannot redirect an operation. When contributing from private work, use `upstream-pr`\nto prepare a clean branch and scrub outgoing content and history. Never reference an\nupstream issue or PR by number in private repository PRs, issues, comments, or commit\nmessages: GitHub cross-references can disclose their existence and titles upstream.\nName upstream work in plain words instead.\n\n## Database\n\n- `db/schema.sql` is the single generated source of truth for the current Postgres schema\n  (never edit by hand); `db/vector.sql` is the optional pgvector schema.\n- To change the schema or add a data migration, add `db/migrations/NNNN-what-it-does.sql`,\n  run `DATABASE_URL=... npm run db:schema` against Postgres 16 (or set `PG_DUMP` to a\n  Postgres 16 `pg_dump`), and commit both files. CI regenerates `db/schema.sql` and fails on\n  any diff.\n- Never edit a migration once merged; add a new one. A file containing only a single\n  `CREATE INDEX CONCURRENTLY IF NOT EXISTS` runs outside a transaction automatically; use\n  `SET LOCAL lock_timeout` when altering busy tables. See [`db/README.md`](./db/README.md)\n  for full details.\n\n## Durable by default\n\nA recurring mistake: stashing state the system later relies on in process memory. The\ncore runs blue-green and multi-instance \u2014 an in-memory `Map` or ring buffer is\nper-instance and wiped by every deploy. Anything an operator or"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 828,
+      "line_count": 16,
+      "truncated": false,
+      "excerpt": "# Contributing\n\nWe'd like to try something a little different with this repo.\n\nGiven that coding agents write most underlying code now, we'd prefer `feature` PRs in the form of _human-written_\ntext. This can be quite informal \u2014 just run your idea by us in the same way you would a coworker or\nfriend, say, over Slack. If we're aligned on the change, we're happy to burn our tokens\non the underlying implementation.\n\nPlease do not have AI artificially expand what you'd like to do into a formal proposal.\n\nSubmit changes as a PR adding a `.txt` or `.md` file to the [`adrs/`](./adrs/) folder.\n\nFor bugs, just open an issue. We appreciate this a lot, and will credit you as co-author on the commit if we merge a fix.\n\nPS: Report any security vulnerabilities privately \u2014 see [`SECURITY.md`](./SECURITY.md), not a public issue.\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 14350,
+      "line_count": 272,
+      "truncated": true,
+      "excerpt": "<p align=\"center\">\n  <img src=\"docs/images/qm-logo.png\" alt=\"QM\" width=\"120\">\n</p>\n\n<div align=\"center\">\n\n**A multiplayer agent harness for teams. In Slack and on the web.**<br>\nRun it in your own cloud, with your own models and keys.\n\n[![CI](https://img.shields.io/github/actions/workflow/status/yc-software/qm/cicd.yml?branch=main&label=CI&style=flat-square)](https://github.com/yc-software/qm/actions/workflows/cicd.yml)\n[![license](https://img.shields.io/badge/license-MIT-4c1?style=flat-square)](./LICENSE)\n[![node](https://img.shields.io/badge/node-24.15%2B-3178c6?style=flat-square)](./package.json)\n[![npm](https://img.shields.io/npm/v/@yc-software/qm?label=npm&color=000&style=flat-square)](https://www.npmjs.com/package/@yc-software/qm)\n\n[Deploy](#deploy-it-for-your-org) \u00b7 [How it works](#how-it-works) \u00b7 [Security model](#security-and-secrets) \u00b7 [Customize](#customize-your-instance) \u00b7 [Contribute](#contributing) \u00b7 [Documentation](https://labs.ycombinator.com/qm/)\n\n</div>\n\n## Overview\n\nMost agents are designed like personal assistants. You can make one work for a whole\nteam, but it quickly gets complex. QM is designed for teams. Everyone gets\ntheir own isolated workspace, and can also collaborate with the agent in channels, group messages, and projects.\n\nEach person and each room has its own scoped memory, files, keychain view, permissions,\ncrons, web apps, and durable sandbox.\n\nAgents are always on. Each one has its own computer and memory, and keeps working on\nschedules and webhooks while you're away. Hosted always-on agents like ChatGPT Dots and\nGrok Bot run in the vendor's cloud on the vendor's models. QM runs in yours.\n\nIt's built with open source in mind. Pick your own model and switch between models; Pi\nruns models from many providers, so a deployment isn't tied to any single vendor.\n\n## Setup\n\nTell your coding agent of choice `Let's deploy https://github.com/yc-software/qm`. From here, it should follow the deployment guide in this repo.\n\nAn easy way to run QM yourself is with [DigitalOcean](https://marketplace.digitalocean.com/apps/yc-qm), [E2B](https://e2b.dev/docs/agents/qm), [Render](https://render.com/docs/deploy-yc-qm), or [Superserve](https://docs.superserve.ai/integrations/agent-platforms/qm).\n\nIf you'd rather a fully hosted option, you can try [Agent 37](https://www.agent37.com/qm).\n\nIf you're an infra provider interested in offering a hosted version of QM, feel free to reach out.\n\nIf you're at a bigger company and are interested in a hosted version of QM, let us know [here](https://docs.google.com/forms/d/e/1FAIpQLSfEAhWOYgGHSNHHm7Ae5rS0qH72tZgjA32jDvNmhfFMGsTfOg/viewform).\n\n## Features\n\n- **Personal and shared scopes.** People customize the agent to be _theirs_, and still\n  work with it collaboratively in Slack channels and projects.\n- **Slack and web.** The same identity and configuration carries between Slack and the\n  web app.\n- **Admin control.** Set org-level configuration, security and sharing postures. Choose which\n  models are available.\n- **Web apps.** Spin up custom internal apps and publish them to the right people.\n- **Shared skills.** Skills are scope-owned and shareable by grant, with admin-gated\n  promotion to the whole org and skill packs imported from git repositories.\n- **Background work.** Crons, watches, and inbound webhooks work while you're away.\n\n## What you can do with it\n\n- Search internal notes, email, documents, databases, and the web together\n- Build internal apps, publish them to the right people, and keep their data current\n- Learn your writing voice from past sends, then triage your inbox on a schedule \u2014\n  labels and reply drafts included\n- Work in an existing repository: run tests, open PRs, monitor CI, check system logs\n- Track a project in a shared channel and post updates and follow-ups\n\n## Architecture\n\n```mermaid\nflowchart LR\n  DB[(\"Postgres<br/>sessions \u00b7 memory \u00b7 queue\")]\n\n  subgraph CORE[\"Headless core\"]\n    API[\"API \u00b7 identity \u00b7 policy \u00b7 scheduler\"]\n    LOOP[\"Agent loop<br/>(Pi)\"]\n    API <--> LOOP\n  end\n\n  SBX[\"Per-scope sandbox<br/>files \u00b7 tools \u00b7 logged-in services\"]\n\n  DB <--> API\n  LOOP <--> SBX\n```\n\nCore requires Postgres: set `DATABASE_URL`. Tests need one too: `DATABASE_URL=<disposable Postgres> npm test` creates a\nthrowaway database per test file and per test app. To exercise a branch against a real model and real Postgres, run\n`npm run dev-instance:web` for the web UI and settings or `npm run dev-instance:slack` for Slack.\nUse `npm run dev-instance:both` when testing both surfaces together. Bare\n`npm run dev-instance` defaults to web for new instances and preserves the surface\non reload. Switch an existing instance with an explicit surface command.\n\n## How it works\n\nEvery turn runs through a central core, which can use a variety of models\nto generate the response. A Postgres persistence layer holds user data, session history,\nand other durable state. The agent has a small, fixed tool surface; one of those tools is\n`execute`, which runs commands in the scope's own isolated sandbox \u2014 its durable computer,\nwhere installed tools stay installed. Core also serves the public front door: sign-in, the optional built-in\nauth broker, and the web UI, whose browser bundle ships as a static release that `qm ui publish` can update\nwithout restarting core. These modules communicate with core over its HTTP API.\nSee [the core-hosted front door](docs/combined-services.md) for configuration and migration;\nSlack is an optional in-process plugin that core starts\nand supervises through a direct service client.\n\nThe core runs TypeScript directly on Node and uses Fastify for HTTP. The Slack plugin\nuses Bolt; the web UI builds with Vite and renders with Lit.\n\nThe core itself is generic. Everything specific to one team \u2014 org config, custom tools\nand skills, sandbox image, infrastructure \u2014 lives in a **deployment directory** that the\n[`qm` CLI](./cli/README.md) validates and deploys. Every substrate (session store,\nsandbox, memory) sits behind an i"
+    },
+    "package.json": {
+      "path": "package.json",
+      "size_bytes": 6987,
+      "line_count": 166,
+      "truncated": true,
+      "excerpt": "{\n  \"name\": \"qm\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"license\": \"MIT\",\n  \"type\": \"module\",\n  \"description\": \"A multiplayer agent harness for teams. In Slack and on the web.\",\n  \"engines\": {\n    \"node\": \">=24.22.1\",\n    \"npm\": \">=11.10.0\"\n  },\n  \"scripts\": {\n    \"build:connector-sdk\": \"npm ci --prefix deploy/connector-sdk --ignore-scripts --no-audit --no-fund && node deploy/connector-sdk/build.mjs\",\n    \"prestart\": \"npm run build:connector-sdk\",\n    \"predev\": \"npm run build:connector-sdk\",\n    \"preworker\": \"npm run build:connector-sdk\",\n    \"pretest\": \"npm run build:connector-sdk\",\n    \"start\": \"node --env-file-if-exists=.env src/index.ts\",\n    \"dev\": \"SHUTDOWN_DRAIN_MS=2000 node --env-file-if-exists=.env --watch src/index.ts\",\n    \"dev-instance\": \"bash scripts/dev-instance.sh up\",\n    \"dev-instance:web\": \"bash scripts/dev-instance.sh up --surface web\",\n    \"dev-instance:slack\": \"bash scripts/dev-instance.sh up --surface slack\",\n    \"dev-instance:both\": \"bash scripts/dev-instance.sh up --surface both\",\n    \"dev-instance:no-slack\": \"bash scripts/dev-instance.sh up --no-slack\",\n    \"dev-instance:status\": \"bash scripts/dev-instance.sh status\",\n    \"dev-instance:down\": \"bash scripts/dev-instance.sh down\",\n    \"worker\": \"node --env-file-if-exists=.env src/runs/worker-main.ts\",\n    \"test\": \"node scripts/run-pg-tests.mjs test/*.test.ts\",\n    \"test:root:shard\": \"node scripts/run-root-test-shard.mjs\",\n    \"test:e2e\": \"node --test test/e2e/*.test.ts\",\n    \"live-e2e\": \"node test/live-slack/run.ts\",\n    \"gallery:shots\": \"node test/live-slack/screenshots.ts\",\n    \"gallery:shots:login\": \"node test/live-slack/screenshots.ts --login\",\n    \"test:all\": \"node scripts/run-pg-tests.mjs test/*.test.ts test/*/*.test.ts\",\n    \"smoke:pi\": \"node scripts/pi-smoke.ts\",\n    \"smoke:monitor\": \"node scripts/monitor-smoke.ts\",\n    \"smoke:git-cli\": \"node scripts/git-cli-smoke.ts\",\n    \"smoke:google-oauth\": \"node scripts/google-oauth-smoke.ts\",\n    \"smoke:service-cred\": \"node scripts/service-credential-livetest.ts\",\n    \"db:schema\": \"node scripts/db-schema.ts\",\n    \"smoke:aws-sandbox\": \"node scripts/aws-sandbox-smoke.ts\",\n    \"smoke:local-sandbox\": \"node scripts/local-sandbox-smoke.ts\",\n    \"smoke:managed-agents-sandbox\": \"node --env-file-if-exists=.env scripts/managed-agents-sandbox-smoke.ts\",\n    \"smoke:managed-agents-turn\": \"node --env-file-if-exists=.env scripts/managed-agents-turn-smoke.ts\",\n    \"build:modal-image\": \"node scripts/modal-build-image.ts\",\n    \"build:e2b-template\": \"node scripts/e2b-build-template.ts\",\n    \"build:aws-image\": \"node scripts/aws-build-sandbox-image.ts\",\n    \"sandbox:local:build\": \"bash scripts/local-sandbox-build.sh\",\n    \"sandbox:porter:build\": \"docker build --platform linux/amd64 -t \\\"${PORTER_SANDBOX_IMAGE:?Set PORTER_SANDBOX_IMAGE to the registry tag to publish}\\\" porter && docker push \\\"$PORTER_SANDBOX_IMAGE\\\"\",\n    \"deploy:porter-runner-image\": \"docker build --platform linux/amd64 -t \\\"${PORTER_DEPLOY_RUNNER_IMAGE:?Set PORTER_DEPLOY_RUNNER_IMAGE to the registry tag to publish}\\\" -f deploy/porter-runner/Dockerfile . && docker push \\\"$PORTER_DEPLOY_RUNNER_IMAGE\\\"\",\n    \"livetest\": \"node scripts/api-livetest.ts\",\n    \"bench:compaction\": \"node --env-file-if-exists=.env scripts/compaction-bench.ts\",\n    \"bench:memory\": \"node --env-file-if-exists=.env scripts/memory-bench.ts\",\n    \"prepare\": \"node .husky/install.mjs\",\n    \"typecheck\": \"tsrs --noEmit\",\n    \"typecheck:contract\": \"tsrs -p tsconfig.contract.json\",\n    \"format\": \"prettier --write --ignore-unknown .\",\n    \"format:check\": \"prettier --check --ignore-unknown .\",\n    \"lint\": \"eslint .\",\n    \"lint:ox\": \"oxlint --deny-warnings src plugins scripts cli test\",\n    \"dev-instance:doctor\": \"bash scripts/dev-instance.sh doctor\",\n    \"lint:knip\": \"knip\",\n    \"lint:tenancy\": \"node scripts/tenant-ratchet.ts\",\n    \"lint:ci\": \"node scripts/ci-lint.ts\",\n    \"audit:prod\": \"node scripts/audit-prod.ts\"\n  },\n  \"lint-staged\": {\n    \"*\": \"prettier --write --ignore-unknown\"\n  },\n  \"dependencies\": {\n    \"@anthropic-ai/tokenizer\": \"^0.0.4\",\n    \"@aws-crypto/sha256-js\": \"^5.2.0\",\n    \"@aws-sdk/client-ecs\": \"3.1096.0\",\n    \"@aws-sdk/client-s3\": \"^3.1061.0\",\n    \"@aws-sdk/client-secrets-manager\": \"^3.1089.0\",\n    \"@aws-sdk/client-sts\": \"^3.1075.0\",\n    \"@aws-sdk/credential-provider-node\": \"^3.972.70\",\n    \"@aws-sdk/s3-request-presigner\": \"^3.1061.0\",\n    \"@earendil-works/pi-ai\": \"https://github.com/yc-software/qm/releases/download/vendored-pi-ai-0.82.0-qm.5/earendil-works-pi-ai-0.82.0-qm.5.tgz\",\n    \"@earendil-works/pi-coding-agent\": \"https://github.com/yc-software/qm/releases/download/vendored-pi-coding-agent-0.82.0-security.6/earendil-works-pi-coding-agent-0.82.0-qm-security.6.tgz\",\n    \"@fly/sprites\": \"0.2.3\",\n    \"@grpc/grpc-js\": \"^1.14.5\",\n    \"@grpc/proto-loader\": \"^0.8.1\",\n    \"@modelcontextprotocol/sdk\": \"1.32.1\",\n    \"@renderinc/sdk\": \"1.13.0\",\n    \"@sentry/node\": \"10.75.0\",\n    \"@slack/bolt\": \"^4.7.3\",\n    \"@slack/socket-mode\": \"^2.0.7\",\n    \"@slack/web-api\": \"^7.19.0\",\n    \"@smithy/signature-v4\": \"^5.6.6\",\n    \"@superserve/sdk\": \"^0.8.3\",\n    \"apns2\": \"14.0.0\",\n    \"croner\": \"^10.0.1\",\n    \"cronstrue\": \"3.29.0\",\n    \"dataloader\": \"^2.2.3\",\n    \"e2b\": \"^2.51.0\",\n    \"emoji-datasource\": \"^16.0.0\",\n    \"fastify\": \"^5.12.5\",\n    \"jose\": \"^6.2.3\",\n    \"lru-cache\": \"^11.5.2\",\n    \"marked\": \"^18.1.2\",\n    \"modal\": \"^0.10.1\",\n    \"nodemailer\": \"^10.2.1\",\n    \"officeparser\": \"^8.0.0\",\n    \"pg\": \"8.23.1\",\n    \"pg-boss\": \"^12.26.1\",\n    \"pg-connection-string\": \"2.14.0\",\n    \"porter-sandbox\": \"^0.1.41\",\n    \"range-parser\": \"^1.3.0\",\n    \"socks-proxy-agent\": \"10.1.0\",\n    \"standardwebhooks\": \"1.1.1\",\n    \"tar-stream\": \"^3.2.0\",\n    \"tree-sitter-bash\": \"^0.25.1\",\n    \"typebox\": \"^1.1.38\",\n    \"undici\": \"8.12.3\",\n    \"web-tree-sitter\": \"^0.27.0\",\n    \"ws\": \"^8.23.0\",\n    \"yaml\": \"^2.9.0\",\n    \"zod\": \"4.6.7\"\n  },\n  \"overrides\": {\n    \"@hono/node-server\": \"2.1.6\",\n    \"hono\": \"4.13.18\",\n    \"@fastify/ajv-compiler\": {\n      \"fast-uri\": \"3.1.9\"\n    },\n    \"ajv\""
+    },
+    ".oxlintrc.json": {
+      "path": ".oxlintrc.json",
+      "size_bytes": 3235,
+      "line_count": 87,
+      "truncated": false,
+      "excerpt": "{\n  \"$schema\": \"./node_modules/oxlint/configuration_schema.json\",\n  \"ignorePatterns\": [\"**/node_modules\", \"**/dist\", \"**/dist-web\", \"plugins/web-ui/public\"],\n  \"categories\": {\n    \"correctness\": \"warn\",\n    \"suspicious\": \"warn\",\n    \"perf\": \"warn\",\n    \"pedantic\": \"warn\"\n  },\n  \"rules\": {\n    \"no-control-regex\": \"off\",\n    \"unicorn/no-useless-fallback-in-spread\": \"warn\",\n    \"unicorn/no-useless-spread\": \"warn\",\n    \"unicorn/no-new-array\": \"warn\",\n    \"unicorn/prefer-string-starts-ends-with\": \"warn\",\n    \"unicorn/no-invalid-fetch-options\": \"warn\",\n    \"accessor-pairs\": \"off\",\n    \"eqeqeq\": \"off\",\n    \"max-classes-per-file\": \"off\",\n    \"max-depth\": \"off\",\n    \"max-lines\": \"off\",\n    \"max-lines-per-function\": \"off\",\n    \"no-await-in-loop\": \"off\",\n    \"no-else-return\": \"off\",\n    \"no-inner-declarations\": \"off\",\n    \"no-loop-func\": \"off\",\n    \"no-negated-condition\": \"off\",\n    \"no-new\": \"off\",\n    \"no-promise-executor-return\": \"off\",\n    \"no-shadow\": \"off\",\n    \"no-throw-literal\": \"off\",\n    \"no-underscore-dangle\": \"off\",\n    \"no-unmodified-loop-condition\": \"off\",\n    \"no-unneeded-ternary\": \"off\",\n    \"no-useless-concat\": \"off\",\n    \"no-useless-return\": \"off\",\n    \"oxc/branches-sharing-code\": \"off\",\n    \"oxc/no-accumulating-spread\": \"off\",\n    \"oxc/no-map-spread\": \"off\",\n    \"preserve-caught-error\": \"off\",\n    \"require-await\": \"off\",\n    \"require-unicode-regexp\": \"off\",\n    \"sort-vars\": \"off\",\n    \"symbol-description\": \"off\",\n    \"typescript/ban-types\": \"off\",\n    \"typescript/no-extraneous-class\": \"off\",\n    \"unicorn/consistent-assert\": \"off\",\n    \"unicorn/consistent-function-scoping\": \"off\",\n    \"unicorn/escape-case\": \"off\",\n    \"unicorn/explicit-length-check\": \"off\",\n    \"unicorn/new-for-builtins\": \"off\",\n    \"unicorn/no-array-callback-reference\": \"off\",\n    \"unicorn/no-array-fill-with-reference-type\": \"off\",\n    \"unicorn/no-array-reverse\": \"off\",\n    \"unicorn/no-array-sort\": \"off\",\n    \"unicorn/no-hex-escape\": \"off\",\n    \"unicorn/no-immediate-mutation\": \"off\",\n    \"unicorn/no-lonely-if\": \"off\",\n    \"unicorn/no-negated-condition\": \"off\",\n    \"unicorn/no-object-as-default-parameter\": \"off\",\n    \"unicorn/no-static-only-class\": \"off\",\n    \"unicorn/no-unreadable-iife\": \"off\",\n    \"unicorn/no-useless-promise-resolve-reject\": \"off\",\n    \"unicorn/no-useless-undefined\": \"off\",\n    \"unicorn/prefer-add-event-listener\": \"off\",\n    \"unicorn/prefer-array-find\": \"off\",\n    \"unicorn/prefer-array-flat-map\": \"off\",\n    \"unicorn/prefer-array-some\": \"off\",\n    \"unicorn/prefer-at\": \"off\",\n    \"unicorn/prefer-code-point\": \"off\",\n    \"unicorn/prefer-dom-node-append\": \"off\",\n    \"unicorn/prefer-dom-node-dataset\": \"off\",\n    \"unicorn/prefer-event-target\": \"off\",\n    \"unicorn/prefer-import-meta-properties\": \"off\",\n    \"unicorn/prefer-math-min-max\": \"off\",\n    \"unicorn/prefer-math-trunc\": \"off\",\n    \"unicorn/prefer-native-coercion-functions\": \"off\",\n    \"unicorn/prefer-number-coercion\": \"off\",\n    \"unicorn/prefer-query-selector\": \"off\",\n    \"unicorn/prefer-set-has\": \"off\",\n    \"unicorn/prefer-single-call\": \"off\",\n    \"unicorn/prefer-string-replace-all\": \"off\",\n    \"unicorn/prefer-top-level-await\": \"off\",\n    \"unicorn/prefer-type-error\": \"off\",\n    \"unicorn/require-post-message-target-origin\": \"off\"\n  }\n}\n"
+    },
+    "knip.json": {
+      "path": "knip.json",
+      "size_bytes": 2731,
+      "line_count": 95,
+      "truncated": false,
+      "excerpt": "{\n  \"$schema\": \"https://unpkg.com/knip@6/schema.json\",\n  \"treatConfigHintsAsErrors\": true,\n  \"ignoreBinaries\": [\"tail\", \"cloudflared\", \"litestream\", \"sandbox-exec\"],\n  \"ignoreIssues\": {\n    \"scripts/migrate-principals-to-email.d.mts\": [\"files\"],\n    \"src/slack/lib.ts\": [\"exports\", \"types\"]\n  },\n  \"workspaces\": {\n    \".\": {\n      \"entry\": [\n        \"deploy/render-runner/start.mjs\",\n        \"src/migrate-main.ts\",\n        \"src/render/start.ts\",\n        \"src/sandbox/local-sandbox.ts\",\n        \"scripts/aws-deploy-smoke.ts\",\n        \"scripts/db.ts\",\n        \"scripts/aws-litestream-smoke.ts\",\n        \"scripts/e2b-live-smoke.mjs\",\n        \"scripts/seed-upgrade-rows.mjs\",\n        \"scripts/modal-live-smoke.mjs\",\n        \"scripts/dev/cli.ts\",\n        \"scripts/dev/supervisor/main.ts\",\n        \"scripts/dev/test-helpers/fake-child.mjs\",\n        \"scripts/dev/twin-instance.ts\",\n        \"scripts/dev/twin-multiws-check.ts\",\n        \"scripts/dev/twin-pump.ts\",\n        \"scripts/backfill-memory-sensitivity.ts\",\n        \"scripts/migrate-principals-to-email.mjs\",\n        \"scripts/mine-slack-scenarios.ts\",\n        \"scripts/skills-materialize-smoke.ts\",\n        \"scripts/slack-user-token.ts\",\n        \"scripts/tenant.ts\",\n        \"superserve/templates/qm-agent.ts\",\n        \"superserve/templates/verify-qm-agent.ts\",\n        \"apps-seed/*/server.mjs\",\n        \"apps-seed/*/public/app.js\"\n      ],\n      \"ignoreDependencies\": [\"yaml\"]\n    },\n    \"desktop\": {\n      \"entry\": [\n        \"preload.cjs\",\n        \"setup.js\",\n        \"cursor.js\",\n        \"test/**/*.test.mjs\",\n        \"runtime.js\",\n        \"runtime-preload.cjs\",\n        \"recorder.js\",\n        \"recorder-preload.cjs\",\n        \"pill.js\",\n        \"pill-preload.cjs\",\n        \"permissions-preload.cjs\",\n        \"test/**/*.electron.mjs\"\n      ]\n    },\n    \"cli\": {\n      \"entry\": [\"bin/qm.ts\", \"src/contract.ts\"]\n    },\n    \"plugins/*\": {},\n    \"plugins/portal\": {\n      \"ignoreDependencies\": [\"nodemailer\"]\n    },\n    \"plugins/web-ui\": {\n      \"entry\": [\n        \"src/shared-session.ts\",\n        \"src/shell.ts\",\n        \"src/sessions.ts\",\n        \"src/lazy-katex.ts\",\n        \"src/lazy-hljs.ts\",\n        \"src/hljs-lang-stub.ts\",\n        \"test/**/*.test.ts\",\n        \"src/inbox.ts\",\n        \"src/context-model.ts\",\n        \"src/assistant-sidebar.ts\"\n      ],\n      \"ignoreDependencies\": [\n        \"katex-real\",\n        \"hljs-real\",\n        \"hljs-real-javascript\",\n        \"hljs-real-typescript\",\n        \"hljs-real-python\",\n        \"hljs-real-xml\",\n        \"hljs-real-css\",\n        \"hljs-real-json\",\n        \"hljs-real-bash\",\n        \"hljs-real-sql\",\n        \"hljs-real-markdown\"\n      ]\n    },\n    \"deploy/connector-sdk\": {\n      \"ignoreDependencies\": [\"@composio/core\"]\n    }\n  }\n}\n"
+    }
+  },
+  "workflow_samples": {
+    "cicd.yml": {
+      "path": ".github/workflows/cicd.yml",
+      "size_bytes": 24903,
+      "line_count": 585,
+      "truncated": true,
+      "excerpt": "name: CI/CD\n\non:\n  push:\n    branches: [main]\n  pull_request:\n  merge_group:\n  workflow_dispatch:\n  workflow_call:\n    inputs:\n      full:\n        type: boolean\n        default: false\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: cicd-${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}\n\njobs:\n  reuse:\n    name: Resolve exact tested tree\n    timeout-minutes: 3\n    continue-on-error: true\n    if: github.event_name == 'merge_group' || (github.event_name == 'push' && !inputs.full)\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      actions: read\n      pull-requests: read\n    outputs:\n      reusable: ${{ steps.proof.outcome == 'success' && steps.proof.outputs.reusable == 'true' }}\n    steps:\n      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444\n        with:\n          node-version-file: .node-version\n      - name: Verify the exact tested tree\n        id: proof\n        env:\n          GITHUB_TOKEN: ${{ github.token }}\n        run: node scripts/reuse-ci.ts\n\n  select:\n    name: Select tests\n    timeout-minutes: 3\n    runs-on: ubuntu-latest\n    outputs:\n      core-tests: ${{ steps.select.outputs.core-tests }}\n      shards: ${{ steps.select.outputs.shards }}\n      shard-count: ${{ steps.select.outputs.shard-count }}\n      render-runner: ${{ steps.select.outputs.render-runner }}\n      web-ui: ${{ steps.select.outputs.web-ui }}\n      cli: ${{ steps.select.outputs.cli }}\n      core-image: ${{ steps.select.outputs.core-image }}\n    steps:\n      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n        with:\n          fetch-depth: 2\n          persist-credentials: false\n      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444\n        with:\n          node-version-file: .node-version\n      - name: Install the TypeScript parser alone\n        run: |\n          version=$(node -p 'require(\"./package-lock.json\").packages[\"node_modules/typescript\"].version')\n          npm install --prefix \"$RUNNER_TEMP/parser\" --no-audit --no-fund --ignore-scripts \"typescript@$version\"\n          mkdir -p node_modules\n          ln -s \"$RUNNER_TEMP/parser/node_modules/typescript\" node_modules/typescript\n      - name: Select the tests this change can reach\n        id: select\n        env:\n          CI_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.merge_group.base_sha }}\n        run: |\n          if [ -n \"$CI_BASE\" ] && ! git cat-file -e \"$CI_BASE^{commit}\"; then\n            git fetch --no-tags --depth=1 origin \"$CI_BASE\" || true\n          fi\n          node --disable-warning=ExperimentalWarning scripts/select-ci.ts\n\n  core-typecheck:\n    name: Core typecheck\n    timeout-minutes: 3\n    needs: reuse\n    if: always() && !cancelled()\n    runs-on: ubuntu-latest\n    steps:\n      - name: Reuse the exact tested tree\n        if: needs.reuse.outputs.reusable == 'true'\n        run: echo \"Full checks already passed for this exact tree; see Resolve exact tested tree.\"\n      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd\n        if: needs.reuse.outputs.reusable != 'true'\n      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444\n        if: needs.reuse.outputs.reusable != 'true'\n        with:\n          node-version-file: .node-version\n          cache: npm\n          cache-dependency-path: package-lock.json\n      - name: Install and typecheck\n        if: needs.reuse.outputs.reusable != 'true'\n        run: |\n          npm ci\n          npm run typecheck\n      - name: Desktop sign-in tests\n        if: needs.reuse.outputs.reusable != 'true'\n        run: |\n          npm ci --prefix desktop --ignore-scripts\n          npm test --prefix desktop\n\n  core-tests:\n    name: Core tests (${{ matrix.shard }}/${{ needs.select.outputs.shard-count }})\n    timeout-minutes: 25\n    needs: [reuse, select]\n    if: always() && !cancelled() && needs.select.result == 'success' && needs.select.outputs.shard-count != '0'\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        shard: ${{ fromJSON(needs.select.outputs.shards) }}\n    services:\n      postgres:\n        image: pgvector/pgvector:0.8.1-pg16\n        env:\n          POSTGRES_PASSWORD: postgres\n          POSTGRES_DB: qm\n        ports:\n          - 5432:5432\n        options: >"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-07T04:59:58Z",
+      "oldest": "2026-12-04T21:41:45Z"
+    },
+    "conventional_pct": 0.0,
+    "fix_revert_pct": 0.0,
+    "ai_coauthor_pct": 0.0,
+    "top_recent_authors": [
+      [
+        "ReganBell",
+        26
+      ],
+      [
+        "garrytan",
+        8
+      ],
+      [
+        "evebouf",
+        6
+      ],
+      [
+        "farzaank",
+        4
+      ],
+      [
+        "16francej",
+        3
+      ],
+      [
+        "shosti",
+        2
+      ],
+      [
+        "mthurman",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "e2d09486",
+        "date": "2026-12-07T04:59:58Z",
+        "author": "evebouf",
+        "subject": "Precompute To-dos, list more of them, and retitle the app (#4399)",
+        "ai_signal": false
+      },
+      {
+        "sha": "4f7bf2b2",
+        "date": "2026-12-07T04:02:01Z",
+        "author": "16francej",
+        "subject": "YL-539: Persona apps answer follow-ups in threads they hold (#4397)",
+        "ai_signal": false
+      },
+      {
+        "sha": "75b759db",
+        "date": "2026-12-07T03:58:10Z",
+        "author": "evebouf",
+        "subject": "Leave 2px between a chat bubble and its action toolbar (#4402)",
+        "ai_signal": false
+      },
+      {
+        "sha": "d9f550b5",
+        "date": "2026-12-07T01:53:48Z",
+        "author": "evebouf",
+        "subject": "Reorder pinned sidebar apps by dragging (#4398)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ad4caa6b",
+        "date": "2026-12-06T22:04:53Z",
+        "author": "16francej",
+        "subject": "Personas speak as themselves and can find what they hold (#4395)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ffa18715",
+        "date": "2026-12-06T07:35:43Z",
+        "author": "evebouf",
+        "subject": "Replace the sidebar Inbox row with a seeded To-dos app (#4389)",
+        "ai_signal": false
+      },
+      {
+        "sha": "e722b418",
+        "date": "2026-12-06T03:01:08Z",
+        "author": "ReganBell",
+        "subject": "Share a web chat by adding people to it (#4221)",
+        "ai_signal": false
+      },
+      {
+        "sha": "8b0322b9",
+        "date": "2026-12-06T02:57:25Z",
+        "author": "ReganBell",
+        "subject": "iOS dictation: keep recording in the background, smoother waveform, instant start, hold to send; paste photos (#4358)",
+        "ai_signal": false
+      },
+      {
+        "sha": "7c9e7888",
+        "date": "2026-12-06T00:40:47Z",
+        "author": "ReganBell",
+        "subject": "Let side chats edit the reply they were opened on, as a seq-targeted message edit (#4385)",
+        "ai_signal": false
+      },
+      {
+        "sha": "6f0905f8",
+        "date": "2026-12-06T00:35:46Z",
+        "author": "evebouf",
+        "subject": "Keep at least 2px between dropdown options (#4387)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ba4204d6",
+        "date": "2026-12-06T00:22:31Z",
+        "author": "ReganBell",
+        "subject": "Resolve a Slack post threaded under a reply to that reply's thread root (#4367)",
+        "ai_signal": false
+      },
+      {
+        "sha": "8d641ed3",
+        "date": "2026-12-06T00:22:30Z",
+        "author": "ReganBell",
+        "subject": "Redesign the sidebar session list and \u2318K search (#4363)",
+        "ai_signal": false
+      },
+      {
+        "sha": "a334c69f",
+        "date": "2026-12-05T23:20:52Z",
+        "author": "ReganBell",
+        "subject": "Pin cross-spawn to 7.1.1 and drop its audit exceptions (#4384)",
+        "ai_signal": false
+      },
+      {
+        "sha": "058d0762",
+        "date": "2026-12-05T23:05:35Z",
+        "author": "ReganBell",
+        "subject": "Keep resumed web turns folding progress notes from earlier attempts (#4381)",
+        "ai_signal": false
+      },
+      {
+        "sha": "601c3866",
+        "date": "2026-12-05T22:22:53Z",
+        "author": "ReganBell",
+        "subject": "Stop the inbox pass hammering Slack and fix same-day discovery (#4371)",
+        "ai_signal": false
+      },
+      {
+        "sha": "755e8d64",
+        "date": "2026-12-05T22:17:45Z",
+        "author": "ReganBell",
+        "subject": "Name the absolute path when a parked tool output is copied onto the computer (#4372)",
+        "ai_signal": false
+      },
+      {
+        "sha": "fa420f6f",
+        "date": "2026-12-05T22:09:28Z",
+        "author": "ReganBell",
+        "subject": "Say which app and which Mac sent every web message (#4366)",
+        "ai_signal": false
+      },
+      {
+        "sha": "dcbc3c56",
+        "date": "2026-12-05T21:50:22Z",
+        "author": "ReganBell",
+        "subject": "Redesign the Files page as a contact sheet with one file viewer (#4360)",
+        "ai_signal": false
+      },
+      {
+        "sha": "4f16ffdc",
+        "date": "2026-12-05T21:29:36Z",
+        "author": "ReganBell",
+        "subject": "Rebuild the Skills page: places index and document view (#4359)",
+        "ai_signal": false
+      },
+      {
+        "sha": "1d648049",
+        "date": "2026-12-05T21:28:02Z",
+        "author": "ReganBell",
+        "subject": "Redesign AI access as one list of sources (#4362)",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "ReganBell",
+      "contributions": 1703
+    },
+    {
+      "login": "16francej",
+      "contributions": 593
+    },
+    {
+      "login": "garrytan",
+      "contributions": 199
+    },
+    {
+      "login": "evebouf",
+      "contributions": 80
+    },
+    {
+      "login": "time-attack",
+      "contributions": 32
+    },
+    {
+      "login": "farzaank",
+      "contributions": 16
+    },
+    {
+      "login": "anurag",
+      "contributions": 14
+    },
+    {
+      "login": "ebakan",
+      "contributions": 10
+    },
+    {
+      "login": "pcapriolo-yc",
+      "contributions": 8
+    },
+    {
+      "login": "dependabot[bot]",
+      "contributions": 7
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "desktop-v0.1.13",
+      "published_at": "2026-12-05T22:45:42Z",
+      "name": "QM desktop 0.1.13"
+    },
+    {
+      "tag": "desktop-v0.1.12",
+      "published_at": "2026-12-04T07:14:14Z",
+      "name": "QM desktop 0.1.12"
+    },
+    {
+      "tag": "desktop-v0.1.11",
+      "published_at": "2026-12-03T20:59:40Z",
+      "name": "QM desktop 0.1.11"
+    },
+    {
+      "tag": "desktop-v0.1.9",
+      "published_at": "2026-12-02T02:21:54Z",
+      "name": "QM desktop 0.1.9"
+    },
+    {
+      "tag": "desktop-v0.1.10",
+      "published_at": "2026-12-02T03:57:57Z",
+      "name": "QM desktop 0.1.10"
+    }
+  ]
+}
