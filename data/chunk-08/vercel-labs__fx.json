@@ -1,0 +1,362 @@
+{
+  "repo": "vercel-labs/fx",
+  "meta": {
+    "description": "Unix like coding agent",
+    "homepage": "https://fx.sh",
+    "license": "Apache-2.0",
+    "stars": 4332,
+    "forks": 506,
+    "open_issues": 589,
+    "archived": false,
+    "created_at": "2026-08-11T08:57:04Z",
+    "pushed_at": "2026-12-14T07:37:29Z",
+    "default_branch": "main",
+    "topics": []
+  },
+  "languages": {
+    "Zig": 65918244,
+    "TypeScript": 19415118,
+    "Python": 4648996,
+    "TLA": 3691178,
+    "JavaScript": 2773612,
+    "Shell": 405575,
+    "Mermaid": 62468,
+    "HTML": 32341,
+    "C": 20241
+  },
+  "structure": {
+    "root": [
+      ".fx/",
+      ".github/",
+      ".gitignore",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "RULES.md",
+      "THIRD_PARTY_NOTICES.md",
+      "benchmarks/",
+      "build.zig",
+      "build.zig.zon",
+      "build_cold_blobs.zig",
+      "build_test_env.zig",
+      "examples/",
+      "scripts/",
+      "sdk/",
+      "src/",
+      "tests/"
+    ],
+    "workflows": [
+      "bench.yml",
+      "binary-size.yml",
+      "cdn-backfill.yml",
+      "ci.yml",
+      "dev-build.yml",
+      "dev-release.yml",
+      "examples.yml",
+      "fuzz-debug-search.yml",
+      "fuzz.yml",
+      "macos-e2e.yml",
+      "macos-label.yml",
+      "macos-zig-cache.yml",
+      "macos.yml",
+      "pgso-bisect-round.yml",
+      "pgso-bisect.yml",
+      "pgso-linux-arm64.yml",
+      "pgso-linux-x86_64.yml",
+      "pgso-macos-arm64.yml",
+      "pgso-stale-linux-arm64.yml",
+      "pgso-stale-macos-arm64.yml",
+      "publish-libfx.yml",
+      "release-dry-run.yml",
+      "release.yml",
+      "sign-macos-arm64-from-run.yml",
+      "tla-configured-provider.yml",
+      "tla-mcp-call.yml",
+      "tla-mods.yml",
+      "tsan.yml",
+      "zig-cache-prune.yml"
+    ],
+    "docs": [],
+    "docs_count": 0,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 78408,
+      "line_count": 613,
+      "truncated": true,
+      "excerpt": "# AGENTS.md\n\nInstructions for AI coding agents working with this codebase.\n\n## Rules\n\nRead `RULES.md` before any change, and cite its IDs. It wins over this file. Do not edit it unless @fazxes asks.\n\nBuild and think from first principles. See R6.6.\n\nFor agent work on fx, install the fx development skills from [fazxes/fxstack](https://github.com/fazxes/fxstack): copy its skill and tool folders into your agent's skills folder (for fx, `~/.fx/skills/`), and start each task with the `factory` skill.\n\n## Declaring Work Ready\n\nDo not say the work is \"ready\", \"done\", \"good to go\", \"complete\", or similar until you have personally run the binary and exercised the change on its happy path. A passing test suite is necessary, not sufficient \u2014 tests in this repo do not always construct the full runtime, attach a TTY, or spawn background threads, so they will not catch startup crashes, render regressions, or thread-lifetime bugs.\n\nBefore reporting the work as ready:\n\n1. Build succeeds.\n2. Focused tests for the changed path pass locally.\n3. **CI** passes for the exact current commit, including the **macOS arm64** check. See **CI on Pull Requests**.\n4. Run the built binary locally and drive at least one real interaction that exercises the change end to end.\n5. Confirm the process did not abort, stderr is clean, and the behavior matches what you are about to tell the user.\n\nIf you cannot run the binary in your environment, say so explicitly and ask the user to verify. Do not silently skip this step and declare the work ready. \"The tests pass\" is not a substitute for running the app.\n\n### Always use the built binary in this repo\n\nWhen running fx for verification, **always use the freshly-built binary at** **`./zig-out/bin/fx`** from this checkout. Never run `fx` from `PATH`, never rely on the installed copy at `~/.local/bin/fx`, and never assume an installed copy reflects your change.\n\n* The user may have an older `fx` on their PATH (e.g. installed via `fx upgrade` or the install script). Running that one will not exercise your edits.\n\n* When a user reports \"still not working\" after you believe you fixed something, do not assume they are running the wrong binary. Assume your fix is incomplete and investigate further. If you genuinely suspect a PATH mismatch, ask \u2014 do not silently copy binaries onto their `PATH`.\n\n* In any shell invocation \u2014 tmux, direct run, scripts \u2014 reference fx as `/Users/<you>/path/to/repo/zig-out/bin/fx` (absolute) or `./zig-out/bin/fx` (when cwd is the repo root). Bare `fx` is always wrong for dev verification.\n\n## Language and Toolchain\n\nThis project is written in **Zig 0.17+**. There is no Node.js runtime, no `package.json` at the root, and no JavaScript build step for the main binary.\n\nBuild and test commands:\n\n```bash\nzig build              # build the binary\nzig build test         # run all unit tests\nzig build run          # build and run\nzig fmt src/           # format all source files\nzig fmt --check src/   # the formatting check CI runs\n```\n\nThe test suites under `tests/` use Bun but are separate from the Zig codebase. `tests/tla/` holds the TLA+ models. See **Testing** and **TLA+ Models** below.\n\n## Code Style\n\n* Format all Zig source with `zig fmt src/` before committing.\n\n* Do not use emojis in code, output, or documentation. Unicode symbols (e.g. checkmark, arrow) are acceptable.\n\n* In documentation, never use double hyphens (`--`) as a dash. Use an emdash (\u2014) sparingly, or rewrite to avoid dashes.\n\n* Use the `technical-writer` skill (`.fx/skills/technical-writer/SKILL.md`) when you write or edit prose, including documentation, commit messages, PR titles and descriptions, and issues. Where the skill and this section differ, such as on em dashes, this section takes precedence.\n\n* CLI flags use kebab-case (e.g. `--no-save`, `--json`). Never use camelCase for flags.\n\n* Follow Zig naming: `camelCase` for functions, `snake_case` for variables, fields, and file names, and `PascalCase` for types.\n\n* Keep `pub` surface area minimal. Only mark declarations `pub` when they are used outside the file.\n\n* Never commit personal home-directory paths, real team IDs, internal team slugs, or personal project slugs. `scripts/check-public-surface.sh` rejects them in CI. Use `/Users/example/` in fixtures.\n\n## Architecture\n\nKey rules:\n\n* `src/main.zig` is the composition root. Do not add leaf feature logic here.\n\n* `src/core/` owns contracts, runtimes, config, sessions, permissions, MCP, skills.\n\n* `src/core/compactor/` owns context compaction. Outside code imports only its front door, `compactor.zig`, and the compactor imports only shared basics and model configuration; its caller hands in the model caller, the record store, and the session's projection of saved turns into chat messages. `scripts/check-compactor-boundary.sh` enforces this in CI.\n\n* `src/core/indexer/` is the native workspace indexer. It reads git's ignore rules, repository layout, and git config as data and never starts a process, so a repository's configuration cannot make it run a program. Outside code imports only its front door, `indexer.zig`, and the indexer imports only the standard library, its own files, `io.zig`, and `debug_trace.zig`. `@`-completion, `glob_files`, and `grep_files` list files only through it and never start a process. `scripts/check-indexer-boundary.sh` enforces this in CI.\n\n* `src/core/recovery/` decides how one model request recovers: when to retry, how long to wait, when to try another way, what the status line says, and what to save so the request survives a closed window or a crash. fx reports events to `step` and carries out the plan it returns. The module performs no I/O, reads no clock, and never allocates. Outside code imports only its front door, `recovery.zig`, and the module imports only the standard library. `tests/tla/recovery/Recovery.tla` models it, and `scripts/check-recovery-boundary.sh` enforces the boundary in CI.\n\n* `src/core/quiesce/` decides when a running turn stops for its host: only at the save right before a model request, after the prompt's first request, and never in a compaction or a paused retry. The libfx journal asks it at its host's deadline, and the agent loop asks it when the TUI restarts for an upgrade (Ctrl+G). Like `src/core/recovery/`, it performs no I/O, reads no clock, never allocates, and imports only the standard library. `tests/tla/recovery/Resume.tla` models the restart.\n\n* `src/core/continuation/` decides how a turn that fx stopped goes on: how each tool call it left running is answered (its recorded result, or a note that it may have partly run) and whether the model reads the notice that the session was interrupted, once per turn. The CLI's session replay and resume and the libfx journal all call it. Like `src/core/recovery/`, it performs no I/O, reads no clock, never allocates, and imports only the standard library. `scripts/check-continuation-boundary.sh` enforces the boundary in CI.\n\n* `src/core/child_env/` owns the variables fx gives a program that its agent starts: every name, such as `AI_AGENT`, and the value each program gets. Captured and direct commands, interactive terminals, and hook processes all take the list from it, and none writes such a name itself. Each passes `Tell`, from the `child_cooperation` experiment: while `experimental.child_cooperation` is off, a program gets no `FX_SESSION_ID`, `FX_AGENT`, `FX_PARENT_SESSION_ID`, or `FX_BIN`, not even an inherited one, and `fx session current` is not a command. It also owns the `fx mcp call` bridge's two names: every program loses the ones it would inherit, and only a command that the bridge registered gets them, from the bridge. Outside code imports only its front door, `child_env.zig`, and the module imports only the standard library. `scripts/check-child-env-boundary.sh` enforces this in CI.\n\n* `src/core/agents/` owns `Agent`, one conversation's own state: its session, worker, stream, prompts, submission, title, totals, attachments, diffs, and undo stack. `App.main_agent` holds the main conversation's. Outside code imports only its front door, `agents.zig`, and the folder never imports `src/ui/`, the terminal runtime, or `main.zig`, nor a file that imports `src/ui/` or `main.zig` itself, because the app that shows an agent owns the screen. Generic helpers probe these fields with `agents.hasAgentField`, not `@hasField`, and test apps nest them under `main_agent` the same way. `scripts/check-agents-boundary.sh` enforces the imports in CI.\n\n* `src/core/agent/worker_runtime.zig` owns a worker's next turns' settings, `WorkerRuntime.agent_turn_settings`. The worker thread reads and changes them while a turn runs, so only that file touches them, under `worker_mutex`. Hosts read them with `fastMode`, `ultrafastMode`, `turnSettingsCopy`, or `childTurnSettings`, and change them with `adoptTurnSettings` or a `syncQueuedPrompt` setter. Tests may set them directly. `scripts/check-turn-settings-boundary.sh` enforces this in CI, for the field named in code or by a string in `@field`. Every wait on the worker's condition goes through its wait methods, `waitForChange`, `waitForChangeTimeout`, and `waitForChangeUntil`: a threaded host waits on the condition, and a one-thread host, the browser terminal, runs the pulse the app installed on the worker instead, since no other thread can wake it. `scripts/check-worker-wait-boundary.sh` enforces this in CI for production code.\n\n* `CapabilityResolver` in `src/core/gateway/gateway_provider.zig` owns the model catalog's state. Every check that depends on the catalog asks it `answered()`, the one rule for whether the catalog can name the models it lists and what each supports, or reads `catalogEntries()`. `scripts/check-capability-resolver-boundary.sh` enforces in CI that no other code reads a resolver's `state`; it reads names, not types, so a review still checks a read through another name.\n\n* `src/core/shortcuts/` owns personal keyboard shortcuts: the chord grammar and its reserved keys (`chord.zig`), the profile's `shortcuts` map (`shortcut_map.zig`), and the preset check (`check.zig`). Outside code imports only its front door, `shortcuts.zig`, and the folder imports only the standard library, shared basics, and model configuration. The profile file reader stays in `src/core/config/profile_shortcuts.zig`, and the app glue stays in `src/core/app/personal_shortcut_runtime.zig`. The command rule that refuses a bound command comes from the caller: `builtins/commands.zig` `shortcutMayBind`, the same rule the key press applies, passed in as a `CommandRule`. Both stay outside because the settings store imports the front door, and the glue reaches the session and app runtimes, which would close a cycle. `app_input_runtime.zig`, `app_worker_runtime.zig`, and `main.zig` import that glue directly.\n\n* `src/core/shell_command/safe_git.zig` runs git for the `fx pr` and `fx issue` snapshot and for the agent's direct read-only `git status`, `git diff`, and `git log` when the command does not use the user's own shell environment. It turns off every program a repository's own config can name and refuses to run when git would use a different repository than the one fx read. In `auto` mode a git command it refuses is returned to the agent without running. Commands that run in a shell use git with the repository's full config: git in the shell tool's default `user` environment, and the routine commands `auto` mode runs without review, such as `git status` with other flags, `git fetch`, or `npm test`.\n\n* `src/mcp/` is the MCP engine. Its files import only `std` and each other, and the host passes in `std.Io` and every other service through `src/mcp/host.zig`. fx connects to it through `src/core/mcp_host/`. `src/core/mcp/` holds the MCP types, config parsing, schema checks, search, and tool naming that the host, the tools, ACP, and the UI share.\n\n* `src/core/tool_bridge/` owns the bridge that lets a command run by fx's shell tools call back into its session, now for `fx mcp call`: the core that `tests/tla/mcp_call/spec/McpCall.tla` models (`core.zig`), the wire format (`wire.zig`), the per-session Unix socket server (`bridge.zig`), and the handler interface a session hands in (`capability.zig`). The `fx mcp call` client stays in `src/core/mcp_host/mcp_call_client.zig`. Outside code imports only its front door, `tool_bridge.zig`, and the module imports only the standard library, its own files, shared basics, the JSON depth limits, `command_runner.zig`, the `child_env` front door, whose names its variables use, and the client that `bridge.zig`'s tests drive. `scripts/check-tool-bridge-boundary.sh` enforces this in CI.\n\n* `src/core/regex/` owns fx's linear-time regular expression compiler and matcher (`regex.zig`). Its front door imports only `std`, allocates nothing per match, performs no I/O, and keeps no global state.\n\n* `src/core/images/image_fit/` makes a copy of a PNG that a model takes: it decodes the PNG one row at a time through a box filter and writes a baseline JPEG within a pixel and byte limit. Image capture calls it when an attached PNG is larger than a model takes. Outside code imports only its front door, `image_fit.zig`, and the module imports only `std` and its own files. `scripts/check-image-fit-boundary.sh` enforces this in CI.\n\n* `src/hooks/` is the hooks engine. It parses hook files, matches hooks to fx events, runs them through its host, and merges their answers into one outcome. Its files import only `std`, each other, and the `std`-only regex front door (`src/core/regex/regex.zig`), the host passes in every service through `src/hooks/host.zig`, and outside code imports only its front door, `hooks.zig`. `scripts/check-hooks-boundary.sh` enforces this in CI.\n\n* `src/tools/` owns built-in tool implementations. Generic tool contracts and dispatch live in `src/core/tooling/`. Default tool specs are centralized in `src/core/tooling/tool_specs.zig` or `src/builtins/tools.zig`, not in individual tool files.\n\n* `src/ui/` owns terminal rendering, event loop, input, transcript. It must not own product state.\n\n* A transcript notebook's entries, tool details, and command output blocks change only in `src/ui/transcript/store.zig`, `src/ui/transcript/command_output_runtime.zig`, and the detail door of `src/ui/transcript/runtime.zig`, its named setters and list functions, and in the fixtures that build a notebook before its first preparation, `src/ui/transcript/runtime_tests.zig` and `benchmarks/approval_review.zig`; other code reads a tool detail with `toolDetailForEntry`. `scripts/check-transcript-write-boundary.sh` enforces this in CI for `src/` and `benchmarks/`, also for a write through a local name for a list. It reads names and lines, not types. It does not follow a local name for the notebook itself, a write split over two lines, a bulk builtin such as `@memcpy` or `std.mem.reverse`, or a pointer or slice to the notebook or its lists that a function hands to another, so a review still checks those.\n\n* `src/ui/transcript/derived/` keeps what a notebook's preparations derive from its content, the tool-group projection, and the first entry a write changed since; every write path notes that entry there, and a write that changes nothing notes nothing. Outside code imports only its front door, `derived.zig`, and `scripts/check-transcript-derived-boundary.sh` enforces this in CI.\n\n* fx runs no tmux command, so no code and no unit test can reach the developer's tmux. `scripts/check-tmux-door-boundary.sh` rejects in CI any file under `src/`, tests included, that names tmux as a command.\n\n* `src/gateway/` owns provider transport. It must not absorb product-state logic.\n\n* `GatewayRouting` in `src/core/config/model_capabilities.zig` decides the AI Gateway routing every request sends: `GatewayRouting.on` takes the session's `provider_order` and `provider_strict` for the request's own provider, a subagent's for the child's, and `GatewayRouting.apply` gives them to the request by its p"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 35112,
+      "line_count": 368,
+      "truncated": true,
+      "excerpt": "# Contributing to fx\n\nfx is open source and developed in public at [vercel-labs/fx](https://github.com/vercel-labs/fx). The fx team at Vercel maintains it and makes most changes, and pull requests from outside contributors are welcome and go through the same CI checks. Only maintainers can push branches to the repository, add labels, or start optional CI runs. Outside contributors work from a fork, and a maintainer handles those steps for them.\n\nCode conventions live in [AGENTS.md](AGENTS.md): which module owns which behavior, how fx uses Zig 0.17, how permissions and tests are structured, and the rules coding agents follow. Read it before you change code, whether you write the change yourself or with a coding agent.\n\n## Report a problem\n\nRun `/feedback` inside fx to open the feedback form, or [open an issue](https://github.com/vercel-labs/fx/issues/new/choose) with the bug report template. Describe what you did, what you expected, and what happened instead. If something looks wrong in your terminal, run `/trace` to create a private diagnostic trace. Share it as a link from [fx.sh/share](https://fx.sh/share), which hides private data before upload. Or zip the trace file and attach the `.zip`; GitHub does not accept `.jsonl` files. On macOS, `/trace` copies the file itself to the clipboard, so paste it on fx.sh/share rather than in the issue. Issues are public, so review the trace and remove secrets before you post it.\n\nReport security vulnerabilities through the [contact page](https://fx.sh/contact), not in a public issue.\n\n## Set up a checkout\n\nYou need:\n\n- [Zig 0.17.1](https://ziglang.org/download/), the version CI builds with. Check `zig version` before you build. Zig 0.17.0 still builds fx without a warning, but CI tests only 0.17.1, and the PGSO pipeline stops on any other version. A Zig older than 0.17 fails inside `build.zig` with errors such as `no field or member function named 'poisonCache'` that don't mention the version.\n- [Bun](https://bun.sh) and [tmux](https://github.com/tmux/tmux) for the end-to-end tests.\n- [hyperfine](https://github.com/sharkdp/hyperfine), if you want to run the startup benchmark locally.\n\nThe unit tests and most end-to-end tests don't call a model. To try a change that does, sign in as the [README](README.md#quick-start) describes or set `AI_GATEWAY_API_KEY`.\n\nClone the repository, or your fork if you're an outside contributor, and build fx:\n\n```bash\ngit clone https://github.com/vercel-labs/fx.git\ncd fx\nzig build\n./zig-out/bin/fx\n```\n\nTest your changes with `./zig-out/bin/fx` from your checkout. A bare `fx` runs whichever copy comes first on your `PATH`, which is usually an installed release that doesn't include your change.\n\nfx keeps its settings and sessions in `~/.fx`, and on macOS it stores API keys and OAuth credentials in your Keychain. To try a change against an empty profile without touching your own, give fx a temporary home directory and turn off Keychain storage:\n\n```bash\nHOME=\"$(mktemp -d)\" FX_DISABLE_KEYCHAIN=1 ./zig-out/bin/fx\n```\n\nGoogle AI Ultra plan sign-in needs the secret of fx's Google OAuth client, which is not in the repository, so a build from a checkout can use Google only with a Gemini API key. Forks and redistributions of fx must not reuse fx's OAuth client. Register your own Desktop app client in your own Google Cloud project, put its client ID in `src/core/auth/google_oauth.zig`, and give its secret to the build with `-Dgoogle-oauth-client-secret=...`, the `FX_GOOGLE_OAUTH_CLIENT_SECRET` environment variable, or a `.google-oauth-client-secret` file in the checkout. Google gives a new client plan sign-in only after it approves that client.\n\n## Make a change\n\nStart each change from the latest `main`, and keep each pull request to one change. Put unrelated formatting, renames, and cleanup in their own pull requests, so each one can be reviewed and reverted on its own.\n\nBefore you build a feature, answer the questions in the [Adding a Feature](AGENTS.md#adding-a-feature) section of AGENTS.md. They ask which module owns the behavior, what its typed contract is, whether it needs persistence or JSON output, which docs and tests land with it, and how its end-to-end tests are classified for PGSO. If you can't answer them yet, settle the design before you write code. Outside contributors can propose a design in an issue first.\n\nThese rules apply to every change:\n\n- `src/main.zig` only wires runtimes together. Feature logic and state belong to the module that owns them.\n- Sensitive tool behavior goes through the permission system in `src/core/permissions/permissions.zig`. Don't add a path around it.\n- fx has no dependencies outside the Zig standard library. Talk to the maintainers before you add one.\n- Don't commit generated state from `.fx/`, `.zig-cache/`, or `zig-out/`.\n- Don't commit home-directory paths, real team IDs, or personal project slugs. `scripts/check-public-surface.sh` rejects them in CI, so use `/Users/example/` in fixtures.\n- Don't document behavior that doesn't exist yet.\n\nIf a coding agent helps with your change, point it at AGENTS.md. Any prose the agent writes for your contribution, including pull request titles and descriptions, commit messages, documentation, and issues, must follow the `technical-writer` skill in `.fx/skills/technical-writer/`.\n\n### Add or change a command, flag, or setting\n\nCommands, flags, settings, environment variables, slash commands, and `--json` output are what people and scripts rely on, so fx gives them all one shape. Someone who knows git and the Unix command line should be able to guess what a control is called, where it goes, and which source wins when two disagree:\n\n- Each concept has one name, written in each surface's case: `permission_mode` in settings and JSON, `--permission-mode` as a flag, and `FX_PERMISSION_MODE` as an environment variable.\n- A subcommand is an action, a flag changes one run and never saves, a setting persists, and an environment variable carries context from"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 11555,
+      "line_count": 166,
+      "truncated": true,
+      "excerpt": "```\n \u2800\u2800\u2800\u2800\u2800\u2800\u28e0\u28fe\u28ff\u28ff\u28ff\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n \u2800\u2800\u2800\u2800\u2800\u28b0\u28ff\u287f\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n \u2800\u2800\u2800\u28e0\u28f6\u28ff\u28ff\u28f7\u28f6\u2876\u28f6\u28f6\u28c6\u2800\u2800\u2800\u28f4\u28f6\u28f6\u2806\n \u2800\u2800\u2800\u2809\u28b9\u28ff\u28ff\u2809\u2809\u2800\u2818\u28bf\u28ff\u28e7\u28c0\u28fe\u28ff\u287f\u2803\u2800             Tiny, open, embeddable, native coding agent.\n \u2800\u2800\u2800\u2800\u28fc\u28ff\u284f\u2800\u2800\u2800\u2800\u2800\u283b\u28ff\u28ff\u28ff\u281f\u2800\u2800\u2800\n \u2800\u2800\u2800\u2880\u28ff\u28ff\u2803\u2800\u2800\u2800\u2800\u28a0\u28e6\u2818\u28bf\u28ff\u28f7\u2840\u2800\u2800             curl -fsSL https://fx.sh/setup.sh | bash\n \u2800\u2800\u2800\u28f8\u28ff\u285f\u2800\u2800\u2800\u2800\u28f0\u28ff\u28ff\u2817\u2800\u283b\u28ff\u28ff\u28c4\u2800\n \u2800\u2800\u2800\u28ff\u28ff\u2807\u2800\u2800\u2800\u283e\u283f\u283f\u280b\u2800\u2800\u2800\u2818\u283f\u283f\u2826             \u26a0 Status: Experimental. Use at your own risk.\n  \u2800\u28f8\u28ff\u287f\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n \u28ff\u28ff\u28ff\u281f\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\u2800\n```\n\n# fx\n\nfx is a minimal coding agent CLI that still comes with batteries included. It's one native binary written in Zig, so there is no runtime to install, and it runs the same on your laptop, in CI, or inside an agent sandbox. Its output is closer to a Unix shell than an IDE, because the conversation prints into your terminal's scrollback instead of filling the screen.\n\nfx is meant to be embedded and extended. Scripts call it with `fx ask`, editors connect over the Agent Client Protocol (ACP), and JavaScript apps run the same agent core through [libfx](sdk/README.md) with their own tools. Skills, MCP servers, and your project's `AGENTS.md` add to what the agent knows and can do.\n\n<p>\n  <a href=\"https://vercel.com/labs#labs-products\"><img alt=\"Vercel Labs Product\" src=\"https://img.shields.io/badge/LABS-PRODUCT-0a0a0a.svg?style=for-the-badge&amp;logo=Vercel&amp;labelColor=000000\" height=\"28\"></a>\n  <a href=\"https://github.com/vercel-labs/fx/releases/latest\"><img alt=\"fx CLI release\" src=\"https://img.shields.io/github/v/release/vercel-labs/fx.svg?style=for-the-badge&amp;labelColor=000000&amp;label=release\" height=\"28\"></a>\n  <a href=\"https://github.com/vercel-labs/fx/blob/main/LICENSE\"><img alt=\"License: Apache-2.0\" src=\"https://img.shields.io/github/license/vercel-labs/fx.svg?style=for-the-badge&amp;labelColor=000000\" height=\"28\"></a>\n</p>\n\n## Features\n\n- **Small and fast**: CI fails a pull request if any benchmarked command, such as `fx help` or `fx status --json`, takes longer than 2 ms on Linux ([benchmarks](benchmarks/)). Stable releases for Apple silicon must also fit under a fixed size limit.\n- **Built-in tools**: fx finds, reads, and edits files, runs shell commands, searches the web and reads URLs, and delegates work to subagents. A development server or file watcher can keep running while it works ([tools](https://fx.sh/docs/capabilities/tools)).\n- **Model choice**: sign in to Vercel AI Gateway, use a Google AI Ultra plan or a Gemini API key, use a ChatGPT or Grok subscription, or connect an OpenAI-compatible Chat Completions endpoint such as Ollama or OpenRouter ([custom model connections](https://fx.sh/docs/configure-fx/custom-model-connections)).\n- **Inline output**: you can scroll, search, and copy the conversation like any other command's output, and tmux bindings and copy mode keep working. Terminals that support the [Program Status Protocol](https://www.superlogical.com/rex/docs/build/program-status) can also show when fx is busy or waiting for you.\n- **Your own shell**: commands run in your login shell, with your aliases, functions, and `PATH`. fx runs your startup files once and reuses the result until one of them changes, so a slow `.zshrc` doesn't slow down every command. Commands also receive `AI_AGENT=fx` in their environment, so development tools can detect fx.\n- **Permissions**: the default `auto` mode runs routine work, such as editing project files and running tests, without asking. Anything else goes first to a model that checks the exact action for prompt injection or malicious behavior, and fx holds the action if the check finds a problem. Switch to `ask` to approve each action yourself, or to `full-access` to turn the checks off ([permissions](https://fx.sh/docs/configure-fx/permissions)).\n- **Sessions**: fx saves your conversations under `~/.fx/sessions/`, and `fx -c` picks up where you left off in a project. When a conversation fills the model's context, fx compacts older turns but keeps their full text on disk, where the agent can look it up ([sessions](https://fx.sh/docs/using-fx/sessions)).\n\n## Install\n\n```bash\ncurl -fsSL https://fx.sh/setup.sh | bash\n```\n\nfx runs on macOS and Linux, on x86_64 and arm64. The installer puts it in `~/.local/bin`. fx checks for updates in the background, and `fx upgrade` installs the latest release right away. [CHANGELOG.md](CHANGELOG.md) lists what changed in each release. You can also [try fx in your browser](https://fx.sh/try) without installing anything.\n\n## Quick start\n\nSign in with one of these:\n\n```bash\nfx login                    # choose a provider\nfx login vercel             # Vercel AI Gateway\nfx login vercel --api-key   # AI Gateway API key\nfx login google             # Google AI Ultra plan\nfx login google --api-key   # Gemini API key\nfx login codex              # ChatGPT subscription\nfx login grok               # Grok subscription\n```\n\nThen open a project and start fx:\n\n```bash\ncd your-project\nfx\n```\n\nType what you want done and press Enter. `/help` lists the slash commands. If something doesn't work, run `fx doctor --all` to check your setup, or name one part, such as `fx doctor mcp`.\n\nTo send one request without the interactive shell, use `fx ask`. Add `--json` when a script needs to read the result:\n\n```bash\nfx ask \"explain the changes in this repository\"\nfx ask --json \"summarize the failing tests\" | jq -r .final_output\n```\n\n## Embed and extend\n\n| Surface | Use it for |\n| --- | --- |\n| <code>fx&nbsp;ask</code> | One request from a script or CI job. `--json` returns structured output, and `--resume` continues a saved session. |\n| <code>fx&nbsp;acp</code> | Editors and other [Agent Client Protocol](https://fx.sh/docs/using-fx/acp) clients, over stdio. |\n| [libfx](https://www.npmjs.com/package/libfx) | The agent core as a JavaScript library, built as a native Node.js addon and as WebAssembly. `createFxAgent()` runs an agent with your own tools, MCP clients, and skills, and `createFxTerminal()` embeds the fx terminal. |\n\nThe [libfx README](sdk/README.md) and the [libfx docs](https://fx.sh/docs/lib) cover the API. The WebAssemb"
+    }
+  },
+  "workflow_samples": {
+    "ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 81627,
+      "line_count": 2103,
+      "truncated": true,
+      "excerpt": "name: CI\n\n# Linux is the gate for every change. Behavior that can differ on macOS runs in\n# .github/workflows/macos.yml only when a change needs it.\n\non:\n  workflow_dispatch:\n    inputs:\n      acp_live:\n        description: Also run the full ACP suite with live model calls\n        type: boolean\n        default: false\n  push:\n    branches: [main]\n  pull_request:\n  # The merge queue runs the required checks on each pull request on top of\n  # the newest main before it merges.\n  merge_group:\n  # Dev Release calls CI as the gate for a dev build. With dev_gate, only the\n  # build, the unit tests, the checks and models, the model drivers, the E2E\n  # shards, the MCP conformance baseline, and the SDK WASM, N-API, Node, and\n  # Browser jobs run.\n  workflow_call:\n    inputs:\n      dev_gate:\n        description: Run only the jobs a dev build waits for\n        type: boolean\n        default: false\n\nconcurrency:\n  # A manual dispatch gets its own group so it cannot cancel the push run on\n  # main. A push to main runs the durable-session model check, which takes\n  # about 40 minutes, so a newer push waits instead of cancelling it. Without\n  # this, merges land faster than a run can finish and main never reports a\n  # result. GitHub keeps only the newest waiting run. A called workflow uses\n  # its caller's github context here, so the dev gate needs a group of its own\n  # or it would join the queue of the push runs on main. When the merge queue\n  # builds an entry again on the same base, the new run gets the same ref, so\n  # it cancels the run for the abandoned commit instead of waiting for it.\n  group: ${{ inputs.dev_gate && format('ci-dev-gate-{0}', github.run_id) || format('ci-{0}{1}', github.event_name == 'workflow_dispatch' && 'dispatch-' || '', github.ref) }}\n  cancel-in-progress: ${{ !inputs.dev_gate && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}\n\nenv:\n  # The number of unit test shards; each runs in its own zig_mode job.\n  UNIT_SHARD_COUNT: 3\n\njobs:\n  # fx's own unit tests run in shards: scripts/unit_test_shards.py splits them\n  # by test name, and each shard compiles only its own tests. The \"other\n  # builds\" job runs the rest of `zig build test`, the session manager, fuzz\n  # seed, flight recorder lab, and benchmark tests (`zig build test-other`),\n  # so their compiles do not slow a shard.\n  zig_mode:\n    name: Build & Test (ReleaseSafe, unit ${{ matrix.label }})\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    strategy:\n      fail-fast: false\n      matrix:\n        include:\n          - shard: 0\n            label: \"1/3\"\n          - shard: 1\n            label: \"2/3\"\n          - shard: 2\n            label: \"3/3\"\n          - shard: other\n            label: \"other builds\"\n    env:\n      UNIT_SHARD: ${{ matrix.shard }}\n      # The whole suite in one job took 940 to 1720 seconds, so this limit\n      # catches a hang, not a slow runner, for a shard of about a third.\n      TEST_TIMEOUT_SECONDS: 2100\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Setup Zig\n        id: zig\n        uses: ./.github/actions/setup-zig\n        with:\n          version: \"0.17.1\"\n          cache-key: ci-unit-ReleaseSafe-${{ matrix.shard }}\n\n      - name: Check formatting\n        run: zig fmt --check src/\n\n      # The zsh user profile tests in src/core/execution/command_runner.zig\n      # skip without /bin/zsh. They start interactive zsh with no terminal,\n      # where Ubuntu's global zshrc runs compinit, and on this runner compinit\n      # aborts and writes an error to stderr, so the job turns it off. The\n      # shell parity tests in src/core/shell_command/command_effect.zig use\n      # zsh too.\n      - name: Install zsh\n        run: |\n          command -v zsh >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq zsh; }\n          echo 'skip_global_compinit=1' | sudo tee -a /etc/zsh/zshenv >/dev/null\n\n      - name: Test\n        env:\n          # Ubuntu has sh, dash, and bash, and the step above adds zsh, so the\n          # shell parity tests fail here if any of them is missing.\n          FX_TEST_SHELL_PARITY_ALL_SHELLS: \"1\"\n        run: |\n          started_at=$SECONDS\n          trap 'printf \"Unit tests elapsed: %ss\\n\" \"$((SECONDS - started_at))\"' EXIT\n          # The builds of `zig build test` besides fx's own unit tests, which\n          # the shards run (build.zig `addTestOtherStep`).\n          if [ \"$UNIT_SHARD\" = other ]; then\n            printf 'Unit test builds besides fx'\"'\"'s own: zi"
+    },
+    "tla-configured-provider.yml": {
+      "path": ".github/workflows/tla-configured-provider.yml",
+      "size_bytes": 2469,
+      "line_count": 61,
+      "truncated": false,
+      "excerpt": "name: TLA+ custom model connections\n\n# Checks the custom model connection models in tests/tla/configured_provider/:\n# TLC on every config, planted mutations included, then the driver, which\n# runs the built fx along the models against local fake servers, walks\n# src/gateway/request_deadlines.zig through its lab, and plants bugs that it\n# must catch. It runs only on request: on a pull request labeled\n# ci:tla-configured-provider, or when this workflow is dispatched on a branch.\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened, labeled]\n  workflow_dispatch:\n\nconcurrency:\n  # Adding some other label starts a run that skips the check, so it gets its\n  # own group instead of cancelling a check in progress.\n  group: tla-configured-provider-${{ github.event.pull_request.number || github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci:tla-configured-provider' && format('-{0}', github.run_id) || '' }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n\njobs:\n  verify:\n    name: TLA+ custom model connections model\n    if: >-\n      github.event_name == 'workflow_dispatch' ||\n      (github.event.pull_request.state == 'open' &&\n      contains(github.event.pull_request.labels.*.name, 'ci:tla-configured-provider') &&\n      (github.event.action != 'labeled' || github.event.label.name == 'ci:tla-configured-provider'))\n    runs-on: ubuntu-24.04\n    timeout-minutes: 40\n    env:\n      AI_GATEWAY_API_KEY: \"\"\n      VERCEL_OIDC_TOKEN: \"\"\n      FX_SOUND: \"0\"\n    steps:\n      - uses: actions/checkout@v4\n      # The driver runs the built binary and builds a lab around the deadline module.\n      - name: Setup Zig\n        uses: ./.github/actions/setup-zig\n        with:\n          version: \"0.17.1\"\n          # The build job saves this cache on main for its ReleaseSafe fx\n          # build, so this job does not start from an empty cache.\n          cache-key: ci-build-ReleaseSafe\n      - name: Setup Bun\n        uses: oven-sh/setup-bun@v2\n        with:\n          bun-version: \"1.3.14\"\n      - name: Build fx\n        run: zig build\n      - name: Model-check custom model connections and drive the real code along the models\n        run: |\n          set -euo pipefail\n          jar=\"$RUNNER_TEMP/tla2tools.jar\"\n          scripts/download-tla2tools.sh \"$jar\"\n          export TLA2TOOLS_JAR=\"$jar\"\n          tests/tla/configured_provider/check.sh\n          bun tests/tla/drivers/configured_provider/driver.ts --self-check\n"
+    },
+    "zig-cache-prune.yml": {
+      "path": ".github/workflows/zig-cache-prune.yml",
+      "size_bytes": 1416,
+      "line_count": 44,
+      "truncated": false,
+      "excerpt": "name: Delete old Zig cache entries\n\n# When main's build.zig or build.zig.zon changes, main's jobs save new Zig\n# cache entries under the new build-file hash, and the entries of the old hash\n# stay. Only pull requests on an older base read them, so this job deletes an\n# old-hash entry once no job read it for 6 hours. It never deletes an entry of\n# main's current hash, another prefix, or another ref\n# (scripts/delete_stale_caches.py). A failed API call only warns.\non:\n  schedule:\n    - cron: \"41 * * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: zig-cache-prune\n  cancel-in-progress: false\n\njobs:\n  prune:\n    name: Delete Zig cache entries of old build files\n    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 10\n    permissions:\n      actions: write\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n\n      # BUILD_HASH is the hash that ends setup-zig's keys, computed the same\n      # way from main's files, so main's current entries are kept.\n      - name: Delete old-hash entries no job read for 6 hours\n        env:\n          GH_TOKEN: ${{ github.token }}\n          BUILD_HASH: ${{ hashFiles('build.zig', 'build.zig.zon') }}\n        run: |\n          python3 -m scripts.delete_stale_caches \\\n            --prefix zig-v1- \\\n            --keep-suffix=\"-$BUILD_HASH\" \\\n            --hash-keys \\\n            --max-age-hours 6\n"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-14T07:31:43Z",
+      "oldest": "2026-12-14T02:14:58Z"
+    },
+    "conventional_pct": 0.0,
+    "fix_revert_pct": 0.0,
+    "ai_coauthor_pct": 0.0,
+    "top_recent_authors": [
+      [
+        "fazxes",
+        50
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "074d4c4e",
+        "date": "2026-12-14T07:31:43Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6278 from vercel-labs/fazxes/pin-compaction-guards",
+        "ai_signal": false
+      },
+      {
+        "sha": "7e60acee",
+        "date": "2026-12-14T07:31:34Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6273 from vercel-labs/fazxes/reuse-command-output-overrides",
+        "ai_signal": false
+      },
+      {
+        "sha": "b803f74c",
+        "date": "2026-12-14T07:24:42Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6328 from vercel-labs/fazxes/alloc-literal-ast",
+        "ai_signal": false
+      },
+      {
+        "sha": "441cb0dc",
+        "date": "2026-12-14T07:22:57Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6257 from vercel-labs/fazxes/settle-follow-ups-on-close",
+        "ai_signal": false
+      },
+      {
+        "sha": "818ead5f",
+        "date": "2026-12-14T07:22:39Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6332 from vercel-labs/fazxes/control-file-person-prompt",
+        "ai_signal": false
+      },
+      {
+        "sha": "f779cb41",
+        "date": "2026-12-14T07:21:31Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6343 from vercel-labs/fazxes/replaceable-undo-order",
+        "ai_signal": false
+      },
+      {
+        "sha": "0f8676af",
+        "date": "2026-12-14T07:21:16Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6340 from vercel-labs/fazxes/keep-native-fetch-bytes-on-failure",
+        "ai_signal": false
+      },
+      {
+        "sha": "3b7bfcf6",
+        "date": "2026-12-14T07:18:57Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6345 from vercel-labs/fazxes/theme-preview-show-errdefer",
+        "ai_signal": false
+      },
+      {
+        "sha": "e0c15de6",
+        "date": "2026-12-14T07:16:56Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #5898 from vercel-labs/fazxes/ask-room-one-owner",
+        "ai_signal": false
+      },
+      {
+        "sha": "bb5b4bf8",
+        "date": "2026-12-14T07:04:30Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6338 from vercel-labs/fazxes/route-script-git-clean",
+        "ai_signal": false
+      },
+      {
+        "sha": "2b7b882d",
+        "date": "2026-12-14T06:55:03Z",
+        "author": "fazxes",
+        "subject": "Free a theme preview's map once when its redraw fails",
+        "ai_signal": false
+      },
+      {
+        "sha": "28bab2cc",
+        "date": "2026-12-14T06:53:09Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6335 from vercel-labs/fazxes/refuse-unknown-file-tool-fields",
+        "ai_signal": false
+      },
+      {
+        "sha": "2f8ff420",
+        "date": "2026-12-14T06:48:41Z",
+        "author": "fazxes",
+        "subject": "Take a new cancel notice when the earlier one's release waits for the screen",
+        "ai_signal": false
+      },
+      {
+        "sha": "433cee77",
+        "date": "2026-12-14T06:38:57Z",
+        "author": "fazxes",
+        "subject": "Keep a cancel notice and the replaceable line until their writes succeed",
+        "ai_signal": false
+      },
+      {
+        "sha": "33b1c41d",
+        "date": "2026-12-14T06:31:38Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6336 from vercel-labs/fazxes/scan-every-python-file",
+        "ai_signal": false
+      },
+      {
+        "sha": "a32d21ac",
+        "date": "2026-12-14T06:27:51Z",
+        "author": "fazxes",
+        "subject": "Keep a native reply's status and bytes when its read fails",
+        "ai_signal": false
+      },
+      {
+        "sha": "b2b9cf96",
+        "date": "2026-12-14T06:14:33Z",
+        "author": "fazxes",
+        "subject": "Name each site the git guard finds, and read more shell starts",
+        "ai_signal": false
+      },
+      {
+        "sha": "e3969e6e",
+        "date": "2026-12-14T06:09:45Z",
+        "author": "fazxes",
+        "subject": "Name a relative root once, name git's own command, and widen the guard",
+        "ai_signal": false
+      },
+      {
+        "sha": "115da37a",
+        "date": "2026-12-14T06:01:27Z",
+        "author": "fazxes",
+        "subject": "Merge pull request #6280 from vercel-labs/fazxes/split-first-frame-owes-rows",
+        "ai_signal": false
+      },
+      {
+        "sha": "03a826c1",
+        "date": "2026-12-14T05:58:26Z",
+        "author": "fazxes",
+        "subject": "Expect read_file to refuse fields it cannot act on in the TUI tests",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "fazxes",
+      "contributions": 17873
+    },
+    {
+      "login": "suarezesteban",
+      "contributions": 126
+    },
+    {
+      "login": "DarlingtonDeveloper",
+      "contributions": 83
+    },
+    {
+      "login": "samcx",
+      "contributions": 23
+    },
+    {
+      "login": "andresriancho",
+      "contributions": 15
+    },
+    {
+      "login": "TY37zhang",
+      "contributions": 13
+    },
+    {
+      "login": "privatenumber",
+      "contributions": 12
+    },
+    {
+      "login": "beardthelion",
+      "contributions": 10
+    },
+    {
+      "login": "pranaygp",
+      "contributions": 9
+    },
+    {
+      "login": "acking-you",
+      "contributions": 8
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "v0.0.20",
+      "published_at": "2026-12-09T22:47:00Z",
+      "name": "v0.0.20"
+    },
+    {
+      "tag": "v0.0.19",
+      "published_at": "2026-12-08T18:32:23Z",
+      "name": "v0.0.19"
+    },
+    {
+      "tag": "v0.0.18",
+      "published_at": "2026-11-25T16:50:38Z",
+      "name": "v0.0.18"
+    },
+    {
+      "tag": "v0.0.17",
+      "published_at": "2026-11-14T21:37:54Z",
+      "name": "v0.0.17"
+    },
+    {
+      "tag": "v0.0.16",
+      "published_at": "2026-10-29T21:29:25Z",
+      "name": "v0.0.16"
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "repo": "can1357/oh-my-pi",
+  "meta": {
+    "description": "\u2325 Coding agent with the IDE wired in. Built by Stencil Labs.",
+    "homepage": "https://omp.sh",
+    "license": "MIT",
+    "stars": 41113,
+    "forks": 4877,
+    "open_issues": 1492,
+    "archived": false,
+    "created_at": "2025-12-31T14:01:28Z",
+    "pushed_at": "2026-12-14T06:54:20Z",
+    "default_branch": "main",
+    "topics": [
+      "ai-agent",
+      "ai-coding-agent",
+      "anthropic",
+      "bun",
+      "claude",
+      "cli",
+      "coding-assistant",
+      "llm",
+      "mcp",
+      "multi-provider",
+      "openai",
+      "rust",
+      "terminal",
+      "tui",
+      "typescript"
+    ]
+  },
+  "languages": {
+    "TypeScript": 82924846,
+    "Rust": 33350856,
+    "Python": 3883668,
+    "MDX": 703440,
+    "JavaScript": 280142,
+    "CSS": 260426,
+    "Nix": 150123,
+    "Shell": 139864,
+    "Starlark": 129740,
+    "Go": 119897,
+    "PowerShell": 27621,
+    "HTML": 24313,
+    "Objective-C": 21053,
+    "Swift": 20852,
+    "Julia": 17409,
+    "Dockerfile": 15665,
+    "Perl": 9490,
+    "Tape": 9240,
+    "AppleScript": 1570
+  },
+  "structure": {
+    "root": [
+      ".bazelignore",
+      ".bazelrc",
+      ".bazelversion",
+      ".cargo/",
+      ".config/",
+      ".dockerignore",
+      ".fallowrc.jsonc",
+      ".gitattributes",
+      ".github/",
+      ".gitignore",
+      ".omp/",
+      ".oxfmtrc.json",
+      ".oxlintrc.json",
+      "AGENTS.md",
+      "BUILD.bazel",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "Dockerfile",
+      "Dockerfile.dockerignore",
+      "Dockerfile.robomp",
+      "Dockerfile.robomp.dockerignore",
+      "LICENSE",
+      "MODULE.bazel",
+      "MODULE.bazel.lock",
+      "README.md",
+      "README.zh-CN.md",
+      "about.toml",
+      "assets/",
+      "bazel/",
+      "bun.lock",
+      "bunfig.toml",
+      "crates/",
+      "deny.toml",
+      "docs/",
+      "flake.lock",
+      "flake.nix",
+      "infra/",
+      "nix/",
+      "package.json",
+      "packages/",
+      "patches/",
+      "python/",
+      "rust-analyzer.toml",
+      "rust-toolchain.toml",
+      "rustfmt.toml",
+      "scripts/",
+      "sdk/",
+      "site/",
+      "tsconfig.base.json",
+      "tsconfig.json",
+      "tsconfig.tools.json",
+      "types/"
+    ],
+    "workflows": [
+      "bun-cache-warm.yml",
+      "ci.yml",
+      "nix.yml",
+      "stale.yml"
+    ],
+    "docs": [
+      "ERRATA-GPT5-HARMONY.md",
+      "adding-a-provider.md",
+      "advisor-watchdog.md",
+      "agent-hub.md",
+      "ai-schema-normalize.md",
+      "approval-mode.md",
+      "auth-broker-gateway.md",
+      "autoresearch.md",
+      "bash-tool-runtime.md",
+      "blob-artifact-architecture.md",
+      "cli-reference.md",
+      "collab.md",
+      "compaction.md",
+      "computer-use.md",
+      "config-usage.md",
+      "context-files.md",
+      "custom-tools.md",
+      "environment-variables.md",
+      "extension-loading.md",
+      "extensions.md",
+      "fs-scan-cache-architecture.md",
+      "handoff-generation-pipeline.md",
+      "hooks.md",
+      "install-id.md",
+      "keybindings.md",
+      "kiro.md",
+      "local-models.md",
+      "lsp-config.md",
+      "macos-signing-notarization.md",
+      "magic-keywords.md",
+      "marketplace.md",
+      "mcp-config.md",
+      "mcp-protocol-transports.md",
+      "mcp-runtime-lifecycle.md",
+      "mcp-server-tool-authoring.md",
+      "memory.md",
+      "mnemosyne-memory-backend.md",
+      "models.md",
+      "native-crates.md",
+      "natives-addon-loader-runtime.md",
+      "natives-architecture.md",
+      "natives-binding-contract.md",
+      "natives-build-release-debugging.md",
+      "natives-media-system-utils.md",
+      "natives-rust-task-cancellation.md",
+      "natives-shell-pty-process.md",
+      "natives-text-search-pipeline.md",
+      "non-compaction-retry-policy.md",
+      "notebook-tool-runtime.md",
+      "omptype-guide.md"
+    ],
+    "docs_count": 86,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 30950,
+      "line_count": 357,
+      "truncated": true,
+      "excerpt": "# Development Rules\n\n## Default Context\n\nThis repo contains multiple packages, but **`packages/coding-agent/`** is the primary focus. Unless otherwise specified, assume work refers to this package.\n\n**Terminology**: When the user says \"agent\" or asks \"why is agent doing X\", they mean the **coding-agent package implementation**, not you (the assistant). The coding-agent is a CLI tool \u2014 questions about its behavior refer to code in `packages/coding-agent/`, not your current session.\n\n### Package Structure\n\n|Package|Description|\n|---|---|\n|`packages/ai`|Multi-provider LLM client with streaming support|\n|`packages/catalog`|Model catalog: bundled models.json, provider descriptors, model identity/classification|\n|`packages/agent`|Agent runtime with tool calling and state management|\n|`packages/coding-agent`|Main CLI application (primary focus)|\n|`packages/tui`|UI library: reactive JSX nodes, terminal and native (TSP) renderers, terminal driver, text, theme|\n|`packages/natives`|Bindings for native text/image/grep operations|\n|`packages/stats`|Local observability dashboard (`omp stats`)|\n|`packages/omptype`|ArkType-compatible schema validation with a lazy JIT runtime|\n|`packages/utils`|Shared utilities (logger, streams, temp files)|\n|`crates/natives`|Rust crate for performance-critical text/grep ops|\n|`site`|omp.sh landing + docs (React/Vite; own install, not a workspace member); `bun run site:deploy` \u2192 Cloudflare Pages|\n\n**Catalog import convention**: code in this repo imports catalog _values_ (bundled models, model-thinking helpers, identity, descriptors, model manager/cache) from `@oh-my-pi/pi-catalog/<module>` \u2014 never via `@oh-my-pi/pi-ai`. The pi-ai barrel re-exports only the model/effort _types_ its own signatures use (`Model`, `Api`, `ThinkingConfig`, `Effort`, \u2026); type-only imports of those from `@oh-my-pi/pi-ai` are fine.\n\n## GitHub\n\n- Before posting a GitHub comment or creating an issue, MUST show the target and proposed text and obtain user confirmation. An explicit instruction to post supplied text to a specified target already counts as confirmation.\n- A request to address or fix PR feedback permits drafting replies, not posting them without confirmation. A request only to get or check comments is read-only.\n- When authorized to resolve review feedback, MUST verify the fix, obtain approval for a factual reply citing the change and verification, and post it in the existing thread before resolving. NEVER resolve if the reply is unapproved or posting fails.\n- Permission to work on a PR does not authorize unrelated comments or issue creation.\n\n### Pull requests\n\nWhen authorized to create or edit a contributor-submitted PR, follow the checklist below. RoboOMP-managed PRs follow their dedicated workflow and enforced body format in `python/robomp/src/prompts/system_append.md` instead.\n\n- MUST read `CONTRIBUTING.md` and `.github/PULL_REQUEST_TEMPLATE.md` first. Preserve the template sections and checklist, including when shortening an existing description.\n- MUST obtain at least one sentence written by the contributor in their own words explaining what changed and why, as required by `CONTRIBUTING.md`. If it is missing, ask the contributor; NEVER generate a substitute. Preserve that sentence during edits.\n- For user-facing changes, MUST follow the [Changelog](#changelog) attribution rules. Internal issue fixes keep their issue links. For external contributions, add the PR link and contributor credit after GitHub assigns the number, then push the entry before marking the changelog checklist item complete.\n- MUST read back the published PR description after creating or editing it. Check only verified checklist items; explain skipped or inapplicable checks in `Testing`.\n\n## Code Quality\n\n- No `any` unless absolutely necessary.\n- **NEVER use `ReturnType<>`** \u2014 use the actual type name.\n- **NEVER use inline imports** \u2014 no `await import()`, no `import(\"pkg\").Type` in type positions, no dynamic type imports. Always top-level.\n- Check `node_modules` for external API types instead of guessing.\n- **Barrel exports**: prefer `export * from \"./module\"` over named re-exports, including `export type { ... } from`. In pure `index.ts` barrels, use star re-exports even for single-specifier cases. If stars create ambiguity, remove the redundant export path; do not keep duplicates.\n- **Class privacy**: use ES `#private` fields; leave externally accessible members bare. **No `private`/`protected`/`public` keyword on fields or methods**, except on **constructor parameter properties** where TypeScript requires it (e.g. `constructor(private readonly session: ToolSession)`).\n- **Promises**: use `Promise.withResolvers()` instead of `new Promise((resolve, reject) => ...)`.\n- **Prompts**: never build prompts in code (no inline strings, template literals, or concatenation). Prompts live in static `.md` files; use Handlebars for dynamic content. Import them via `import content from \"./prompt.md\" with { type: \"text\" }` \u2014 not `readFile`.\n- **Judge questions**: one JSON file per feature (`src/prompts/judge/<feature>.json`) maps question ids to `{ instructions, criteria? }`. Load it with `judgeQuestions(file)` from `@oh-my-pi/pi-ai`; fill Handlebars instructions with `renderQuestion(question, context)`. `criteria` sets the kind: a list of levels \u2192 score, omitted or `true`/`false` keys only \u2192 yes/no, any other labels \u2192 choice (`{}` when the caller supplies the labels). Choice labels and answer types come from the JSON keys.\n- **Worker scripts**: workers re-enter the CLI entrypoint; never spawn separate worker entry modules. `cli.ts` declares itself as the worker host at startup (`declareWorkerHostEntry()` from `@oh-my-pi/pi-utils/env`) and dispatches hidden argv selectors (`__omp_worker_stats_sync`, `__omp_worker_tab`, `__omp_worker_js_eval`, `__omp_worker_tiny_inference`) before loading the command registry. Spawn sites use:\n  ```ts\n  import { workerHostEntry } from \"@oh-my-pi/pi-utils\";\n  const hostEntry = workerHostEntry();\n  const worker = hostEntry\n  \t? new Worker(hostEntry, { type: \"module\", argv: [\"__omp_worker_<name>\"] })\n  \t: new Worker(new URL(\"./<worker>.ts\", import.meta.url).href, { type: \"module\" });\n  ```\n  When the process was started from the omp CLI \u2014 source `cli.ts`, npm-bundle `dist/cli.js`, or compiled binary \u2014 `workerHostEntry()` is `Bun.main` and the worker re-enters the single entry module, so no per-worker `--compile` entrypoints or bundle entries exist. Outside a CLI host (`bun test`, SDK embedding, standalone `omp-stats`) it returns `null` and the direct-module fallback loads the worker source. New worker kinds MUST add their selector to the dispatch table in `cli.ts` and keep the fallback branch.\n  History: `with { type: \"file\" }` only copied the entry as a raw asset (workers crashed silently in compiled binaries \u2014 issues #1011, #1027), and the later literal-path + extra-entrypoint pattern required keeping spawn literals and two build scripts in sync (issue #1150). The smoke probe below is the live validation of this contract.\n  Validate any new worker with the dedicated smoke probe: `omp --smoke-test` spawns the stats sync worker and the tiny-model subprocess, pings them, and exits \u2014 it's wired into `ci:test:smoke` and `scripts/install-tests/run-ci.sh` so binary, source-link, and tarball installs all exercise it. Add a sibling smoke if the new worker is on a different module graph.\n\n## Central Utilities\n\nBefore writing a helper, check whether one already exists \u2014 `packages/coding-agent/src/utils/`, `@oh-my-pi/pi-utils`, `@oh-my-pi/pi-tui`, and the domain modules next to your callsite. This applies to **everything**: VCS wrappers, formatting/truncation/path-display helpers, image handling, clipboard, streams, temp files, caching. The central versions carry hardening a fresh copy always loses (timeouts, output caps, non-interactive env, lock avoidance, caching, TUI sanitization).\n\n- Search first: `grep` for the operation before implementing it. Two implementations of the same thing is a bug even when both work.\n- Examples of the pattern: `@oh-my-pi/pi-natives/vcs` and `src/utils/active-repo-context.ts` are the only sanctioned way to run git/jj (`import * as vcs from \"@oh-my-pi/pi-natives/vcs\"` \u2014 never hand-spawn via `$`/`Bun.spawn`); rendering goes through the helpers in TUI Sanitization below (`replaceTabs`, `truncateToWidth`, `shortenPath`, `PREVIEW_LIMITS`) rather than ad-hoc string math.\n- Missing capability? Extend the central helper (new option, new sub-function on the namespace) and call it \u2014 don't fork its logic locally.\n\n## Bun Over Node\n\nUse Bun APIs where they provide a cleaner alternative; fall back to `node:*` only for what Bun doesn't cover. **Never spawn shell commands for operations with proper APIs** (e.g., don't `Bun.spawnSync([\"mkdir\", \"-p\", dir])` \u2014 use `mkdirSync`).\n\n### Quick reference\n\n|Operation|Use|Not|\n|---|---|---|\n|File read/write|`Bun.file()`, `Bun.write()`|`readFileSync`, `writeFileSync`|\n|Spawn process|`` $`cmd` ``, `Bun.spawn()`|`child_process`|\n|Sleep|`Bun.sleep(ms)`|`setTimeout` promise|\n|Binary lookup|`$which(\"git\")` from `@oh-my-pi/pi-utils`|`spawnSync([\"which\", \"git\"])`|\n|HTTP server|`Bun.serve()`|`http.createServer()`|\n|SQLite|`bun:sqlite`|`better-sqlite3`|\n|Hashing|`Bun.hash()`, `Bun.password.*`, WebCrypto|`node:crypto`|\n|Path resolution|`import.meta.dir`, `import.meta.path`|`fileURLToPath` dance|\n|JSON5|`Bun.JSON5.parse()` / `.stringify()`|`json5` package|\n|JSONL|`Bun.JSONL.parse()` / `.parseChunk()`|`text.split(\"\\n\").map(JSON.parse)`|\n|String width|`Bun.stringWidth()`|`get-east-asian-width`, custom|\n|Text wrapping|`Bun.wrapAnsi()`|custom ANSI-aware wrappers|\n\n### Process execution\n\nPrefer Bun Shell (`` $`cmd` ``) for simple commands:\n\n```typescript\nimport { $ } from \"bun\";\n\nconst result = await $`git status`.cwd(dir).quiet().nothrow();\nif (result.exitCode === 0) {\n\tconst text = result.text();\n}\n\n$`do-stuff ${tmpFile}`.quiet().nothrow(); // fire and forget\n```\n\nMethods: `.quiet()`, `.nothrow()`, `.text()`, `.cwd(path)`.\n\nUse `Bun.spawn`/`Bun.spawnSync` only for: long-running processes (LSP, kernels), streaming stdin/stdout/stderr (SSE, JSON-RPC), or process control (signals, kill, complex lifecycle).\n\nWhen using `pipe` mode, cast the stream:\n\n```typescript\nconst child = Bun.spawn([\"cmd\"], { stdout: \"pipe\", stderr: \"pipe\" });\nconst reader = (child.stdout as ReadableStream<Uint8Array>).getReader();\n```\n\n### Node module imports\n\nAlways use **namespace imports** for `node:fs`, `node:path`, `node:os`:\n\n```typescript\nimport * as fs from \"node:fs/promises\";\nimport * as path from \"node:path\";\nimport * as os from \"node:os\";\n```\n\n- Async-only file \u2192 `node:fs/promises`.\n- Needs both sync and async \u2192 `node:fs`, then `fs.promises.xxx` for async.\n\n### File I/O\n\nPrefer Bun:\n\n```typescript\nconst text = await Bun.file(path).text();\nconst data = await Bun.file(path).json();\nawait Bun.write(path, data); // auto-creates parent dirs\n```\n\nUse `node:fs/promises` for directory ops (`fs.mkdir`, `fs.rm`, `fs.readdir`) \u2014 Bun has no native directory APIs. Avoid sync APIs in async flows; use sync only when forced by a synchronous interface.\n\n**Anti-patterns:**\n\n- `existsSync`/`readFileSync`/`writeFileSync` in async code \u2192 `Bun.file()` APIs.\n- `mkdir(dirname(path), \u2026)` before `Bun.write(path, \u2026)` \u2192 redundant; `Bun.write` handles it.\n- `if (await file.exists()) { await file.json() }` \u2192 two syscalls plus race. Use try-catch with `isEnoent`:\n  ```typescript\n  import { isEnoent } from \"@oh-my-pi/pi-utils\";\n  try {\n  \treturn await Bun.file(path).json();\n  } catch (err) {\n  \tif (isEnoent(err)) return null;\n  \tthrow err;\n  }\n  ```\n- Multiple `Bun.file(path)` handles for the same path (including across `checkX`/`loadX` helpers).\n- `Buffer.from(await Bun.file(x).arrayBuffer())` \u2192 `await fs.readFile(path)`.\n- Existence check + try-catch around the same read \u2192 drop the existence check.\n\n### Streams\n\nPrefer centralized helpers:\n\n```typescript\nimport { readStream, readLines } from \"./utils/stream\";\nconst text = await readStream(child.stdout);\nfor await (const line of readLines(stream)) {\n\t/* ... */\n}\n```\n\nManual reader loops only when the protocol requires it (SSE, streaming JSON-RPC).\n\n### Misc\n\n- **Sleep**: `await Bun.sleep(ms)`, never `new Promise(r => setTimeout(r, ms))`.\n- **Password hashing**: `Bun.password.hash(pw, \"bcrypt\")` / `Bun.password.verify(pw, hash)`.\n- **String width**: `Bun.stringWidth(text, { countAnsiEscapeCodes?: false })`.\n- **Wrapping**: `Bun.wrapAnsi(text, width, { wordWrap, hard, trim })`.\n\n## Model/Provider Policy Lives in KDL\n\n**NEVER hard-code model- or provider-conditional policy in TypeScript.** No `id.includes(\"claude\")`, no model-name regexes, no per-model lookup tables (effort ladders, pricing, context windows, modalities, API routing, quirk flags). All of it belongs in the KDL rule tree at `packages/catalog/src/compat/rules/`, compiled by `bun run gen:compat` into the committed `rules.json` and resolved at build time via `resolveModelPolicy`/`buildModel`.\n\nOwnership strata (see `src/compat/rules/README.md`):\n\n- `taxonomy/*.kdl` \u2014 identity: class membership, families, revision extraction, reviewed overrides, suffix collapse.\n- `classes/*.kdl` \u2014 model-lineage truths (behavior inherent to a model line, on any host).\n- `providers/*.kdl` \u2014 deployment contracts (behavior a host imposes), plus documented exact-id residue.\n- `runtime/behavior.kdl` \u2014 heuristics that run before/outside exact model lookup (`api-routes`, `model-limits`, `exclude-models`, `pricing-peer`, hosted defaults).\n\nRules for TS code:\n\n- Branching on model identity in TS is allowed **only** through structured facts from `classifyModel()` (`class`/`family`/`revision`/effort facts) \u2014 never through string matching on ids, and prefer a KDL axis when one can express the policy.\n- Discovery mappers map authoritative upstream fields as reported; seed neutral values only for fields the upstream omits or misreports **and** KDL explicitly owns via a correction axis (`input-modalities`, `cost-patch`, `limits-patch`, `context-window-floor`, thinking axes). Assert rule-owned corrections through `buildModel`; raw discovery specs remain the right assertion surface for parsing/normalization contracts.\n- An id that no selector can isolate gets an exact-id `models` residue rule with a comment \u2014 never a special case in TS.\n- Equal-rank rule overlaps throw `AmbiguousOverlapError` at resolve time; fix with an explicit `priority=` in KDL, not code.\n- After editing rules: `bun run gen:compat` and commit `rules.json` alongside the `.kdl` change.\n\n## Shell Command Behavior Lives in the Builtins\n\n**NEVER pattern-match bash command text in TypeScript** to detect, rewrite, or annotate what a command does (flag misuse, argument quirks, output fixes). Regexes and tokenizers over the raw string miss quoting, expansion, variables, aliases, and wrappers (`xargs`, `timeout`), and drift from the utility's real argument model.\n\nFix the command in its Rust builtin, `crates/builtins/src/<cmd>.rs`: `rewrite_argv` sees the expanded argv before clap parses it and can refuse with a usage error; `run` owns output and diagnostics. Derive flag facts (which options take values, aliases) from the utility's clap `Command`, never a copied table. Example: `refuse_grep_recursion` in `crates/builtins/src/rg.rs` rejects grep-style `rg -rn`.\n\n## Generated Files\n\n**NEVER edit `packages/catalog/src/models.json` directly.** It is generated from upstream sources (stencil.so, provider catalog discovery, OpenCode docs) by `packages/catalog/scripts/generate-models.ts` and the descriptors/resolvers in `packages/catalog/src/provider-models/`. Hand-edits get overwritten on the next regen. The same applies to `packages/catalog/src/compat/rules.json`, compiled from the KDL tree by `bun run gen:compat`.\n\nTo change an entry, fix the source:\n\n- **Model/provider policy** (identity, thinking ladders, wire quirks, modality/limit/pricing corrections, API routing, roster exclusions) \u2192"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 4175,
+      "line_count": 101,
+      "truncated": false,
+      "excerpt": "# Contributing to omp\n\nPull requests are welcome. Keep them focused, understand the work you submit,\nand be prepared to explain and maintain it.\n\n> [!NOTE]\n> Pull requests are **temporarily open to everyone** as a trial. We previously\n> required a vouch before accepting PRs; that requirement is lifted for now\n> while we evaluate how open contributions go. Depending on the results, the\n> vouch system may return.\n\n## Before you start\n\n### Small changes\n\nBug fixes, documentation updates, and narrowly scoped improvements can go\nstraight to a pull request.\n\n### Major changes\n\nDiscuss major features and broad architectural or behavioral changes in\n[Discord](https://discord.gg/4NMW9cdXZa) **before writing the implementation**.\nThis includes new subsystems, large UI changes, new dependencies, and changes\nthat span several packages. A GitHub issue is not a substitute for this\ndiscussion, and prior discussion does not guarantee that a pull request will be\nmerged.\n\n### Do not open an issue for work you are about to submit\n\nIf you intend to implement a change yourself, **do not create an issue for it\nfirst**. robomp treats actionable issues as work to pick up and may start the\nsame fix in parallel, wasting compute and maintainer time.\n\nOpen an issue when you are reporting a problem or proposing work that you are\nnot already turning into a pull request. If a relevant issue already exists,\nlink it from your pull request instead of creating another one.\n\n## AI-assisted contributions\n\nAI agents are welcome as tools, not as unattended contributors. Do not give an\nagent a vague goal and submit whatever it produces.\n\nBefore opening a pull request, you must:\n\n- constrain the agent to the agreed scope and reject unrelated changes;\n- review every changed file and understand the resulting behavior;\n- run the relevant checks and exercise the changed behavior yourself; and\n- submit the pull request only after that review, rather than letting an agent\n  publish it autonomously.\n\nYou are responsible for the code, regardless of who or what generated it.\n\n## Pull request requirements\n\nEvery pull request body **MUST include at least one sentence written by you, in\nyour own words**, explaining what changed and why. A generated summary, pasted\nagent transcript, or checklist alone does not satisfy this requirement.\n\nOne honest line is enough:\n\n> I reviewed the full diff; this change fixes duplicate PR reviews by reusing\n> the existing delivery guard.\n\nYou **MUST verify that the change works as intended**. `bun check` and automated\ntests are expected where relevant, but they are not proof that the behavior\nworks. Exercise the changed path yourself and report the exact scenario and\nresult in the pull request:\n\n- for a bug fix, reproduce the bug and confirm the same reproduction no longer\n  fails;\n- for a feature, launch the product and use the feature end to end; and\n- for a UI change, interact with it and inspect the rendered result.\n\n\u201c`bun check` passes\u201d by itself is not sufficient verification. For coding-agent\ndevelopment commands and repository structure, see\n[`packages/coding-agent/DEVELOPMENT.md`](packages/coding-agent/DEVELOPMENT.md).\n\nKeep each pull request to one logical change. Avoid unrelated cleanup,\ndrive-by refactors, generated noise, or features that were not part of the\nagreed scope.\n\n## Contribution licensing\n\nA contribution intentionally submitted for inclusion in OMP is licensed under\nthe MIT License.\n\nThis policy does not relicense third-party or vendored code. You must have the\nright to submit your contribution and must preserve applicable copyright,\nlicense, attribution, and notice material. Submitting a contribution does not\nrequire signing a Contributor License Agreement (CLA) or certifying a\nDeveloper Certificate of Origin (DCO).\n\n## Review\n\nMaintainers review the submitted behavior and the contributor's understanding\nof it\u2014not the volume of generated code. Respond to review feedback yourself,\nand only apply suggestions you have checked.\n\nPull requests may be closed when they skip required prior discussion, lack the\nhuman-written explanation, contain unreviewed agent output, or mix unrelated\nchanges.\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 48629,
+      "line_count": 740,
+      "truncated": true,
+      "excerpt": "<p align=\"center\">\n  <img src=\"https://github.com/can1357/oh-my-pi/blob/main/assets/hero.png?raw=true\" alt=\"omp\">\n</p>\n\n<p align=\"center\">\n  <strong>A coding agent with the IDE wired in.</strong>\n  <strong><a href=\"https://omp.sh\">omp.sh</a></strong>\n</p>\n\n<p align=\"center\">\n  Language: <strong>English</strong> | <a href=\"README.zh-CN.md\">\u7b80\u4f53\u4e2d\u6587</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/@oh-my-pi/pi-coding-agent\"><img src=\"https://img.shields.io/npm/v/@oh-my-pi/pi-coding-agent?style=flat&colorA=222222&colorB=CB3837\" alt=\"npm version\"></a>\n  <a href=\"https://github.com/can1357/oh-my-pi/blob/main/packages/coding-agent/CHANGELOG.md\"><img src=\"https://img.shields.io/badge/changelog-keep-E05735?style=flat&colorA=222222\" alt=\"Changelog\"></a>\n  <a href=\"https://github.com/can1357/oh-my-pi/actions\"><img src=\"https://img.shields.io/github/actions/workflow/status/can1357/oh-my-pi/ci.yml?style=flat&colorA=222222&colorB=3FB950\" alt=\"CI\"></a>\n  <a href=\"https://github.com/can1357/oh-my-pi/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/can1357/oh-my-pi?style=flat&colorA=222222&colorB=58A6FF\" alt=\"License\"></a>\n  <a href=\"https://www.typescriptlang.org\"><img src=\"https://img.shields.io/badge/TypeScript-3178C6?style=flat&colorA=222222&logo=typescript&logoColor=white\" alt=\"TypeScript\"></a>\n  <a href=\"https://www.rust-lang.org\"><img src=\"https://img.shields.io/badge/Rust-DEA584?style=flat&colorA=222222&logo=rust&logoColor=white\" alt=\"Rust\"></a>\n  <a href=\"https://bun.sh\"><img src=\"https://img.shields.io/badge/runtime-Bun-f472b6?style=flat&colorA=222222\" alt=\"Bun\"></a>\n  <a href=\"https://discord.gg/4NMW9cdXZa\"><img src=\"https://img.shields.io/badge/Discord-5865F2?style=flat&colorA=222222&logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n<p align=\"center\">\n  Built by <a href=\"https://stencil.so\">Stencil Labs</a> \u00b7 Fork of <a href=\"https://github.com/badlogic/pi-mono\">Pi</a> by <a href=\"https://github.com/mariozechner\">@mariozechner</a>\n</p>\n\nThe most capable agent surface that ships. Continuously tuned by real-world use \u2014 complete out of the box, open all the way down.\n\n**60+** providers \u00b7 **31** built-in tools \u00b7 **14** lsp ops \u00b7 **28** dap ops \u00b7 **~80k** lines of Rust core.\n\n> [!NOTE]\n> Pull requests are **temporarily open to everyone** as a trial. We previously\n> required a vouch before accepting PRs; that requirement is lifted for now\n> while we evaluate how open contributions go. Depending on the results, the\n> vouch system may return.\n\n## Install\n\n**macOS \u00b7 Linux**\n\n```sh\ncurl -fsSL https://omp.sh/install | sh\n```\n\nThe install scripts fetch the prebuilt binary from `build.stencil.so` and check its SHA-256 before installing it; pass `--source` (PowerShell: `-Source`) to install the package with bun instead. Pin a release with `curl -fsSL https://omp.sh/install | sh -s -- --binary --ref v<version>` (PowerShell: `-Binary -Ref v<version>`).\n\n> **Alpine / musl:** the prebuilt musl binary links `libstdc++`/`libgcc` dynamically, which stock Alpine does not ship. Install them first: `apk add libstdc++ libgcc`.\n\n**Homebrew**\n\n```sh\nbrew install can1357/tap/omp\n```\n\n**Bun (recommended)**\n\n```sh\nbun install -g @oh-my-pi/pi-coding-agent\n```\n\n**Nix**\n\n```sh\n# Run without installing\nnix run github:can1357/oh-my-pi\n\n# Or install into the active profile (Nix < 2.30: `nix profile install`)\nnix profile add github:can1357/oh-my-pi\n```\n\nFlake consumers can use `packages.<system>.omp`, `overlays.default`, `nixosModules.default`, or `homeManagerModules.default`. A Home Manager configuration can install OMP and own its settings declaratively:\n\n```nix\n{\n  inputs.omp.url = \"github:can1357/oh-my-pi\";\n\n  # In your Home Manager module:\n  imports = [ inputs.omp.homeManagerModules.default ];\n  programs.omp = {\n    enable = true;\n    settings.startup.quiet = true;\n  };\n}\n```\n\n**Windows (PowerShell)**\n\n```powershell\nirm https://omp.sh/install.ps1 | iex\n```\n\n**Pinned versions (mise)**\n\n```sh\nmise use -g github:can1357/oh-my-pi\n```\n\nmacOS \u00b7 Linux \u00b7 Windows \u00b7 bun \u2265 1.4.4\n\n### Uninstall\n\n```sh\ncurl -fsSL https://omp.sh/install | sh -s -- --uninstall\n```\n\n```powershell\n& ([scriptblock]::Create((irm https://omp.sh/install.ps1))) -Uninstall\n```\n\nThe uninstaller removes what the install scripts installed: the standalone binary (`~/.local/bin/omp`, or `$PI_INSTALL_DIR/omp`; on Windows `%LOCALAPPDATA%\\omp\\omp.exe` and the user `PATH` entry the installer added) or the bun global package. It also removes an npm global install of `@oh-my-pi/pi-coding-agent`. For a Homebrew install it prints `brew uninstall omp` for you to run.\n\nomp keeps its state in `~/.omp` (`$HOME/$PI_CONFIG_DIR` when that is set, plus `$XDG_*_HOME/omp` if you ran `omp config init-xdg`): sessions, settings, credentials, caches, and the git worktrees omp created. The uninstaller keeps that state unless you confirm its prompt, which only interactive runs show (PowerShell, or `sh install.sh --uninstall`); `curl \u2026 | sh` runs never prompt, so they never delete it on their own. Pass `--purge` (PowerShell: `-Purge`) to uninstall and delete the state without a prompt. Shell completion files and `PATH` lines you added yourself stay in place.\n\n### Shell completions\n\n`omp` generates its own completion scripts for **bash**, **zsh**, and **fish** from the live command/flag metadata, so they never drift from the actual CLI. Subcommands, flags, and enum values complete statically; model names (`--model`, `--smol`, `--slow`, `--plan`) resolve against the bundled model catalog and `--resume` against your on-disk sessions.\n\n```sh\n# zsh \u2014 add to ~/.zshrc (or write the output into a file on your $fpath)\neval \"$(omp completions zsh)\"\n\n# bash \u2014 add to ~/.bashrc\neval \"$(omp completions bash)\"\n\n# fish\nomp completions fish > ~/.config/fish/completions/omp.fish\n```\n\n## Every tool, _benchmaxxed_.\n\nEdits that land on the first attempt. Reads that summarize files instead of dumping their content. Searches that return instantly. Pick any model \u2014 omp will g"
+    },
+    "package.json": {
+      "path": "package.json",
+      "size_bytes": 9655,
+      "line_count": 198,
+      "truncated": true,
+      "excerpt": "{\n\t\"name\": \"omp\",\n\t\"private\": true,\n\t\"homepage\": \"https://omp.sh\",\n\t\"license\": \"MIT\",\n\t\"author\": { \"name\": \"Stencil Labs, Inc.\", \"url\": \"https://stencil.so\" },\n\t\"workspaces\": {\n\t\t\"packages\": [\n\t\t\t\"packages/*\",\n\t\t\t\"python/robomp/web\"\n\t\t],\n\t\t\"catalog\": {\n\t\t\t\"@babel/generator\": \"^8.1.3\",\n\t\t\t\"@babel/parser\": \"^8.1.3\",\n\t\t\t\"@babel/traverse\": \"^8.1.3\",\n\t\t\t\"@babel/types\": \"^8.1.3\",\n\t\t\t\"@napi-rs/cli\": \"3.11.1\",\n\t\t\t\"@oh-my-pi/omp-stats\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/omptype\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-agent-core\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-ai\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-catalog\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-coding-agent\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-mnemopi\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-natives\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-tui\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-utils\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/pi-wire\": \"19.6.1\",\n\t\t\t\"@oh-my-pi/snapcompact\": \"19.6.1\",\n\t\t\t\"@opentelemetry/api\": \"^1.10.0\",\n\t\t\t\"@opentelemetry/context-async-hooks\": \"3.1.1\",\n\t\t\t\"@opentelemetry/exporter-logs-otlp-proto\": \"^0.301.2\",\n\t\t\t\"@opentelemetry/exporter-metrics-otlp-proto\": \"^0.301.2\",\n\t\t\t\"@opentelemetry/exporter-trace-otlp-proto\": \"^0.301.2\",\n\t\t\t\"@opentelemetry/resources\": \"3.1.1\",\n\t\t\t\"@opentelemetry/sdk-logs\": \"3.1.1\",\n\t\t\t\"@opentelemetry/sdk-metrics\": \"3.1.1\",\n\t\t\t\"@opentelemetry/sdk-trace\": \"3.1.1\",\n\t\t\t\"@tailwindcss/vite\": \"^4.3.5\",\n\t\t\t\"@types/bun\": \"^1.4.5\",\n\t\t\t\"@types/react\": \"^19.3.1\",\n\t\t\t\"@types/react-dom\": \"^19.2.3\",\n\t\t\t\"fastembed\": \"3.0.0\",\n\t\t\t\"katex\": \"^0.19.1\",\n\t\t\t\"kitty-vt-wasm\": \"^0.2.0\",\n\t\t\t\"lint-staged\": \"^17.6.2\",\n\t\t\t\"lucide-react\": \"^1.79.0\",\n\t\t\t\"onnxruntime-node\": \"1.21.0\",\n\t\t\t\"oxfmt\": \"^0.80.0\",\n\t\t\t\"oxlint\": \"^1.95.0\",\n\t\t\t\"prettier\": \"^3.10.1\",\n\t\t\t\"puppeteer-core\": \"25.18.1\",\n\t\t\t\"react\": \"19.3.1\",\n\t\t\t\"react-dom\": \"19.3.1\",\n\t\t\t\"regexp-tree\": \"^0.1.27\",\n\t\t\t\"solid-js\": \"^1.9.20\",\n\t\t\t\"tailwindcss\": \"^4.3.5\",\n\t\t\t\"ts-morph\": \"^28.0.0\",\n\t\t\t\"typescript\": \"^7.0.2\",\n\t\t\t\"vite\": \"^8.3.8\",\n\t\t\t\"vite-plugin-solid\": \"^2.11.17\",\n\t\t\t\"yaml\": \"^2.9.1\"\n\t\t}\n\t},\n\t\"type\": \"module\",\n\t\"scripts\": {\n\t\t\"setup\": \"bun scripts/setup.ts\",\n\t\t\"dev\": \"bun --cwd=packages/coding-agent src/cli.ts\",\n\t\t\"dev:timing\": \"PI_TIMING=x bun --cwd=packages/coding-agent src/cli.ts\",\n\t\t\"stats\": \"bun --cwd=packages/coding-agent src/cli.ts stats\",\n\t\t\"collab:web:dev\": \"bun --cwd=packages/collab-web run dev\",\n\t\t\"collab:relay\": \"bun --cwd=packages/collab-web run relay\",\n\t\t\"collab:mock-host\": \"bun --cwd=packages/collab-web run mock-host\",\n\t\t\"collab:web:build\": \"bun --cwd=packages/collab-web run build\",\n\t\t\"site:dev\": \"bun --cwd=site run dev\",\n\t\t\"site:deploy\": \"bun --cwd=site run deploy\",\n\t\t\"meta\": \"bun --cwd=packages/metaharness run dev\",\n\t\t\"claude:trace\": \"bun scripts/claude-trace.ts\",\n\t\t\"build\": \"bun run --workspaces --if-present build\",\n\t\t\"build:native\": \"bun --cwd=packages/natives run build\",\n\t\t\"test\": \"bun scripts/ci-test-ts.ts local\",\n\t\t\"test:ts\": \"bun scripts/ci-test-ts.ts local-ts\",\n\t\t\"test:tern\": \"OMP_REQUIRE_TERN=1 bun test packages/coding-agent/test/tern-interactions.test.ts\",\n\t\t\"test:rs\": \"bun scripts/run-rs-task.ts test:rs\",\n\t\t\"check\": \"bun run --parallel check:ts check:rs\",\n\t\t\"check:ts\": \"bun run check:tools && bun run gen:prompts && bun run --filter './packages/*' --sequential --if-present check:types\",\n\t\t\"check:tools\": \"oxlint . && oxfmt --check 'packages/*/src/**/*.{ts,tsx}' 'packages/*/{test,bench,examples,scripts}/**/*.ts' 'packages/*/*.ts' 'scripts/**/*.ts'\",\n\t\t\"check:rs\": \"bun scripts/run-rs-task.ts check:rs\",\n\t\t\"lint\": \"bun run --parallel lint:ts lint:rs\",\n\t\t\"lint:ts\": \"bun run --parallel lint:tools && bun run --workspaces --if-present lint\",\n\t\t\"lint:tools\": \"oxlint .\",\n\t\t\"lint:rs\": \"bun scripts/run-rs-task.ts lint:rs\",\n\t\t\"fmt\": \"bun run --parallel fmt:ts fmt:rs\",\n\t\t\"fmt:ts\": \"bun run fmt:tools && bun run --workspaces --if-present fmt\",\n\t\t\"fmt:tools\": \"oxfmt 'packages/*/src/**/*.{ts,tsx}' 'packages/*/{test,bench,examples,scripts}/**/*.ts' 'packages/*/*.ts' 'scripts/**/*.ts'\",\n\t\t\"fmt:rs\": \"bun scripts/run-rs-task.ts fmt:rs\",\n\t\t\"fix\": \"bun run --parallel fix:ts fix:rs\",\n\t\t\"fix:all\": \"bun run --parallel fix:ts:all fix:rs fix:changelogs\",\n\t\t\"fix:ts\": \"bun run fix:tools && bun run --workspaces --if-present fix\",\n\t\t\"fix:ts:all\": \"bun run fix:tools:all && bun run --workspaces --if-present fix\",\n\t\t\"fix:tools\": \"oxlint --fix --fix-suggestions . && bun run fmt:tools\",\n\t\t\"fix:tools:all\": \"oxlint --fix --fix-suggestions . && bun run fmt:tools\",\n\t\t\"fix:changelogs\": \"bun scripts/fix-changelogs.ts\",\n\t\t\"fix:rs\": \"bun scripts/run-rs-task.ts fix:rs\",\n\t\t\"ci:check:full\": \"bun run check:ts\",\n\t\t\"ci:test:full\": \"bun run ci:test:ts && OMP_FORCE_RUST_TASKS=1 bun run test:rs\",\n\t\t\"ci:test:ts\": \"bun scripts/ci-test-ts.ts all\",\n\t\t\"ci:test:ts:workspace\": \"bun scripts/ci-test-ts.ts workspace\",\n\t\t\"ci:test:ts:native\": \"bun scripts/ci-test-ts.ts native\",\n\t\t\"ci:test:coding-agent:singleton\": \"bun scripts/ci-test-ts.ts coding-agent-singleton\",\n\t\t\"ci:test:coding-agent:ui\": \"bun scripts/ci-test-ts.ts coding-agent-ui\",\n\t\t\"ci:test:coding-agent:runtime\": \"bun scripts/ci-test-ts.ts coding-agent-runtime\",\n\t\t\"ci:test:coding-agent:native\": \"bun scripts/ci-test-ts.ts coding-agent-native\",\n\t\t\"ci:test:coding-agent:heavy\": \"bun scripts/ci-test-ts.ts coding-agent-heavy\",\n\t\t\"ci:test:smoke\": \"bun packages/coding-agent/src/cli.ts --version && bun packages/coding-agent/src/cli.ts --help && bun packages/coding-agent/src/cli.ts stats --help && bun packages/coding-agent/src/cli.ts --smoke-test\",\n\t\t\"ci:test:install-methods\": \"bash scripts/install-tests/run-ci.sh\",\n\t\t\"ci:release:build-binaries\": \"bun scripts/ci-release-build-binaries.ts\",\n\t\t\"ci:release:checksums\": \"bun scripts/ci-release-checksums.ts\",\n\t\t\"ci:release:publish\": \"bun scripts/ci-release-publish.ts\",\n\t\t\"ci:release:publish-native-leaf\": \"bun scripts/ci-release-publish.ts --native-leaf\",\n\t\t\"bench:gen-fixtures\": \"bun --cwd=packages/typescript-edit-benchmark run src/generate.ts --typescript-dir /tmp/typescript-source --count-per-type 8\",\n\t\t\"stats:sync\": \"python3 scripts/session-stats/sync.py\",\n\t\t\"stats:tools\": \"python3 scripts/session-stats/analyze.py tools\",\n\t\t\""
+    },
+    "Cargo.toml": {
+      "path": "Cargo.toml",
+      "size_bytes": 32618,
+      "line_count": 521,
+      "truncated": true,
+      "excerpt": "[workspace]\n# Explicit, not `crates/*`: a glob member that resolves to a directory\n# without a Cargo.toml (a deleted crate whose dir survives `git reset --hard`\n# because an ignored file stayed behind) is a hard error that fails the whole\n# workspace, not a skipped entry.\nmembers = [\n   \"crates/ast\",\n   \"crates/builtins\",\n   \"crates/diff\",\n   \"crates/edit\",\n   \"crates/iso\",\n   \"crates/natives\",\n   \"crates/predict\",\n   \"crates/shell\",\n   \"crates/vcs\",\n   \"crates/vfs\",\n   \"crates/voice\",\n   \"crates/web\",\n   \"crates/xfs\",\n   \"crates/vendor/candle-metal-kernels\",\n   \"crates/vendor/grep-searcher\",\n   \"crates/vendor/jaq-core\",\n   \"crates/vendor/jaq-json\",\n   \"crates/vendor/jaq-std\",\n   \"crates/vendor/napi\",\n   \"crates/vendor/tree-sitter-go\",\n]\nresolver = \"3\"\n\n[workspace.package]\nversion = \"19.6.1\"\nedition = \"2024\"\nrust-version = \"1.101\"\nlicense = \"MIT\"\nauthors = [\"Stencil Labs, Inc.\"]\nhomepage = \"https://omp.sh/\"\nrepository = \"https://github.com/can1357/oh-my-pi\"\n\n[patch.crates-io]\n# Backport Metal 4.1 shader support without upgrading the Candle stack.\ncandle-metal-kernels = { path = \"crates/vendor/candle-metal-kernels\" }\n# grep-searcher 0.1.17 (latest release) searches either a blocking `io::Read`\n# or a whole slice; the vendored copy adds the chunk-fed `search_push` (see its\n# README.md).\ngrep-searcher = { path = \"crates/vendor/grep-searcher\" }\n# jaq-core 3.1.2, jaq-json 2.0.3 and jaq-std 3.0.4 back pi's `jq` builtin. The\n# vendored copies poll cancellation inside filter evaluation and follow jq\n# 1.8's semantics where jaq's differ (see each crate's README.md).\njaq-core = { path = \"crates/vendor/jaq-core\" }\njaq-json = { path = \"crates/vendor/jaq-json\" }\njaq-std = { path = \"crates/vendor/jaq-std\" }\n# napi (through 3.16.3) pins every `bun test --isolate` realm through the\n# per-thread records of never-torn-down envs; the vendored copy releases them\n# (see its README.md).\nnapi = { path = \"crates/vendor/napi\" }\n# tree-sitter-go 0.25.0 (latest release) rejects Go 1.26 `new(expr)`; the\n# vendored copy carries the upstream grammar fix (see its README.md).\ntree-sitter-go = { path = \"crates/vendor/tree-sitter-go\" }\n\n[profile.release]\nopt-level = 3\nlto = \"fat\"\ncodegen-units = 1\nstrip = true\n# Unwind (not abort) so panics inside vendored code and native tasks stay\n# recoverable at the appropriate boundary: the uutils boundary\n# (omp-shell coreutils) turns a panic into a failed command, and the\n# `task::blocking` wrapper in `crates/natives/src/task.rs` catches unwinds\n# inside `Blocking::compute` before they cross napi-rs's async-work\n# `extern \"C\"` callback (napi `src/async_work.rs:109`) so they surface as\n# rejected JS Promises instead of forced process aborts under Rust's C-unwind\n# rules (RFC 2945, stable since 1.81). napi-rs does NOT install its own\n# per-call `catch_unwind` on the `Task`/`AsyncTask` path; the tokio-future\n# path (`env.spawn_future`) is guarded upstream. Recoverable uutils panics\n# are kept out of the crash report by the crash hook\n# (see crates/natives/src/crash_handler.rs).\npanic = \"unwind\"\n\n# Share host and target dependency units in release builds.\n[profile.release.package.\"*\"]\nopt-level = 3\ncodegen-units = 1\n\n[profile.ci]\ninherits = \"release\"\nlto = \"thin\"\ncodegen-units = 16\ndebug = false\nstrip = \"symbols\"\n# Safe here only because `debug = false` leaves no debuginfo to lose. Never\n# copy this line into a profile that sets `debug` \u2014 see [profile.dev] below.\nsplit-debuginfo = \"off\"\n\n[profile.ci.package.\"*\"]\nopt-level = 3\ncodegen-units = 16\n\n[profile.local]\ninherits = \"release\"\n# No LTO: the local addon is rebuilt on every edit, and thin LTO made each\n# rebuild spend minutes in a silent link of the cdylib while defeating\n# incremental. Shipped addons build through Bazel; `ci` keeps thin LTO.\nlto = false\ncodegen-units = 16\nincremental = true\nstrip = false\n[profile.local.package.\"*\"]\nopt-level = 3\ncodegen-units = 16\n\n# `release` codegen with symbols kept for `perf`/`samply`/Instruments. Full\n# opt-level so timings match production; only the binary size differs.\n# `cargo build --profile profiling`.\n[profile.profiling]\ninherits = \"release\"\n# Pinned rather than inherited: a user-global config may turn `release` LTO\n# off, and profiles must match what ships.\nlto = \"fat\"\ndebug = \"line-tables-only\"\nsplit-debuginfo = \"unpacked\"\nstrip = false\n\n[profile.dev]\nopt-level = 0\nlto = false\ncodegen-units = 256\nincremental = true\ndebug = \"line-tables-only\"\n# Mach-O keeps DWARF in the .o files and points at them from the executable's\n# debug map (N_OSO); `unpacked` is what retains those .o files. Setting this to\n# \"off\" silently strips file:line from backtrace frames in our own crates,\n# because ld64 never merges DWARF into the binary. The `panicked at foo.rs:3`\n# header survives via #[track_caller] and hides the loss. Linux: split DWARF\n# (.dwo) rather than debuginfo packed into every rlib. Windows: no-op (PDB).\nsplit-debuginfo = \"unpacked\"\n\n# Deps compile optimized once and cache; your own crates stay fast.\n[profile.dev.package.\"*\"]\nopt-level = 2\ncodegen-units = 256\ndebug = false\n\n# omp's shell engine recurses per nesting level (arithmetic, parser);\n# unoptimized frames overflow the 2 MiB test-thread stack before its recursion\n# limits hit.\n[profile.dev.package.omp-shell]\nopt-level = 1\n\n[workspace.lints.rust]\n# \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n# Rust Lint Levels\n# \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmismatched_lifetime_syntaxes = \"allow\"\n\n[workspace.lints.clippy]\n# \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n# Base Lint Levels\n# \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nall = { level = \"warn\", priority = -1 }\ncorrectness = { level = \"deny\", priority = -1 }\nnursery = { level = \"warn\", priority = -1 }\npedantic = { level = \"warn\", priority = -1 }\nperf = { level = \"warn\", priority = -1 }\nstyle = { level = \"warn\", priority = -1 }\nsuspicious = { "
+    },
+    ".oxlintrc.json": {
+      "path": ".oxlintrc.json",
+      "size_bytes": 1660,
+      "line_count": 61,
+      "truncated": false,
+      "excerpt": "{\n\t\"$schema\": \"./node_modules/oxlint/configuration_schema.json\",\n\t\"categories\": {\n\t\t\"correctness\": \"warn\"\n\t},\n\t\"rules\": {\n\t\t\"eslint/prefer-const\": \"error\",\n\t\t\"eslint/no-unused-vars\": [\n\t\t\t\"warn\",\n\t\t\t{\n\t\t\t\t\"argsIgnorePattern\": \"^_\",\n\t\t\t\t\"varsIgnorePattern\": \"^_\",\n\t\t\t\t\"caughtErrorsIgnorePattern\": \"^_\",\n\t\t\t\t\"destructuredArrayIgnorePattern\": \"^_\"\n\t\t\t}\n\t\t],\n\t\t\"unicorn/no-thenable\": \"warn\",\n\t\t\"eslint/no-unused-private-class-members\": \"warn\",\n\t\t\"eslint/no-eval\": \"warn\",\n\t\t\"eslint/no-shadow-restricted-names\": \"warn\",\n\t\t\"eslint/no-template-curly-in-string\": \"warn\",\n\t\t\"react/no-array-index-key\": \"warn\",\n\t\t\"typescript/no-explicit-any\": \"off\",\n\t\t\"eslint/no-control-regex\": \"off\",\n\t\t\"typescript/no-empty-interface\": \"off\",\n\t\t\"typescript/no-non-null-assertion\": \"off\",\n\t\t\"typescript/no-this-alias\": \"off\",\n\t\t\"eslint/no-unmodified-loop-condition\": \"off\",\n\t\t\"eslint/no-unused-expressions\": \"off\"\n\t},\n\t\"ignorePatterns\": [\n\t\t\"**/vendor/**\",\n\t\t\"**/node_modules/**\",\n\t\t\"**/test-sessions.ts\",\n\t\t\"**/agent_pb.ts\",\n\t\t\"**/devin-gen/**\",\n\t\t\"packages/natives/native/index.d.ts\",\n\t\t\"packages/catalog/src/discovery/cursor-proto.ts\",\n\t\t\"packages/catalog/src/discovery/devin-proto.ts\",\n\t\t\"packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts\",\n\t\t\".worktrees/**\",\n\t\t\".wt/**\",\n\t\t\".omp/**\",\n\t\t\"crates/**\",\n\t\t\"docs/**\",\n\t\t\"python/**\",\n\t\t\"sdk/**\",\n\t\t\"types/**\",\n\t\t\"packages/browser-relay/extension/**\",\n\t\t\"packages/natives/native/**\",\n\t\t\"packages/metaharness/adapters/**\",\n\t\t\"packages/collab-web/test/**\",\n\t\t\"packages/stats/test/**\",\n\t\t\"packages/snapcompact/research/**\",\n\t\t\"packages/coding-agent/src/export/html/**\",\n\t\t\"**/*.js\",\n\t\t\"**/*.mjs\",\n\t\t\"**/*.cjs\",\n\t\t\"**/*.d.ts\"\n\t]\n}"
+    }
+  },
+  "workflow_samples": {
+    "ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 73624,
+      "line_count": 1396,
+      "truncated": true,
+      "excerpt": "name: CI\n\non:\n   push:\n      branches: [main]\n      paths:\n         - \"packages/**\"\n         - \"crates/**\"\n         - \"scripts/**\"\n         - \".omp/tools/**\"\n         - \".omp/tests/**\"\n         - \"bazel/**\"\n         - \"MODULE.bazel\"\n         - \"MODULE.bazel.lock\"\n         - \"BUILD.bazel\"\n         - \".bazelrc\"\n         - \".bazelignore\"\n         - \".bazelversion\"\n         - \"Cargo.toml\"\n         - \"Cargo.lock\"\n         - \"deny.toml\"\n         - \"about.toml\"\n         - \"LICENSE\"\n         - \"rust-toolchain.toml\"\n         - \"rustfmt.toml\"\n         - \"tsconfig.base.json\"\n         - \"tsconfig.json\"\n         - \"tsconfig.tools.json\"\n         - \"types/**\"\n         # A root dependency change (lockfile/catalog/patches) affects every\n         # job; without these a lockfile-only push shipped untested \u2014 and a\n         # release retagged onto such a commit never triggered its run.\n         - \"bun.lock\"\n         - \"bunfig.toml\"\n         - \"package.json\"\n         - \"patches/**\"\n         - \".github/**\"\n   pull_request:\n      branches: [main, omp2]\n      paths:\n         - \"packages/**\"\n         - \"crates/**\"\n         - \"scripts/**\"\n         - \".omp/tools/**\"\n         - \".omp/tests/**\"\n         - \"bazel/**\"\n         - \"MODULE.bazel\"\n         - \"MODULE.bazel.lock\"\n         - \"BUILD.bazel\"\n         - \".bazelrc\"\n         - \".bazelignore\"\n         - \".bazelversion\"\n         - \"Cargo.toml\"\n         - \"Cargo.lock\"\n         - \"deny.toml\"\n         - \"about.toml\"\n         - \"LICENSE\"\n         - \"rust-toolchain.toml\"\n         - \"rustfmt.toml\"\n         - \"tsconfig.base.json\"\n         - \"tsconfig.json\"\n         - \"tsconfig.tools.json\"\n         - \"types/**\"\n         - \"bun.lock\"\n         - \"bunfig.toml\"\n         - \"package.json\"\n         - \"patches/**\"\n         - \".github/**\"\n   workflow_dispatch:\n      inputs:\n         skip_npm:\n            description: \"Skip npm publish\"\n            type: boolean\n            default: false\n         # A main push takes the mode from its release commit's `Signing:`\n         # line (scripts/release.ts --signing), else required.\n         signing:\n            description: \"Release signing: best-effort ships a file unsigned when signing it fails, required fails the release, skip signs nothing\"\n            type: choice\n            options: [best-effort, required, skip]\n            default: required\n\n# Release runs publish a `v*` tag pushed atomically with main HEAD; sharing\n# the cheap branch-wide `CI-refs/heads/main` group meant a later main push\n# silently cancelled the in-flight release and left the tag without a GitHub\n# Release or npm publish (#2564). Detect release runs at workflow-scheduling\n# time via the release-script commit subject (`chore: bump version to vX.Y.Z`),\n# via `v*` tag-ref dispatches, and via manual dispatches whose tag-on-HEAD\n# status is only known after checkout; scope them to a per-sha group with no\n# cancellation. Every other event keeps branch-wide cancellation for PR/main churn.\nconcurrency:\n   group: \"${{ github.workflow }}-${{ (startsWith(github.event.head_commit.message, 'chore: bump version to ') || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && format('release-{0}', github.sha) || github.ref }}\"\n   cancel-in-progress: \"${{ !(startsWith(github.event.head_commit.message, 'chore: bump version to ') || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') }}\"\n\nenv:\n   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n   # native_addons builds the linux-x64 addon TS jobs need; native_addons_cross\n   # builds the rest. Together they must equal //:natives-all (checked in the\n   # cross job), so a filegroup addition cannot silently skip both.\n   NATIVES_X64_TARGETS: natives-linux-x64\n   NATIVES_CROSS_TARGETS: natives-darwin-arm64 natives-darwin-x64 natives-linux-arm64 natives-linux-musl-arm64 natives-linux-musl-x64 natives-win32-arm64 natives-win32-x64\n   # Per-test wall-clock ceiling (seconds) for scripts/ci-test-ts.ts. The\n   # SQLite/subprocess-heavy coding-agent suites ran 1.5-2x slower on the\n   # previous self-hosted microVM runners, which put several cases\n   # (model-registry refresh, session fork, credential bridge) over the 30 s\n   # default on shared hosts; 120 s still catches a real hang.\n   OMP_TEST_TIMEOUT: \"120\"\n\npermissions:\n   contents: read\n\njobs:\n   # scripts/release.ts pushes the version-bump commit and its `v*` tag\n   # atomically (`git push --atomic origin refs/heads/main:refs/heads/main\n   # <sha>:refs/tags/v<versi"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-14T06:54:14Z",
+      "oldest": "2026-12-13T21:22:55Z"
+    },
+    "conventional_pct": 90.0,
+    "fix_revert_pct": 38.0,
+    "ai_coauthor_pct": 0.0,
+    "top_recent_authors": [
+      [
+        "can1357",
+        30
+      ],
+      [
+        "H4vC",
+        11
+      ],
+      [
+        "JustasMasiulis",
+        8
+      ],
+      [
+        "roboomp",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "5ab17fa1",
+        "date": "2026-12-14T06:54:14Z",
+        "author": "can1357",
+        "subject": "chore: bump version to 19.6.1",
+        "ai_signal": false
+      },
+      {
+        "sha": "3687e096",
+        "date": "2026-12-14T06:43:50Z",
+        "author": "can1357",
+        "subject": "chore: bump version to 19.6.1",
+        "ai_signal": false
+      },
+      {
+        "sha": "82e42fdc",
+        "date": "2026-12-14T06:36:41Z",
+        "author": "can1357",
+        "subject": "test(coding-agent): stabilized tern draft replacement",
+        "ai_signal": false
+      },
+      {
+        "sha": "6e59a616",
+        "date": "2026-12-14T06:23:36Z",
+        "author": "can1357",
+        "subject": "fix(coding-agent): fixed update cleanup retaining old Homebrew kegs on unrelated lsof warnings",
+        "ai_signal": false
+      },
+      {
+        "sha": "a0302eb3",
+        "date": "2026-12-14T05:23:27Z",
+        "author": "can1357",
+        "subject": "chore: rewrite changelog",
+        "ai_signal": false
+      },
+      {
+        "sha": "665bcfb0",
+        "date": "2026-12-14T01:42:40Z",
+        "author": "roboomp",
+        "subject": "fix(catalog): pruned retired ollama-cloud models via /api/tags",
+        "ai_signal": false
+      },
+      {
+        "sha": "843f369e",
+        "date": "2026-12-14T04:32:20Z",
+        "author": "can1357",
+        "subject": "fix(coding-agent): allowed 8-letter title card codes and shortened longer ones",
+        "ai_signal": false
+      },
+      {
+        "sha": "08aa6338",
+        "date": "2026-12-14T04:37:48Z",
+        "author": "can1357",
+        "subject": "fix(coding-agent): sent svg embeds natively as vectors",
+        "ai_signal": false
+      },
+      {
+        "sha": "7225e56f",
+        "date": "2026-12-14T03:53:44Z",
+        "author": "can1357",
+        "subject": "feat(coding-agent): folded notify-woken wait runs into one card",
+        "ai_signal": false
+      },
+      {
+        "sha": "36ce3127",
+        "date": "2026-12-14T03:50:45Z",
+        "author": "can1357",
+        "subject": "fix(catalog): classified gemini 4 tiers under their own families",
+        "ai_signal": false
+      },
+      {
+        "sha": "75629de0",
+        "date": "2026-12-14T03:23:33Z",
+        "author": "can1357",
+        "subject": "fix(tui): chipped file:line locations with comma-separated line lists",
+        "ai_signal": false
+      },
+      {
+        "sha": "0ddb7599",
+        "date": "2026-12-14T03:07:06Z",
+        "author": "can1357",
+        "subject": "fix(secrets): stopped flagging code pastes as high-entropy tokens",
+        "ai_signal": false
+      },
+      {
+        "sha": "145bd7ac",
+        "date": "2026-12-14T00:24:10Z",
+        "author": "H4vC",
+        "subject": "Merge PR #22812: fix(session): respect /clear reset boundaries in recovery, checkpoints, and step progress (@JustasMasiulis)",
+        "ai_signal": false
+      },
+      {
+        "sha": "40367d51",
+        "date": "2026-12-14T00:23:40Z",
+        "author": "H4vC",
+        "subject": "docs(session): note /clear boundary rule in findTailIndex",
+        "ai_signal": false
+      },
+      {
+        "sha": "2b7343ca",
+        "date": "2026-12-14T00:17:49Z",
+        "author": "H4vC",
+        "subject": "Merge remote-tracking branch 'origin/main' into pr-22812",
+        "ai_signal": false
+      },
+      {
+        "sha": "bc95ff84",
+        "date": "2026-12-14T00:17:31Z",
+        "author": "H4vC",
+        "subject": "fix(task): drop unreachable /clear handling from stepped subagent restore",
+        "ai_signal": false
+      },
+      {
+        "sha": "6727bf3f",
+        "date": "2026-12-13T23:35:04Z",
+        "author": "can1357",
+        "subject": "perf(coding-agent): redrew read group nodes in place while reads stream",
+        "ai_signal": false
+      },
+      {
+        "sha": "0629d095",
+        "date": "2026-12-13T23:28:19Z",
+        "author": "can1357",
+        "subject": "perf(coding-agent): rebuilt only changed transcript chunks per update",
+        "ai_signal": false
+      },
+      {
+        "sha": "afbce8b1",
+        "date": "2026-12-13T23:28:14Z",
+        "author": "can1357",
+        "subject": "perf(tui): visited only marked children when reconciling native trees",
+        "ai_signal": false
+      },
+      {
+        "sha": "7ac7dfdc",
+        "date": "2026-12-13T23:25:46Z",
+        "author": "can1357",
+        "subject": "perf(coding-agent): cached worker slow-mode lane status between changes",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "can1357",
+      "contributions": 16273
+    },
+    {
+      "login": "H4vC",
+      "contributions": 5814
+    },
+    {
+      "login": "roboomp",
+      "contributions": 4937
+    },
+    {
+      "login": "will-bogusz",
+      "contributions": 3359
+    },
+    {
+      "login": "badlogic",
+      "contributions": 1339
+    },
+    {
+      "login": "JamieJ5926",
+      "contributions": 938
+    },
+    {
+      "login": "sjawhar",
+      "contributions": 593
+    },
+    {
+      "login": "Xytronix",
+      "contributions": 473
+    },
+    {
+      "login": "eggpeat",
+      "contributions": 468
+    },
+    {
+      "login": "alphastorm",
+      "contributions": 459
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "v19.6.1",
+      "published_at": "2026-12-14T07:13:31Z",
+      "name": "v19.6.1"
+    },
+    {
+      "tag": "v19.6.0",
+      "published_at": "2026-12-13T02:12:50Z",
+      "name": "v19.6.0"
+    },
+    {
+      "tag": "v19.5.1",
+      "published_at": "2026-12-11T18:01:07Z",
+      "name": "v19.5.1"
+    },
+    {
+      "tag": "v19.5.0",
+      "published_at": "2026-12-11T11:23:29Z",
+      "name": "v19.5.0"
+    },
+    {
+      "tag": "v19.4.11",
+      "published_at": "2026-12-10T06:21:57Z",
+      "name": "v19.4.11"
+    }
+  ]
+}
