@@ -27,6 +27,7 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 | **Chunk 5** | Mobile, Terminal & Guardrail Specialists | `getpaseo/paseo`, `slopus/happy`, `manaflow-ai/cmux`, `smtg-ai/claude-squad`, `stackblitz-labs/bolt.diy`, `code-yeongyu/oh-my-openagent`, `zgsm-ai/costrict` | 183.6k | Done | [Chunk 5 Summary](chunks/chunk-05-specialists/SUMMARY.md) |
 | **Chunk 6** | Agent Skill, Spec & Workflow Stacks | `mattpocock/skills`, `mattpocock/sandcastle`, `obra/superpowers`, `github/spec-kit`, `garrytan/gstack`, `Fission-AI/OpenSpec`, `gsd-build/get-shit-done`, `bmad-code-org/BMAD-METHOD`, `cursor/plugins/pstack` (path-scoped #36, stars excluded), `backnotprop/pstack`, `michael-denyer/pstack-claude` | 1,168.2k | Done | [Chunk 6 Summary](chunks/chunk-06-skill-stacks/SUMMARY.md) |
 | **Chunk 7** | New-Tool Scan Intake (Slack-native team harness, lab terminal agent) | `yc-software/qm`, `mistralai/mistral-vibe` | 22.0k | Done (added 2026-12-07; assessed, not panel-reviewed) | [Chunk 7 Summary](chunks/chunk-07-new-tool-scan/SUMMARY.md) |
+| **Chunk 8** *(proposed)* | New-Tool Scan Intake (not yet in synthesis or headline counts) | `NousResearch/hermes-agent`, `can1357/oh-my-pi`, `microsoft/FreeHand`, `vercel-labs/fx` | 328.8k | Draft (2026-12-14 scan) | [Chunk 8 Summary](chunks/chunk-08-new-tool-scan/SUMMARY.md) |
 
 *Note on licenses: 36 of 38 repos are OSI open-source (`cursor/plugins/pstack` ships MIT in `pstack/LICENSE`); `code-yeongyu/oh-my-openagent` is source-available (SUL-1.0) and `manaflow-ai/cmux` has BSL-licensed server directories. All 38 are public GitHub repositories (or a public path in one). Combined stars still exclude #36.*
 
@@ -56,7 +57,8 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 │   ├── chunk-04/
 │   ├── chunk-05/
 │   ├── chunk-06/
-│   └── chunk-07/                # new-tool scan intake (qm, mistral-vibe; #37-#38)
+│   ├── chunk-07/                # new-tool scan intake (qm, mistral-vibe; #37-#38)
+│   └── chunk-08/                # proposed new-tool scan intake (not in the 38 count)
 ├── chunks/                      # 37 individual assessments + 7 chunk summaries (pstack family is 3 files)
 │   ├── chunk-01-direct-rivals/
 │   ├── chunk-02-agent-harnesses/
@@ -64,7 +66,8 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 │   ├── chunk-04-agent-native-orchestration/
 │   ├── chunk-05-specialists/
 │   ├── chunk-06-skill-stacks/
-│   └── chunk-07-new-tool-scan/  # new-tool scan; see candidates/ for unassessed finds
+│   ├── chunk-07-new-tool-scan/  # new-tool scan; see candidates/ for unassessed finds
+│   └── chunk-08-new-tool-scan/  # proposed; see candidates/ for unassessed finds
 ├── synthesis/
 │   ├── EXECUTIVE_BRIEF.md
 │   ├── MULTI_MODEL_REVIEW.md    # 3-model adversarial review & corrections log
