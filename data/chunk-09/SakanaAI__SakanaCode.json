@@ -1,0 +1,319 @@
+{
+  "repo": "SakanaAI/SakanaCode",
+  "meta": {
+    "description": "Sakana Code: An open-source, extensible coding agent from Sakana AI. It includes Sakana Code CLI, a frontend-agnostic Rust core, and plugin SDKs.",
+    "homepage": "https://sakana.ai/code",
+    "license": "Apache-2.0",
+    "stars": 320,
+    "forks": 36,
+    "open_issues": 29,
+    "archived": false,
+    "created_at": "2026-12-10T03:59:47Z",
+    "pushed_at": "2026-12-21T07:47:17Z",
+    "default_branch": "main",
+    "topics": [
+      "ai-agents",
+      "artifical-intelligence",
+      "cli",
+      "coding-agents",
+      "developer-tools",
+      "devtools",
+      "rust",
+      "tui"
+    ]
+  },
+  "languages": {
+    "Rust": 2811003,
+    "TypeScript": 71823,
+    "Go": 65337,
+    "Shell": 15523,
+    "Assembly": 520
+  },
+  "structure": {
+    "root": [
+      ".cargo/",
+      ".github/",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "CONTRIBUTING_JA.md",
+      "LICENSE",
+      "PRIVACY_POLICY.md",
+      "PRIVACY_POLICY_JA.md",
+      "README.md",
+      "REVIEW.md",
+      "SECURITY.md",
+      "SECURITY_JA.md",
+      "SUPPORT.md",
+      "assets/",
+      "cli/",
+      "core/",
+      "docs/",
+      "protocol/",
+      "sdk/",
+      "std_modules/",
+      "test_modules/"
+    ],
+    "workflows": [
+      "dco.yml",
+      "install_script.yml",
+      "rust_codehealth.yml"
+    ],
+    "docs": [
+      "USER_GUIDE.md",
+      "USER_GUIDE_JA.md",
+      "decisions/"
+    ],
+    "docs_count": 3,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 4297,
+      "line_count": 109,
+      "truncated": false,
+      "excerpt": "# Project layout\n\n- `core/` \u2014 Frontend-agnostic agent library used by the CLI and the\n  closed-source Sakana Code app.\n- `cli/` \u2014 `sakana` TUI/headless frontend over `core`; no agent logic.\n- `sdk/` \u2014 Rust and Go plugin SDKs. `sdk/rust` compiles for Wasm targets only;\n  do not add implementations for other targets.\n- `protocol/` \u2014 v0 JSON Schema contracts for plugins/relay; WIT is in\n  `core/wit/`.\n- `std_modules/` \u2014 Built-in plugins shipped with Sakana Code; follows Sakana\n  AI's roadmap.\n- `test_modules/` \u2014 Test-only fixtures; a module that is both belongs in\n  `std_modules/`.\n- `docs/` \u2014 Documents.\n\n# Background\n\nThis is Sakana AI's OSS Sakana Code project. `core` is used to build the\nclosed-source GUI product, so keep it frontend-agnostic and preserve public \nAPIs and wire formats. Don't depend on closed-source-only code; everything \nneeded to build/test `core` and `cli` must be here.\n\n# Build and test\n\n`core` and `cli` are separate Cargo projects with separate locks (no root\nworkspace). Pass `--manifest-path` from the repo root.\n\nBuilds need Rust + a native toolchain, `cargo-component`\n(`cargo install cargo-component --locked`), and `wasm32-wasip1`\n(`rustup target add wasm32-wasip1`). `core/build.rs` embeds the components\nbuilt in `std_modules/` and linked under `core/embedded_wasm/`, so build those\nfirst (see `core/README.md`, \"Embedded modules\").\n\n```sh\n# core\ncargo build --manifest-path core/Cargo.toml\ncargo test --manifest-path core/Cargo.toml\n\n# CLI (also builds core and embeds std_modules)\ncargo build --manifest-path cli/Cargo.toml\ncargo test --manifest-path cli/Cargo.toml\ncargo run --manifest-path cli/Cargo.toml --\n```\n\nAfter changing exported Rust types, run\n`cargo test --manifest-path core/Cargo.toml export_bindings`.\nAfter changing `protocol/`, run `./protocol/check-contracts.sh`.\n\nFor CLI development, `SAKANA_API_KEY` skips `sakana login`, and `SAKANA_HOME`\n(default `~/.sakana`) isolates state; use a temp directory. `SAKANA_BASE_URL`,\n`SAKANA_MODEL`, and `SAKANA_REASONING_EFFORT` override defaults.\n\n# Guidelines\n\n- Follow `CONTRIBUTING.md` / `CONTRIBUTING_JA.md`: confirm scope in an issue\n  first, keep PRs focused, and `git commit -s`. Report security issues via\n  `SECURITY.md`.\n- Add features as standalone modules/plugins, not by changing `core` or\n  `cli`. Don't add general features to `std_modules/`; use `test_modules/`\n  only for test fixtures.\n- Preserve v0 protocol compatibility; don't hand-edit generated files\n  (`core/bindings/*.ts`, `sdk/go/protocol/generated.go`).\n- Add tests and run the relevant `cargo test`. Respect `core`'s Clippy lints.\n  Don't commit secrets, `.sakana/`, or build artifacts.\n\n# Rust Style Guides\n\n## Comments\n\nProvide rustdoc comments for all public functions. Use the following format:\n\n```rust\n/// Headline (~70 characters describing the function)\n///\n/// Long description\n///\n/// # Returns\n///\n/// # Errors\n///\n/// # Examples\n```\n\nOnly the headline is required. Depending on the function's complexity, the\nlong description and subsequent sections may be omitted. For functions with\nrestricted visibility (e.g., `pub(super)` or `pub(crate)`), sections other than\nthe headline and long description are generally optional. The long description\nmay also be omitted when the function is straightforward.\n\nDo not include decision rationales or implementation details in rustdoc\ncomments. Describe the function so that developers can use it without needing\nto understand its broader context. If needed, implementation details can be\nincluded in the function body. In the function body, focus on the motivation\nand trade-offs rather than explaining how the implementation works.\n\n## Centralize Adjustable Constants and Reuse Utilities\n\nBefore implementing something, check `constants.rs` to see whether any \nconstants you plan to add should be defined there.\nAlso, check `*utils.rs` to see whether any utility functions you can reuse are\nalready defined.\n\n## Miscellaneous Rust Conventions\n\n- Derive `Clone` and `Debug` whenever practical; deriving them is generally\n  inexpensive and provides useful functionality.\n- In general, avoid deriving `Copy`; use it only for types that we can\n  guarantee will remain `Copy` for the lifetime of the project.\n- Avoid nested braces in `use` statements.\n"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 2060,
+      "line_count": 48,
+      "truncated": false,
+      "excerpt": "# Contributing to Sakana Code\n\n[English](CONTRIBUTING.md) | [\u65e5\u672c\u8a9e](CONTRIBUTING_JA.md)\n\nWe welcome issues and pull requests, but we make no commitment to review,\nrespond to, or merge any contribution. We only process what aligns with our\ncurrent priorities, and we may merge a PR directly, close it without review,\nor adapt it in an internal change. Please do not include secrets or private\ndata in an issue or PR.\n\nBefore starting work, open an issue and wait for a maintainer to confirm it is\nin scope.\n\n## Issues and triage\n\nBug reports and feature requests use the issue forms in this repository. New\nissues and external pull requests are labeled `needs-triage` and reviewed by\nthe maintainer on triage duty on a best-effort basis.\n\nIf we need more information, a maintainer adds the `needs-info` label. An issue\nthat waits on a reply for 7 days is closed automatically, and you can reopen it\nat any time. Do not include secrets or private data, and do not report security\nvulnerabilities in an issue (see [SECURITY.md](SECURITY.md)).\n\n## Pull requests\n\n- Link the confirmed issue.\n- Keep changes focused and explain how you tested them.\n- Add third-party code or assets only if their licenses permit use and\n  redistribution with Sakana Code. Identify each component's source, version,\n  license, and required notices in the PR.\n- Sign off every non-merge commit (`git commit -s`).\n\n## License and DCO\n\nBy submitting your own work, you agree that it is licensed under the\n[Apache License, Version 2.0](LICENSE) (third-party components retain their own\nlicenses) and certify the statements in the\n[Developer Certificate of Origin, version 1.1](https://developercertificate.org/)\nby adding a `Signed-off-by: Your Name <you@example.com>` trailer matching the\ncommit author to every non-merge commit (this does not assign your copyright to\nSakana AI). If your employer may own the work, confirm that you are authorized\nto submit it before opening a PR.\n\n## Security\n\nDo not report vulnerabilities in public issues or PRs. See\n[SECURITY.md](SECURITY.md).\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 4214,
+      "line_count": 98,
+      "truncated": false,
+      "excerpt": "# Sakana Code\n\n<a href=\"https://sakana.ai/\"><img src=\"https://img.shields.io/badge/by%20sakana.ai-E10600\" alt=\"by sakana.ai\" /></a>\n<a href=\"https://crates.io/crates/sakanacode\"><img src=\"https://img.shields.io/crates/v/sakanacode?label=crates.io%20(cli)\" alt=\"sakanacode on crates.io\" /></a>\n<a href=\"https://crates.io/crates/sakanacode-core\"><img src=\"https://img.shields.io/crates/v/sakanacode-core?label=crates.io%20(core)\" alt=\"sakanacode-core on crates.io\" /></a>\n<a href=\"https://crates.io/crates/sakanacode-sdk\"><img src=\"https://img.shields.io/crates/v/sakanacode-sdk?label=crates.io%20(sdk)\" alt=\"sakanacode-sdk on crates.io\" /></a>\n<a href=\"https://github.com/SakanaAI/SakanaCode/blob/main/LICENSE\"><img src=\"https://img.shields.io/github/license/SakanaAI/SakanaCode\" alt=\"license file\" /></a>\n\n<p align=\"center\">\n  <img src=\"assets/logo.png\" alt=\"Sakana Code\" width=\"128\" />\n</p>\n\n<p align=\"center\">\n  <a href=\"#install\">install</a> \u00b7 <a href=\"#documentation\">docs</a> \u00b7 <a href=\"core/README.md\">core/</a> \u00b7 <a href=\"cli/README.md\">cli/</a> \n</p>\n\nAn open-source coding agent built for extensibility. This repository contains \nthe `sakana` CLI and the `sakanacode-core` Rust library.\n\n<p align=\"center\">\n  <img src=\"assets/cli.png\" alt=\"Sakana Code terminal with the prompt: Create a realistic, interactive 3D school of fish in Three.js.\" width=\"640\" />\n</p>\n\n## Install\n\n### CLI from official releases (macOS, Linux)\n\n```sh\ncurl -fsSL https://dl.code.sakana.ai/cli/install.sh | sh\n```\n\n(This installer requires `curl`, `tar`, `gzip`, `mktemp` and `sha256sum` (or \n`shasum`) to be installed.)\n\nThen sign in and start a session:\n\n```sh\nsakana login\nsakana\n```\n\nOn a headless or SSH host, `sakana login --manual` accepts a pasted API key;\nsetting `SAKANA_API_KEY` skips the login step entirely.\n\nThe installer places `sakana` in `~/.local/bin` and adds that directory to\nyour shell's PATH. The installed CLI keeps itself up to date; see\n[Updates](cli/README.md#updates). `sakana doctor` reports whether this machine\ncan enforce the sandbox (on Linux, Landlock on kernel 6.2+; bubblewrap is used\nfor extra protection when available).\n\n### CLI from crates.io\n\n```sh\ncargo install sakanacode\n```\n\n### Build CLI from source\n\nSee [cli/README.md](cli/README.md).\n\n### Desktop app from official releases (macOS)\n\nFor official desktop app builds based on this core, see <https://sakana.ai/code>.\n\n## Documentation\n\n- **[User Guide (English)](docs/USER_GUIDE.md#2-interactive-cli-sakana-tui) / [\u30e6\u30fc\u30b6\u30fc\u30ac\u30a4\u30c9 (\u65e5\u672c\u8a9e)](docs/USER_GUIDE_JA.md#2-\u5bfe\u8a71\u578b-clisakana-tui):** Setup, interactive CLI, headless scripting, permissions, and configuration.\n- **[CLI Reference](cli/README.md):** Commands, slash commands, keybindings, and headless flags.\n- **[Core library](core/README.md):** Rust API, build and test instructions, and TypeScript bindings.\n\n## Support & contributing\n\n- **[Support](SUPPORT.md):** Usage questions, bug reports, and where to get help.\n- **Contributing Guide:** [English](CONTRIBUTING.md) | [\u65e5\u672c\u8a9e](CONTRIBUTING_JA.md)\n\n## Product status\n\nThe Sakana Code core library and CLI are experimental software\nfrom Sakana AI K.K. Features may change, and we do not guarantee support\nresponse times or a fixed release schedule.\n\nSakana Code\u306e\u30b3\u30a2\u30e9\u30a4\u30d6\u30e9\u30ea\u304a\u3088\u3073CLI\u306f\u3001Sakana AI\u682a\u5f0f\u4f1a\u793e\u306b\u3088\u308b\u5b9f\u9a13\u7684\u306a\u30bd\u30d5\u30c8\u30a6\u30a7\u30a2\uff08Experimental Software\uff09\u3067\u3059\u3002\u6a5f\u80fd\u306f\u4e88\u544a\u306a\u304f\u5909\u66f4\u3055\u308c\u308b\u5834\u5408\u304c\u3042\u308a\u3001\u30b5\u30dd\u30fc\u30c8\u306e\u5fdc\u7b54\u6642\u9593\u3084\u4e00\u5b9a\u306e\u30ea\u30ea\u30fc\u30b9\u30b9\u30b1\u30b8\u30e5\u30fc\u30eb\u3092\u4fdd\u8a3c\u3059\u308b\u3082\u306e\u3067\u306f\u3042\u308a\u307e\u305b\u3093\u3002\n\n## Legal & Policies\n\n- **Privacy Policy:** [English](PRIVACY_POLICY.md) | [\u65e5\u672c\u8a9e](PRIVACY_POLICY_JA.md)\n- **Security Policy:** [English](SECURITY.md) | [\u65e5\u672c\u8a9e](SECURITY_JA.md)\n\n## License\n\nCopyright 2026 Sakana AI K.K. First-party code in this repository is licensed\nunder the [Apache License, Version 2.0](LICENSE). Third-party code and assets\nkeep their own licenses.\n\nThe copied Wasmtime WIT files retain their\n[upstream license](core/third_party/wasmtime-wasi-http-46.0.1_wit/LICENSE).\nWith our official binary build, running `sakana show-third-party-licenses`\ndisplays the license terms of all dependent software packages.\n"
+    }
+  },
+  "workflow_samples": {},
+  "commit_stats_last_50": {
+    "count": 30,
+    "date_span": {
+      "newest": "2026-12-21T07:31:06Z",
+      "oldest": "2026-12-14T06:41:23Z"
+    },
+    "conventional_pct": 20.0,
+    "fix_revert_pct": 6.7,
+    "ai_coauthor_pct": 0.0,
+    "top_recent_authors": [
+      [
+        "yotarok",
+        11
+      ],
+      [
+        "jinhyunchun",
+        8
+      ],
+      [
+        "mateuszwesta",
+        4
+      ],
+      [
+        "fsmiamoto",
+        2
+      ],
+      [
+        "MUCZ",
+        2
+      ],
+      [
+        "abhisheksharma001",
+        1
+      ],
+      [
+        "linxMeng23",
+        1
+      ],
+      [
+        "nhan-sakana",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "fe980101",
+        "date": "2026-12-21T07:31:06Z",
+        "author": "jinhyunchun",
+        "subject": "ci: build, lint and test the Windows sandbox (#50)",
+        "ai_signal": false
+      },
+      {
+        "sha": "495f0a81",
+        "date": "2026-12-21T07:31:00Z",
+        "author": "yotarok",
+        "subject": "repo: Add jinhyunchun as code owner for sdk directory (#67)",
+        "ai_signal": false
+      },
+      {
+        "sha": "18a80771",
+        "date": "2026-12-21T05:36:10Z",
+        "author": "yotarok",
+        "subject": "repo: tentative assignments to all sub-directories (#66)",
+        "ai_signal": false
+      },
+      {
+        "sha": "db324bed",
+        "date": "2026-12-21T04:23:19Z",
+        "author": "fsmiamoto",
+        "subject": "core+cli: keep quota visible when the prepaid balance is negative (#63)",
+        "ai_signal": false
+      },
+      {
+        "sha": "40bd341b",
+        "date": "2026-12-20T14:28:47Z",
+        "author": "jinhyunchun",
+        "subject": "core: move the sidecar pipe into its own module (#56)",
+        "ai_signal": false
+      },
+      {
+        "sha": "221826bd",
+        "date": "2026-12-20T06:24:12Z",
+        "author": "jinhyunchun",
+        "subject": "core: bump wasmtime to 48 (#60)",
+        "ai_signal": false
+      },
+      {
+        "sha": "7081b13f",
+        "date": "2026-12-20T04:34:03Z",
+        "author": "yotarok",
+        "subject": "core: Change to make it impossible to run Windows binaries on WSL. (#48)",
+        "ai_signal": false
+      },
+      {
+        "sha": "84c4dc6e",
+        "date": "2026-12-18T12:43:40Z",
+        "author": "yotarok",
+        "subject": "doc: update AGENTS.md and add decision doc on rust crate versions. (#55)",
+        "ai_signal": false
+      },
+      {
+        "sha": "cabdcb5c",
+        "date": "2026-12-18T08:59:26Z",
+        "author": "abhisheksharma001",
+        "subject": "fix(session): do not index a headless event log as a session (#52)",
+        "ai_signal": false
+      },
+      {
+        "sha": "4f972b19",
+        "date": "2026-12-18T05:48:45Z",
+        "author": "yotarok",
+        "subject": "refactor: introduce ioutils.rs to reduce redundancy. (#49)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ecb45e52",
+        "date": "2026-12-17T12:59:56Z",
+        "author": "jinhyunchun",
+        "subject": "cli(doctor): name the refused shell for the platform (#47)",
+        "ai_signal": false
+      },
+      {
+        "sha": "439c2efe",
+        "date": "2026-12-17T12:51:12Z",
+        "author": "linxMeng23",
+        "subject": "cli: handle closed pipes in sakana doctor (#41)",
+        "ai_signal": false
+      },
+      {
+        "sha": "a11bcdf8",
+        "date": "2026-12-17T12:42:34Z",
+        "author": "jinhyunchun",
+        "subject": "core(powershell): run confined commands in the MXC sandbox on Windows (#43)",
+        "ai_signal": false
+      },
+      {
+        "sha": "afd038c2",
+        "date": "2026-12-17T10:30:22Z",
+        "author": "jinhyunchun",
+        "subject": "core: skip a wasm call cancelled before it starts (#26)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ed7d724a",
+        "date": "2026-12-17T09:00:17Z",
+        "author": "yotarok",
+        "subject": "repo: add REVIEW.md and add a section in AGENTS.md (#46)",
+        "ai_signal": false
+      },
+      {
+        "sha": "c43d8eed",
+        "date": "2026-12-17T04:04:40Z",
+        "author": "mateuszwesta",
+        "subject": "apply_patch: reject unmatched empty-line deletion (#22)",
+        "ai_signal": false
+      },
+      {
+        "sha": "83ba2453",
+        "date": "2026-12-17T01:28:42Z",
+        "author": "MUCZ",
+        "subject": "core(read_image): resize large results before adding them to history (#7)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ada8b33f",
+        "date": "2026-12-17T01:13:16Z",
+        "author": "jinhyunchun",
+        "subject": "core(sandbox): add the Microsoft MXC backend for Windows (#39)",
+        "ai_signal": false
+      },
+      {
+        "sha": "939e527d",
+        "date": "2026-12-17T01:10:43Z",
+        "author": "mateuszwesta",
+        "subject": "core: report blocked tool calls as failures (#36)",
+        "ai_signal": false
+      },
+      {
+        "sha": "73ca9141",
+        "date": "2026-12-17T00:42:14Z",
+        "author": "mateuszwesta",
+        "subject": "core: avoid duplicate terminals after turn errors (#24)",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "yotarok",
+      "contributions": 11
+    },
+    {
+      "login": "jinhyunchun",
+      "contributions": 8
+    },
+    {
+      "login": "mateuszwesta",
+      "contributions": 4
+    },
+    {
+      "login": "MUCZ",
+      "contributions": 2
+    },
+    {
+      "login": "fsmiamoto",
+      "contributions": 2
+    },
+    {
+      "login": "abhisheksharma001",
+      "contributions": 1
+    },
+    {
+      "login": "linxMeng23",
+      "contributions": 1
+    },
+    {
+      "login": "nhan-sakana",
+      "contributions": 1
+    }
+  ],
+  "recent_releases": []
+}
