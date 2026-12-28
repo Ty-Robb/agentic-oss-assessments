@@ -1,0 +1,386 @@
+{
+  "repo": "pingdotgg/t3os",
+  "meta": {
+    "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful.",
+    "homepage": "https://t3os.dev",
+    "license": "MIT",
+    "stars": 1673,
+    "forks": 127,
+    "open_issues": 88,
+    "archived": false,
+    "created_at": "2026-12-21T09:14:37Z",
+    "pushed_at": "2026-12-27T01:21:27Z",
+    "default_branch": "main",
+    "topics": [
+      "ai-agents",
+      "autoinstall",
+      "claude-code",
+      "codex",
+      "computer-use",
+      "homelab",
+      "mini-pc",
+      "self-hosted",
+      "t3-code",
+      "ubuntu"
+    ]
+  },
+  "languages": {
+    "Python": 384012,
+    "Shell": 143224,
+    "HTML": 8242,
+    "TypeScript": 278
+  },
+  "structure": {
+    "root": [
+      ".coderabbit.yaml",
+      ".gitattributes",
+      ".github/",
+      ".gitignore",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "SECURITY.md",
+      "UPDATING.md",
+      "VERSION",
+      "bin/",
+      "docs/",
+      "setup/",
+      "site/",
+      "stick/",
+      "tests/"
+    ],
+    "workflows": [
+      "ci.yml",
+      "pr-limits.yml",
+      "pr-size.yml",
+      "release.yml",
+      "stale-needs-more-info.yml",
+      "vm-install.yml"
+    ],
+    "docs": [
+      "daily-use.md",
+      "guide.txt",
+      "header.svg",
+      "security.md",
+      "setup-by-hand.md",
+      "why.md"
+    ],
+    "docs_count": 6,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 2000,
+      "line_count": 46,
+      "truncated": false,
+      "excerpt": "# t3os\n\nThis file is for agents that change this repo. Is your task something else?\n\n- **To set up a PC,** follow [setup/PLAYBOOK.md](setup/PLAYBOOK.md).\n- **[stick/root/etc/t3os/AGENTS.md](stick/root/etc/t3os/AGENTS.md)** is not for you. It is a part\n  of the product: the installer puts it on the PC, for the agents that work there.\n\nt3os is small on purpose, and its code runs as root on people's PCs. Make the smallest change\nthat fixes the bug.\n\n## Before you start\n\nRead [CONTRIBUTING.md](CONTRIBUTING.md). Search the open issues and PRs. If somebody already\nfixes this bug, or the change is on the list of things that we do not want, tell your user and\nstop.\n\n## Never\n\n- **Never try a script on the computer that you work on.** `stick/flash.sh` erases a drive, and\n  most scripts in `stick/` change the PC that they run on or connect to. Use the tests, or a VM.\n- **Never open a PR or an issue** unless your user asks you to.\n- **Never commit private data,** such as names, addresses or keys. `tests/private-check.sh` finds\n  some of it.\n- **Do not raise the number in `VERSION`.** A release does that.\n\n## Check your change\n\n```sh\npython3 -m unittest discover tests\ngit grep -lIE '^(#!.*(/|[[:space:]])(ba|da)?sh([[:space:]]|$)|# shellcheck shell=)' | xargs shellcheck --severity=warning --exclude=SC2010\ntests/private-check.sh\n```\n\nFor one file, run `(cd tests && python3 -m unittest test_setup)`. Python code uses only the\nstandard library, and must also run on Python 3.9.\n\n`tests/vm-install.sh` does a full install in a VM. [CONTRIBUTING.md](CONTRIBUTING.md#check-your-change)\nsays when you need it. It uses 12 GB of RAM and 30 GB of disk, so ask your user first.\n\n## Pull requests\n\n- Title: a conventional commit in plain language, such as `fix(stick): first boot no longer waits\n  for time servers`.\n- Body: fill in the [template](.github/pull_request_template.md). Write what you ran and what you\n  saw, and what you could not check. End with the model and harness that did the work.\n"
+    },
+    "CLAUDE.md": {
+      "path": "CLAUDE.md",
+      "size_bytes": 11,
+      "line_count": 1,
+      "truncated": false,
+      "excerpt": "@AGENTS.md\n"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 4642,
+      "line_count": 118,
+      "truncated": false,
+      "excerpt": "# Contributing\n\nt3os is small on purpose.\n\nWe are much more bottlenecked by review capacity than we are creativity, tokens or code. It\ntakes more effort to review a PR than it does to create one in the vast majority of cases.\n\nSo who should contribute? People who run t3os and hit a specific bug themselves.\n\nThings we are explicitly NOT interested in (and we will close):\n\n- New features, also the ones under [Not solved yet](docs/why.md#not-solved-yet)\n- Support for hardware that Ubuntu does not support\n- A second way to do the same thing\n- Anything that an agent can do or explain by itself\n- Anything that makes the setup longer\n\nIn case we haven't made this clear: The reason to contribute is fixing bugs. If you want\nanything from the list above, ask first in\n[Ideas discussions](https://github.com/pingdotgg/t3os/discussions/categories/ideas). You are\nfree to fork.\n\n## The best way to help\n\n**Bug reports are the best help.** Use the\n[issue form](https://github.com/pingdotgg/t3os/issues/new/choose), and say which PC you have.\nIf we ask for more information and get no reply in 7 days, the issue is closed.\n\nAn agent on the PC can also send `t3os feedback`. That is private and anonymous, so we cannot\nanswer it. Open an issue if you want an answer.\n\nThen help us find things we can close.\n\n- **Duplicates.** Comment with a link to the original issue or PR.\n- **Fixed bugs.** If an open issue no longer happens on the newest release, say so and give the\n  version.\n- **Dead PRs.** If a PR is superseded or abandoned, link what replaced it.\n\nA +1 on an existing PR is ALWAYS better than another PR. Search the open PRs before you start.\nIf one covers your bug, react to it, test it, and comment with what you saw.\n\n## Rules for a PR\n\nThese rules apply to every PR from outside the team, drafts included. A PR that follows the\nrules can still be closed. We do not owe a review or a merge.\n\n### Fix a bug\n\nA PR must fix a bug. A crash, a regression, a real performance problem, and wrong docs are bugs.\nA change to how t3os behaves is a feature, even when the PR calls it a fix.\n\nA small fix for an obvious bug needs no issue. For a larger fix, link the issue that shows the\nbug. A maintainer can ask you to open a PR that is not a bug fix. Link the request.\n\n### One problem per PR\n\nFix one problem. Include every change that fix needs, also the tests and the docs. Cleanup,\nrefactors, and a second fix go in their own PRs.\n\n### Show that it works\n\nSay how you found the bug, how you checked the fix, and what you saw. \"Tests pass\" is not\nevidence. Upload screenshots to the PR. Do not commit them.\n\n### The system on the PC\n\nAgents install the newest release as root on people's PCs. So a change to the system there is\nTheo's call: `stick/root`, the installer, storage, the firewall, SSH, `sudo` and updates.\n\nIt also needs proof from a real PC, or from a VM with `tests/vm-install.sh`. Say which one, what\nyou ran, and what you saw. If you could not run it, say so.\n\n### Models we do not accept\n\nThe same ones as in [T3 Code](https://github.com/pingdotgg/t3code/blob/main/CONTRIBUTING.md#models).\nWe use only the model the PR names.\n\n<a id=\"open-pr-limit\"></a>\n\n### 3 open PRs per person\n\nYou can have 3 open PRs. A fourth is closed when you open it. Get one merged or closed, then\nopen it again as a new PR.\n\nVouched contributors in [.github/VOUCHED.td](.github/VOUCHED.td) are exempt.\n\n## Bans\n\n- If we decide that you spam us with automation, you will be banned.\n- If you make our lives harder as reviewers and maintainers, you will be banned. Examples are\n  repeated pings, a fight over a closure, and a second account to get around a limit.\n\n## When your PR is closed\n\nFix the problem and comment on the PR, or open a focused replacement PR that links the old one.\n\n## Check your change\n\n```sh\npython3 -m unittest discover tests\ngit grep -lIE '^(#!.*(/|[[:space:]])(ba|da)?sh([[:space:]]|$)|# shellcheck shell=)' | xargs shellcheck --severity=warning --exclude=SC2010\ntests/private-check.sh\n```\n\nA change to what the installer or first boot does needs the full install test,\n`tests/vm-install.sh`. It needs a Linux machine with KVM, 12 GB of free RAM and 30 GB\nof disk, and takes about 20 minutes. If you cannot run it, say so in the PR.\n\nA change to `stick/layer.sh` or to the package lists also needs the test with a layer:\n\n```sh\nstick/layer.sh\nT3OS_LAYER=$PWD/stick/.cache/t3os-packages.squashfs tests/vm-install.sh\n```\n\nThe Release workflow builds the layer in the same way, tests it, and publishes that file.\n\n`main` can be broken. People install the [newest release](https://github.com/pingdotgg/t3os/releases/latest).\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 16944,
+      "line_count": 354,
+      "truncated": true,
+      "excerpt": "<img src=\"docs/header.svg\" alt=\"t3os\" width=\"100%\">\n\n> [!WARNING]\n> This is an early alpha release. Use with caution. I'm sorry in advance for all the issues \ud83d\ude43\n\n## t3os is not for you.\n\nIt's not for me either. t3os was built for your agents.\n\nIf you only have one computer, you should not use t3os. If you plan to actually open and\nlook at the computer that you install this operating system on, you should not use t3os. If\nyou want something well maintained externally and reliable, you should not use t3os.\n\nIf you want an actual OS, t3os is not for you. It's literally just a bunch of hacks on top of\nUbuntu 26.04.\n\nIf you find yourself frustrated that your agents don't have what they need, that they waste\ntokens calling syntaxes that your Mac doesn't support, that they hit permissions errors on\neverything you want to do, that they're unable to take a screenshot to show you what work\nthey're doing, that multiple threads often step on each other and cause problems when you\nwork in parallel, that your resources aren't being utilized properly because of random\npermission systems that are wasting half of your CPU, that you know your machine could do\nmore for your agents and it isn't. If any of that is true, you should give t3os a shot.\n\nTo put it simply, t3os is a headless operating system for you. Every image is created based\non your needs and expectations, and once flashed on a machine, that box is effectively now\nsubordinated into your fleet. If you have an old computer sitting around that could be\nrunning agents, t3os is designed to be the best possible solution for those agents to run,\nassuming you never plan on using the computer for other things.\n\nI personally already run this operating system on half a dozen machines, and it has reduced\nthe machine-caused errors that my agents see in my day-to-day work by about 70% compared to\nmy Macs. Generally speaking, if the agent wants it, it's already there, and if it isn't, it\nwill be able to install it as it needs.\n\nNo more SSHing in just to type a sudo password. No more clicking 100 permission error flows\nso that your agent can open a browser. It all kind of just works as long as your agent is\nthe one doing it.\n\n\\- [theo](https://x.com/theo)\n\n# \"The Slop Line\"\n\nEverything below this was written by my LLMs, not me.\n\n## Start\n\n**This erases the spare PC.** Open a coding agent on your own computer: T3 Code, Claude Code or\nCodex. Paste this:\n\n```text\nSet up t3os for me. Run this command, then follow ~/t3os/setup/PLAYBOOK.md:\ncurl -fsSL -o ~/t3os.tar.gz https://github.com/pingdotgg/t3os/releases/latest/download/t3os.tar.gz && mkdir ~/t3os && tar xzf ~/t3os.tar.gz -C ~ && rm ~/t3os.tar.gz\nIf ~/t3os already exists, use that folder.\n```\n\nThe agent looks at how your computer is set up and shows you one short plan. Say \"go\", and\nit makes the stick, tells you what to press on the PC, and connects everything. Plan 30 to\n60 minutes. Most of that is waiting.\n\nThe agent needs permission to run commands on your computer. The plan names\neach drive that it erases, and has a table of what gets copied to the PC. You can read\n[the playbook](setup/PLAYBOOK.md) first.\n\nNo agent? [Set it up by hand](docs/setup-by-hand.md).\n\nAfter that, [daily use](docs/daily-use.md) says how to give it work, watch an agent, update\nthe PC and [remove t3os](docs/daily-use.md#remove-t3os). [Why agents need this](docs/why.md)\nhas the longer story.\n\n## What it does to the PC\n\n- **It erases the disk.** t3os cannot bring back your old system or files. Never use the\n  USB stick to update. It erases the PC again.\n- **It gives agents full control.** They can install programs and change every\n  setting. `sudo` needs no password.\n- **It stays awake,** and it restarts by itself after a crash.\n- **It lets you in over SSH, with your key only.** A firewall refuses other new\n  connections from the internet. Your own network can open what an agent starts. The\n  disk is not encrypted. Read [Security](docs/security.md).\n- **It counts itself once.** After the install, the PC sends us one anonymous \"install\n  completed\" ping. [See all of it, or turn it off](docs/security.md#what-t3os-sends).\n\nIt installs normal Ubuntu 26.04 Server with Claude Code, Codex, [T3 Code](https://t3.codes)\nand the settings that agents need. It is not a new Linux distribution.\n\n## What you need\n\n- A spare PC with a 64-bit Intel or AMD processor, 8 GB of RAM and 128 GB of disk.\n  256 GB or more is better.\n- A USB drive of 8 GB or more. It gets erased too.\n- A Mac or Linux computer with about 10 GB free, to make the stick. Windows may work\n  through WSL2, but nobody has tried it on a real PC.\n- An Ethernet cable for the first start, if you can. Wi-Fi also works.\n- A Claude or ChatGPT account, or an API key\n- Optional: [Tailscale](https://tailscale.com), to reach the PC from anywhere\n\nNo spare PC yet? [Try it in a virtual machine](docs/setup-by-hand.md#try-it-in-a-virtual-machine).\n\n## Status and limits\n\n**This is Alpha Release 0.0.8.** It is early, and things will break.\n\nChecked on 2026-12-26.\n\n**Tested:** the full install test passes in virtual machines (smallest: 8 GB of RAM and\na 64 GB disk). 0.0.2 was installed on one real PC by\nan early tester, and several more installs have finished since then. 0.0.1 was installed over Wi-Fi on a Minisforum mini PC (AMD Ryzen 7 255); its first\nstart took 10 minutes with no failed steps. Three more mini PCs (AMD Ryzen, Intel Core\nUltra) and two servers run versions from before 0.0.1.\n\n**Not tested:** laptops, older PCs, Intel Macs.\n\n**Does not work:** ARM processors.\n\n- **t3os updates only with your yes.** An agent tells you about a new release and\n  [updates the PC](docs/daily-use.md#updates) if you agree. The disk layout stays.\n- **No rollback.** An update saves the files that it changes. If an agent breaks the\n  system, you repair it or install again.\n- **No backup.** Push your work to Git. Everything else is on one disk.\n- **No VPS.** The installer needs a network that gives out addresses (D"
+    }
+  },
+  "workflow_samples": {
+    "ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 2649,
+      "line_count": 62,
+      "truncated": false,
+      "excerpt": "# Fast checks for every pull request and push. No secrets are needed to pass.\nname: CI\non:\n  pull_request:\n  push:\n    branches: [main]\n  workflow_call: # release.yml runs these first\npermissions:\n  contents: read\nconcurrency:\n  group: ci-${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\njobs:\n  test:\n    name: test (${{ matrix.os }})\n    runs-on: ${{ matrix.os }}\n    timeout-minutes: 10\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-24.04, macos-26]\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      # tests/test_firewall.py makes a network of its own, and is skipped without these.\n      - name: Let the firewall test run\n        if: runner.os == 'Linux'\n        run: |\n          sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0\n          command -v nft || { sudo apt-get update -q && sudo apt-get install -yq nftables; }\n      # A process for each file, some at the same time, because a Mac is slow.\n      - name: Unit tests\n        run: ls tests | grep '^test_.*py$' | xargs -P 6 -n 1 python3 -m unittest discover tests -p\n      # The doctor and the setup scripts must work with a Mac's own Python 3.9.\n      - name: Unit tests with Apple's Python\n        if: runner.os == 'macOS'\n        run: ls tests | grep '^test_.*py$' | PATH=/usr/bin:/bin:/usr/sbin:/sbin xargs -P 6 -n 1 /usr/bin/python3 -m unittest discover tests -p\n\n  lint:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      # SC2010: `ls | grep` on /sys/class/net is fine, interface names are plain.\n      - name: ShellCheck\n        run: |\n          git grep -lIE '^(#!.*\\b(ba|da)?sh\\b|# shellcheck shell=)' -- . ':!research' |\n            xargs shellcheck --severity=warning --exclude=SC2010\n      - name: Autoinstall schema\n        run: |\n          sed -E 's/@(NAME|PASSWORD_HASH)@/\"x\"/; s/@TIMEZONE@/UTC/; s/@USER@/tester/' stick/autoinstall.yaml >\"$RUNNER_TEMP/autoinstall.yaml\"\n          pipx run check-jsonschema==0.40.0 --schemafile \\\n            https://raw.githubusercontent.com/canonical/subiquity/48bade6d7bbcc7d72a72e74a92c220f76d9017f2/autoinstall-schema.json \\\n            \"$RUNNER_TEMP/autoinstall.yaml\"\n      # PRIVATE_TERMS is empty for pull requests from forks. The other patterns still run.\n      - name: Private data\n        env:\n          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}\n        run: tests/private-check.sh\n"
+    },
+    "pr-limits.yml": {
+      "path": ".github/workflows/pr-limits.yml",
+      "size_bytes": 3028,
+      "line_count": 58,
+      "truncated": false,
+      "excerpt": "# The limit of 3 open PRs per person, from CONTRIBUTING.md.\n#\n# pull_request_target has a token that can write, also when a stranger opens the PR. So this\n# never checks out or runs anything of the PR, and uses no text of it, such as the title or the\n# branch name. It needs only the PR's number and author. Keep it that way.\n#\n# It runs once, when a PR is opened. No schedule, no push and no reopen starts it, so a PR that\n# is already open stays open.\n#\n# Until the repository variable PR_LIMITS_ENFORCE is \"true\", it only logs what it would do.\nname: PR Limits\non:\n  pull_request_target:\n    types: [opened]\npermissions: {}\njobs:\n  open-limit:\n    name: Open PR limit\n    runs-on: ubuntu-slim\n    timeout-minutes: 5\n    permissions:\n      contents: read # .github/VOUCHED.td, from main\n      pull-requests: write # one comment, and the close\n    steps:\n      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0\n        env:\n          ENFORCE: ${{ vars.PR_LIMITS_ENFORCE }}\n        with:\n          # A read that fails throws, and then nothing gets closed.\n          script: |\n            const LIMIT = 3;\n            const { owner, repo } = context.repo;\n            const pr = context.payload.pull_request;\n            const author = pr.user.login;\n            if (pr.user.type === \"Bot\") return;\n\n            const { data: access } = await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: author });\n            if ([\"admin\", \"write\"].includes(access.permission)) return core.info(`${author} has write access.`);\n\n            const { data: file } = await github.rest.repos.getContent({ owner, repo, path: \".github/VOUCHED.td\" });\n            const vouched = Buffer.from(file.content, \"base64\").toString().toLowerCase().split(\"\\n\").map((line) => line.trim());\n            if (vouched.includes(`github:${author.toLowerCase()}`)) return core.info(`${author} is vouched.`);\n\n            // Only older PRs count, so two that are opened together cannot close each other.\n            const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: \"open\", per_page: 100 });\n            const older = open.filter((other) => other.user?.login === author && other.number < pr.number).length;\n            const result = `#${pr.number}: ${author} has ${older} older open PRs.`;\n            if (older < LIMIT) return core.info(result);\n            if (process.env.ENFORCE !== \"true\") return core.notice(`${result} It would be closed.`);\n\n            await github.rest.issues.createComment({\n              owner,\n              repo,\n              issue_number: pr.number,\n              body: `Closing: you already have ${older} open PRs here, and [the limit is ${LIMIT}](https://github.com/${owner}/${repo}/blob/main/CONTRIBUTING.md#open-pr-limit). Once you are below it, open a new PR from this branch.`,\n            });\n            await github.rest.pulls.update({ owner, repo, pull_number: pr.number, state: \"closed\" });\n            core.info(`${result} Closed.`);\n"
+    },
+    "pr-size.yml": {
+      "path": ".github/workflows/pr-size.yml",
+      "size_bytes": 2040,
+      "line_count": 41,
+      "truncated": false,
+      "excerpt": "# Labels a PR with its size, so the small ones are easy to find. Lines in tests/ do not count,\n# unless the PR has nothing else. The names and steps are the ones of T3 Code.\n#\n# pull_request_target has a token that can write, also when a stranger opens the PR. So this\n# never checks out or runs anything of the PR. GitHub's API counts the lines. Keep it that way.\nname: PR Size\non:\n  pull_request_target:\n    types: [opened, reopened, synchronize]\npermissions: {}\nconcurrency:\n  group: pr-size-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\njobs:\n  label:\n    name: Label PR size\n    runs-on: ubuntu-slim\n    timeout-minutes: 5\n    permissions:\n      pull-requests: write # the label\n    steps:\n      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0\n        with:\n          script: |\n            const { owner, repo } = context.repo;\n            const { number } = context.payload.pull_request;\n            const pr = { owner, repo, issue_number: number };\n\n            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: number, per_page: 100 });\n            const count = (list) => list.reduce((sum, file) => sum + file.changes, 0);\n            const lines = count(files.filter((file) => !file.filename.startsWith(\"tests/\"))) || count(files);\n            const steps = [[10, \"XS\"], [30, \"S\"], [100, \"M\"], [500, \"L\"], [1000, \"XL\"], [Infinity, \"XXL\"]];\n            const size = `size:${steps.find(([below]) => lines < below)[1]}`;\n\n            const { data: labels } = await github.rest.issues.listLabelsOnIssue({ ...pr, per_page: 100 });\n            const names = labels.map((label) => label.name);\n            for (const name of names.filter((name) => name.startsWith(\"size:\") && name !== size)) {\n              await github.rest.issues.removeLabel({ ...pr, name });\n            }\n            if (!names.includes(size)) await github.rest.issues.addLabels({ ...pr, labels: [size] });\n            core.info(`#${number}: ${lines} lines, ${size}`);\n"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-27T01:20:03Z",
+      "oldest": "2026-12-26T19:06:24Z"
+    },
+    "conventional_pct": 100.0,
+    "fix_revert_pct": 88.0,
+    "ai_coauthor_pct": 56.0,
+    "top_recent_authors": [
+      [
+        "iamshadmantaqi",
+        9
+      ],
+      [
+        "t3dotgg",
+        8
+      ],
+      [
+        "smaranz",
+        5
+      ],
+      [
+        "Gavin-Meng",
+        5
+      ],
+      [
+        "offlineartisan",
+        3
+      ],
+      [
+        "taogezhizun",
+        2
+      ],
+      [
+        "6xvl",
+        2
+      ],
+      [
+        "SassDude",
+        2
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "d40d76f0",
+        "date": "2026-12-27T01:20:03Z",
+        "author": "t3dotgg",
+        "subject": "docs: release 0.0.8 (#206)",
+        "ai_signal": true
+      },
+      {
+        "sha": "00024a0d",
+        "date": "2026-12-27T01:18:35Z",
+        "author": "t3dotgg",
+        "subject": "docs(stick): agents check the memory limits of their own job before a large build (#204)",
+        "ai_signal": true
+      },
+      {
+        "sha": "0a2943ff",
+        "date": "2026-12-27T01:18:32Z",
+        "author": "t3dotgg",
+        "subject": "fix(stick): checking the Ubuntu image takes a quarter of the time on Linux (#203)",
+        "ai_signal": true
+      },
+      {
+        "sha": "90d8fce3",
+        "date": "2026-12-27T01:18:28Z",
+        "author": "t3dotgg",
+        "subject": "fix(desktop): each idle agent uses 1.4 MB less memory (#202)",
+        "ai_signal": true
+      },
+      {
+        "sha": "bff9e01a",
+        "date": "2026-12-27T00:46:31Z",
+        "author": "offlineartisan",
+        "subject": "fix(stick): avoid a SIGPIPE race when checking existing GitHub signing keys (#184)",
+        "ai_signal": true
+      },
+      {
+        "sha": "7236aacb",
+        "date": "2026-12-27T00:46:22Z",
+        "author": "offlineartisan",
+        "subject": "fix(desktop): scan /proc environ without splitting every process environment (#153)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ad0841cb",
+        "date": "2026-12-27T00:46:14Z",
+        "author": "vayllon301",
+        "subject": "fix(tests): flash HUP test no longer fails when SIGHUP is ignored (#189)",
+        "ai_signal": false
+      },
+      {
+        "sha": "8c0ca592",
+        "date": "2026-12-27T00:46:05Z",
+        "author": "smaranz",
+        "subject": "fix(stick): an emoji in the full name no longer stops the install (#188)",
+        "ai_signal": true
+      },
+      {
+        "sha": "c868558d",
+        "date": "2026-12-27T00:45:56Z",
+        "author": "ydarwish1",
+        "subject": "fix(desktop): a screenshot takes less than half the CPU time on a full screen (#182)",
+        "ai_signal": true
+      },
+      {
+        "sha": "36f2205f",
+        "date": "2026-12-27T00:45:47Z",
+        "author": "taogezhizun",
+        "subject": "fix(update): clear withdrawn guides from the cache when no update is available (#180)",
+        "ai_signal": false
+      },
+      {
+        "sha": "fe4e054f",
+        "date": "2026-12-27T00:45:38Z",
+        "author": "6xvl",
+        "subject": "fix(feedback): a report no longer says \"Failed checks: none\" when the doctor gave no result (#191)",
+        "ai_signal": false
+      },
+      {
+        "sha": "6133c091",
+        "date": "2026-12-27T00:45:30Z",
+        "author": "smaranz",
+        "subject": "fix(feedback): a log that is cut in the middle of a character no longer stops the report (#176)",
+        "ai_signal": true
+      },
+      {
+        "sha": "3e46832e",
+        "date": "2026-12-27T00:45:21Z",
+        "author": "6xvl",
+        "subject": "fix(doctor): shared results hide the host name behind an SSH alias (#190)",
+        "ai_signal": false
+      },
+      {
+        "sha": "cf5edfca",
+        "date": "2026-12-27T00:45:13Z",
+        "author": "Gavin-Meng",
+        "subject": "fix(doctor): ignore example settings in multiline Codex instructions (#177)",
+        "ai_signal": false
+      },
+      {
+        "sha": "5c276348",
+        "date": "2026-12-27T00:45:04Z",
+        "author": "iamshadmantaqi",
+        "subject": "fix(doctor): a dev server in tmux or screen is not an orphan (#174)",
+        "ai_signal": false
+      },
+      {
+        "sha": "c617a3c3",
+        "date": "2026-12-27T00:44:55Z",
+        "author": "smaranz",
+        "subject": "fix(doctor): the lid check names a lid setting that has a hyphen (#181)",
+        "ai_signal": true
+      },
+      {
+        "sha": "6d44d36a",
+        "date": "2026-12-27T00:44:46Z",
+        "author": "iamshadmantaqi",
+        "subject": "docs: NVIDIA cards can stay on Linux 7.3 (#179)",
+        "ai_signal": false
+      },
+      {
+        "sha": "673cca50",
+        "date": "2026-12-27T00:44:38Z",
+        "author": "iamshadmantaqi",
+        "subject": "docs(stick): background jobs keep their shell variables (#178)",
+        "ai_signal": false
+      },
+      {
+        "sha": "080965f2",
+        "date": "2026-12-26T23:18:37Z",
+        "author": "t3dotgg",
+        "subject": "docs: release 0.0.7 (#192)",
+        "ai_signal": true
+      },
+      {
+        "sha": "f4c1a648",
+        "date": "2026-12-26T20:16:11Z",
+        "author": "t3dotgg",
+        "subject": "fix(stick): a broken hardware watchdog no longer restarts the PC again and again (#175)",
+        "ai_signal": true
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "t3dotgg",
+      "contributions": 44
+    },
+    {
+      "login": "iamshadmantaqi",
+      "contributions": 18
+    },
+    {
+      "login": "smaranz",
+      "contributions": 8
+    },
+    {
+      "login": "ohne-b",
+      "contributions": 7
+    },
+    {
+      "login": "Gavin-Meng",
+      "contributions": 7
+    },
+    {
+      "login": "taogezhizun",
+      "contributions": 6
+    },
+    {
+      "login": "404khai",
+      "contributions": 4
+    },
+    {
+      "login": "offlineartisan",
+      "contributions": 4
+    },
+    {
+      "login": "AdEx-Partners-DE",
+      "contributions": 3
+    },
+    {
+      "login": "thisisgm",
+      "contributions": 3
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "v0.0.8",
+      "published_at": "2026-12-27T01:32:20Z",
+      "name": "Alpha Release 0.0.8"
+    },
+    {
+      "tag": "v0.0.7",
+      "published_at": "2026-12-26T23:33:00Z",
+      "name": "Alpha Release 0.0.7"
+    },
+    {
+      "tag": "v0.0.6",
+      "published_at": "2026-12-26T04:05:10Z",
+      "name": "Alpha Release 0.0.6"
+    },
+    {
+      "tag": "v0.0.5",
+      "published_at": "2026-12-25T22:17:28Z",
+      "name": "Alpha Release 0.0.5"
+    },
+    {
+      "tag": "v0.0.4",
+      "published_at": "2026-12-25T18:30:28Z",
+      "name": "Alpha Release 0.0.4"
+    }
+  ]
+}

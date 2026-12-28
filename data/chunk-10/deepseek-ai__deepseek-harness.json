@@ -1,0 +1,565 @@
+{
+  "repo": "deepseek-ai/deepseek-harness",
+  "meta": {
+    "description": "DeepSeek Harness: Everything is a Plugin.",
+    "homepage": "https://deepseek.com/harness",
+    "license": "MIT",
+    "stars": 301401,
+    "forks": 37984,
+    "open_issues": 0,
+    "archived": false,
+    "created_at": "2026-08-13T11:56:32Z",
+    "pushed_at": "2026-12-26T16:13:33Z",
+    "default_branch": "master",
+    "topics": [
+      "ai-agents",
+      "cordis",
+      "dsh",
+      "dsh-plugin"
+    ]
+  },
+  "languages": {
+    "TypeScript": 97614461,
+    "CSS": 1388462,
+    "Swift": 1189491,
+    "Python": 975217,
+    "JavaScript": 759770,
+    "C#": 669419,
+    "C++": 534784,
+    "PowerShell": 280053,
+    "NSIS": 52344,
+    "Shell": 39276,
+    "C": 35081,
+    "HTML": 23491,
+    "Metal": 1423,
+    "HLSL": 1277,
+    "Batchfile": 1262,
+    "Makefile": 1198
+  },
+  "structure": {
+    "root": [
+      ".agents/",
+      ".claude/",
+      ".editorconfig",
+      ".gitattributes",
+      ".github/",
+      ".gitignore",
+      ".gitlab-ci.yml",
+      ".jscpd.json",
+      ".oxlintrc.json",
+      ".oxlintrc.staged.json",
+      ".rgignore",
+      "AGENTS.md",
+      "BENCHMARK.md",
+      "BRAND_GUIDELINES.i18n.yaml",
+      "BRAND_GUIDELINES.md",
+      "BRAND_GUIDELINES.zh.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.i18n.yaml",
+      "CONTRIBUTING.md",
+      "CONTRIBUTING.zh.md",
+      "LICENSE",
+      "Makefile",
+      "README.i18n.yaml",
+      "README.md",
+      "README.zh.md",
+      "SAFETY.i18n.yaml",
+      "SAFETY.md",
+      "SAFETY.zh.md",
+      "THIRD_PARTY_NOTICES.md",
+      "apps/",
+      "benchmarks/",
+      "docs/",
+      "lefthook.yml",
+      "native/",
+      "package.json",
+      "packages/",
+      "patches/",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "pytest.ini",
+      "python/",
+      "scripts/",
+      "snapshots/",
+      "tsconfig.base.client.json",
+      "tsconfig.base.json",
+      "tsconfig.client.json",
+      "tsconfig.host.json",
+      "tsconfig.json",
+      "tsconfig.node.base.json",
+      "tsdown.config.ts",
+      "vendor/",
+      "vitest.bench.config.ts",
+      "vitest.config.ts",
+      "vitest.e2e.config.ts",
+      "vitest.expected.config.ts",
+      "vitest.shared.ts",
+      "vitest.snapshot.config.ts",
+      "vitest.web-stress.config.ts",
+      "vitest.web.config.ts",
+      "vitest.web.perf.config.ts",
+      "website/"
+    ],
+    "workflows": [
+      "api-map-master.yml",
+      "build-exe-for-python-sdk.yml",
+      "build-exe-for-ssh-helper.yml",
+      "build-preview-cloudflare.yml",
+      "ci-master-retry.yml",
+      "ci-master.yml",
+      "ci-python.yml",
+      "ci-standby.yml",
+      "ci-windows.yml",
+      "ci.yml",
+      "cua-helper-package-macos.yml",
+      "cua-helper-package-windows.yml",
+      "desktop-package-smoke.yml",
+      "desktop-publish.yml",
+      "desktop-rollout.yml",
+      "docs-pages.yml",
+      "dsh-internal-release.yml",
+      "dsh-linux-arm-runtime.yml",
+      "e2e.yml",
+      "expected-filenames.yml",
+      "issue-lifecycle.yml",
+      "issue-policy.yml",
+      "linux-package.yml",
+      "macos-intel-package.yml",
+      "macos-package.yml",
+      "node-addon-system-release.yml",
+      "node-addon-system.yml",
+      "pi-ai-provider-e2e.yml",
+      "plugin-compat-publish.yml",
+      "plugin-compat.yml",
+      "pr-check-after-approve.yml",
+      "pr-check-on-base-branch.yml",
+      "pr-check-on-head-branch.yml",
+      "publish-ssh-helper.yml",
+      "python-release.yml",
+      "release-publish.yml",
+      "release-vendor-publish.yml",
+      "release-vendor.yml",
+      "release.yml",
+      "review-workbench.yml",
+      "sandbox.yml",
+      "stale-pull-requests.yml",
+      "weighted-approval-machine.yml",
+      "weighted-approval-review-event.yml",
+      "weighted-approval.yml",
+      "windows-arm64-package.yml",
+      "windows-package.yml"
+    ],
+    "docs": [
+      "AGENTS.md",
+      "agent-lifecycle.i18n.yaml",
+      "agent-lifecycle.md",
+      "agent-lifecycle.zh.md",
+      "api-gateway.i18n.yaml",
+      "api-gateway.md",
+      "api-gateway.zh.md",
+      "architecture.i18n.yaml",
+      "architecture.md",
+      "architecture.zh.md",
+      "assets/",
+      "capability-seams.i18n.yaml",
+      "capability-seams.md",
+      "capability-seams.zh.md",
+      "cli-help.i18n.yaml",
+      "cli-help.md",
+      "cli-help.zh.md",
+      "config-catalog.i18n.yaml",
+      "config-catalog.md",
+      "config-catalog.zh.md",
+      "cookbook/",
+      "cordis-api/",
+      "cordis-primer.i18n.yaml",
+      "cordis-primer.md",
+      "cordis-primer.zh.md",
+      "cordis-tutorial/",
+      "core-guidelines/",
+      "deepseek-llm-api-wire-extensions.i18n.yaml",
+      "deepseek-llm-api-wire-extensions.md",
+      "deepseek-llm-api-wire-extensions.zh.md",
+      "defensive-patterns/",
+      "development.i18n.yaml",
+      "development.md",
+      "development.zh.md",
+      "experimental-persistence-catalog.i18n.yaml",
+      "experimental-persistence-catalog.md",
+      "experimental-persistence-catalog.zh.md",
+      "glossary.i18n.yaml",
+      "glossary.md",
+      "glossary.zh.md",
+      "i18n/",
+      "persistence-catalog.i18n.yaml",
+      "persistence-catalog.md",
+      "persistence-catalog.zh.md",
+      "persistence-changes/",
+      "persistence-schema.json",
+      "postmortem/",
+      "rescope.i18n.yaml",
+      "rescope.md",
+      "rescope.zh.md"
+    ],
+    "docs_count": 74,
+    "agents_dir": [
+      "notes/",
+      "skills/"
+    ],
+    "agents_skills": [
+      ".gitignore",
+      "agent-experience/",
+      "cordis-styling-nitpicking/",
+      "dsh-archive-agent-notes/",
+      "dsh-ci-test-reliability/",
+      "dsh-client-ui-ux/",
+      "dsh-code-review/",
+      "dsh-create-upgrade-guide/",
+      "dsh-cua-macos-signing/",
+      "dsh-doc-writing/",
+      "dsh-error-handling/",
+      "dsh-find-simplifications/",
+      "dsh-merging-stacked-prs/",
+      "dsh-official-plugin-artwork/",
+      "dsh-pr-description/",
+      "dsh-pre-push-checks/",
+      "dsh-prose-standard/",
+      "dsh-public-content-check/",
+      "dsh-responsive-ui/",
+      "dsh-session-projection/",
+      "dsh-speed-up-perf/",
+      "dsh-translate-docs/",
+      "dsh-trim-cot-leakage/",
+      "record-browser-gif/"
+    ],
+    "claude_dir": [
+      "skills"
+    ],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 16437,
+      "line_count": 129,
+      "truncated": true,
+      "excerpt": "# AGENTS.md\n\nDeepSeek Harness is an all-plugin Cordis agent harness. Read [docs/architecture.md](docs/architecture.md) before changing `packages/`; follow [docs/AGENTS.md](docs/AGENTS.md) for documentation.\n\n## Coding standards\n\n**Read and follow [DSH Core Guidelines](docs/core-guidelines/README.md) when coding.**\n\nRead [docs/defensive-patterns/README.md](docs/defensive-patterns/README.md) before changing a package surface, remote service, client component or state, conversation or Session behavior, or lifecycle, concurrency, subprocess, and teardown code.\n\n## Pre-stable APIs and released Session data\n\nPublic APIs are pre-stable; update every consumer. Follow [version/status](docs/session-format-status.md) and [type acknowledgements](docs/cookbook/reviewing-persistence-type-changes.md). [Adjacent migration](.agents/notes/implemented/architecture/2026-08-31-released-session-format-migrations.md) may add a version-named successor but never move, overwrite, or delete committed generations; predecessors imply neither fallback nor downgrade support. SQLite uses monotonic `SCHEMA_VERSION`.\n\nRecord each externally perceptible breaking change immediately in an [upgrade guide](.agents/skills/dsh-create-upgrade-guide/SKILL.md).\n\n**Application launch.** Only `dsh` profiles launch supported Node apps; package bins, demos, and public SDK argv escapes are forbidden ([rule](docs/architecture.md#application-launch)).\n\n## Repository layout\n\n```\nvendor/      Vendored Cordis (vendor/README.md)\npackages/    @deepseek-ai/dsh-<pkg> workspaces at packages/<group>/<pkg>/ (authoritative group map: packages/README.md)\napps/        Shipped CLI, Web frontend, and Electron Desktop apps\npython/      Python SDK/runtime (python/README.md)\nnative/      @deepseek-ai/node-addon-system source (native/README.md)\nbenchmarks/  Performance gates (benchmarks/AGENTS.md)\n.agents/     Agent workflows and notes (.agents/notes/README.md)\ndocs/        Documentation (docs/AGENTS.md)\nscripts/     Gates and generators (scripts/AGENTS.md)\nwebsite/     VitePress documentation projection (website/AGENTS.md)\n```\n\nAuthoritative package-group map and release/experimental classification: [packages/README.md](packages/README.md).\n\n## Commands\n\n```sh\npnpm install            # install workspace deps (Node floor: package.json, docs/development.md)\npnpm run test           # unit tests (coverage gate: pnpm run test:coverage)\npnpm run test:snapshot  # keyless recorded-session replay; filter: -t <name>\npnpm run typecheck && pnpm run lint && pnpm run duplication\npnpm run build          # build:artifacts + build:check concurrently (or run separately)\npnpm run hygiene        # publint + workspace/package/dependency + NodeNext consumer checks\npnpm run test:docs      # quick doc gates (full doc + website build: pnpm run doc-sync)\npnpm run dev:web | dev:desktop  # build:artifacts then launch (start:* skips build; make web|dev-web|desktop|dev-desktop|build)\npnpm dsh --profile headless \"task\"  # run from source (needs DEEPSEEK_API_KEY)\n```\n\nFull script and test-tier inventories live in [`package.json`](package.json), [development.md](docs/development.md), and [testing.md](docs/testing.md). Run `pnpm run check:windows-wine` only when diagnosing a known Windows failure (needs wine; CI owns this signal).\n\n### Host sandbox failures\n\nIf a required `gh`, `pnpm`, build, test, or generator command fails because the sandbox blocks credentials, network, IPC, watching, or nested `sandbox-exec`, retry unchanged with the narrowest host escalation. Require sandbox evidence; never bypass test failures or the product sandbox.\n\n### Run relevant checks locally\n\nBefore pushing, follow [dsh-pre-push-checks](.agents/skills/dsh-pre-push-checks/SKILL.md); report only commands run. After `gh stack sync`, validate immediately; do not merge before checks pass.\n\n- Match evidence to the surface: focused behavior tests, model/user-output snapshots, `doc-sync` for docs, built smokes for published paths, and real-API e2e for providers.\n- Never default to the full suite or repeat a passing check for commit or push. CI owns exhaustive coverage and the platform matrix; rehearse all locally only by explicit request, for CI diagnosis, or for an irreducibly repository-wide change.\n- `test:coverage`, not `test`, is the CI coverage gate ([why](docs/testing.md)).\n- Develop with `build:artifacts`; before claiming completion, run `build:check` after the latest `build:artifacts`, or `build` ([layout](docs/development.md#typescript-project-layout)).\n- **Web browser automation and GIF recording:** launch with `pnpm dsh web --patch apps/web/tests/pin-browse-picker.overlay.yml` to use the [in-page directory picker](apps/web/tests/pin-browse-picker.overlay.yml); omit this override only when testing native picker behavior explicitly.\n\n## Secrets / .env\n\nWindows packaging/signing: [required reading](apps/desktop/windows-signing/README.md).\n\nNever commit credentials. Real-API tests and demos read `DEEPSEEK_API_KEY` and optional `DEEPSEEK_BASE_URL` from the environment or root `.env` ([key policy](docs/testing.md)). In `cordis.yml`, use `!!js` (never `!js`) per [loader configuration](docs/cordis-primer.md#loader-configuration).\n\n## Conventions\n\n- Packages use `@deepseek-ai/dsh-<name>`; vendor is [rescoped](docs/rescope.md) and published. Harness packages declare `@deepseek-ai/cordis` in `peerDependencies`/`devDependencies`. Workspace dependency sections use DSH `workspace:*`, vendor/native `workspace:~` ([rules](.agents/notes/implemented/process/2026-08-10-npm-release-sequences.md)).\n- ESM everywhere (`\"type\": \"module\"`). Use package names across packages and `.ts` in local relative imports. Config subprocesses run built `lib/` under plain Node; source regressions use their declared launcher ([testing policy](docs/testing.md#test-subprocess-launch-modes)). The `dsh` CLI source launch runs through tsx's ESM-only hook (`node --import tsx/esm`); modules it reaches must stay ESM (no CJS-only exports). Raw/Web `cordis.yml` bare plugins must appear in their resolver manifest's `dependencies`; `verify-cordis-config` enforces it.\n- **Registrations are effects**: every contribution goes through `ctx.effect()` / `ctx.on()`; a registry's `register()` returns the disposer, directly or through its documented registration handle.\n- **Typed events use declaration merging** and merge-extensible maps. Event JSDoc needs `@mode` and payload `@param`. Public service methods document parameters and non-void returns. `SessionEventMap` members are required-on-read unless the envelope carries `ignorable: true`. Bump `SESSION_FORMAT_VERSION` only when existing discriminators cannot prevent unsafe interpretation; same-version changes require safe reader behavior ([review](.agents/notes/implemented/process/2026-10-08-session-reader-compatibility-review.md)).\n- **Switch on discriminant tags.** Closed unions end in `assertNever`; merge-extensible unions fall through a documented default.\n- **Waterfall listeners MUST call `next()`** to delegate ([cordis-primer.md](docs/cordis-primer.md#cordis-waterfall-semantics)).\n- **Model-visible \u27fa logged**: anything that reaches a model request must be reconstructable from the session log; a new model-visible input requires a session event.\n- **Session projections:** follow [dsh-session-projection](.agents/skills/dsh-session-projection/SKILL.md) when creating, extending, or reviewing one, or migrating a fold helper to one.\n- **Plugins, not loop changes**: new behavior goes on documented extension points; changing `agent-loop` requires updating docs/architecture.md.\n- **Design complete capability seams**; split roles only when they evolve independently ([glossary](docs/glossary.md#capability-seam)).\n- **Prefer maintained dependencies over hand-rolling** when they genuinely delete owned code and tests ([policy](.agents/notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md)).\n- **Explicit > implicit at package boundaries**: defaulting is an explicit `resolve(request): Spec` step in the owning implementation, never a hidden `?? default` inside `run()` (the `dsh-shell` request/spec split is the template).\n- **No hardcoded tunables in plugins**: deployment-varying choices are validated `Config` fields changeable from cordis.yml; a `DEFAULT_*` constant or test hook is not configurability. Protocol constants, external specs, and security invariants stay fixed.\n- **Misconfiguration fails loud** at load when self-contained, otherwise at the earliest resolvable point; never silently skip a missing referent. A value that a released version accepted is classified by its effect first ([G.9](docs/core-guidelines/general.md#g9)).\n- **Opaque cross-boundary ids are branded** (`Branded<B>` from `dsh-brand`), never bare `string`.\n- **Trust TypeScript at typed same-process boundaries.** Do not add runtime validation, fallback behavior, or hostile-input tests solely for values the static interface requires; validate at parser/config, queued, model/tool JSON, durable/file, worker, process, and wire boundaries.\n- **No new assertions to `unknown`** (`as unknown` or `<unknown>`). Preserve or reduce the exact legacy baseline; use typed values or validation for replacements ([checker](scripts/verify-no-unknown-casts.ts)).\n- **Source plane vs artifact plane, never mixed.** Static gates and tests resolve workspace imports through tsconfig `paths` to `src` and pass on a clean tree; gates consuming built `lib/` declare that dependency ([layout](docs/development.md#typescript-project-layout)).\n- **Keep compiler faces explicit.** A package with both Host and Client programs exposes face-specific leaf configs and a solution-only root; repo-wide programs seed a face config, never the root solution ([layout](docs/development.md#typescript-project-layout)).\n- **Error handling:** use typed, structured failures and localized, actionable reports. Coded errors and expected tool failures use `HarnessError`. Define handling ownership, containment, and failure guarantees; stop dependent work and visibly report untrusted state or unknown outcomes. Follow [dsh-error-handling](.agents/skills/dsh-error-handling/SKILL.md).\n- **An empty `catch` names the error** and why; keep its `try` to one statement ([checker](scripts/verify-empty-catch.ts)).\n- **Keep comments local.** Do not restate code, expand unrelated comments, or explain distant behavior without local need ([rationale](.agents/skills/dsh-prose-standard/SKILL.md)).\n- **Ban `prove` + `nance`** ([checker](scripts/verify-concrete-terms.ts)).\n- **Prefer symmetry for parallel values**; unexplained asymmetry usually signals a missed extraction.\n- **Tests describe behavior, not correctness.** Change obsolete behavior with its tests; explain why in the PR.\n- **Create Agent Notes only for durable decision rationale;** mechanical/local edits are exempt, including local UI changes ([scope](.agents/notes/README.md#when-to-write-one)). Archived notes are frozen: never edit or treat them as current authority ([archive policy](.agents/notes/README.md#archiving-and-deletion)).\n- **Official plugin artwork:** use [dsh-official-plugin-artwork](.agents/skills/dsh-official-plugin-artwork/SKILL.md) for official and official experimental plugin icons; obtain designer approval before landing new glyphs.\n- **Client UI copy is locale-owned.** Route product text through typed dictionaries and `t` or localized primitive props; `verify-client-ui-i18n` rejects hardcoded copy ([rules](packages/client/AGENTS.md#styling-and-localization)). English copy, including plugin titles, uses sentence case ([rule](.agents/skills/dsh-prose-standard/SKILL.md#required-coverage-by-prose-location)).\n- **UI changes:** use [dsh-client-ui-ux](.agents/skills/dsh-client-ui-ux/SKILL.md) as the design and review entry point; load its references only as needed.\n- **PR previews show the change:** when a PR changes Session content rendering, such as a message kind or a very long table, that the preview showcase lacks, add that content to [its generator](packages/experimental/webworker-runtime/tests/vfs-example-fixture.ts) and current fixture files.\n- **Testing policy** \u2014 [docs/testing.md](docs/testing.md). Every non-trivial model- or product-user-visible change updates a keyless recorded-session snapshot; [snapshot ownership](snapshots/AGENTS.md) reserves the top-level tree for session-driven cases and keeps other expected output owner-local. Fixtures replay on macOS/Linux; fix fixtures, not normalizers.\n- **Design each tool's UI presentation up front.** Host presenters stay pure; Web cards derive from raw events and persisted result metadata ([cookbook](docs/cookbook/adding-a-tool.md)).\n- **Plan unit, e2e, and snapshot coverage** for capability seams, lifecycle paths, and transcript output; include missing snapshot-harness support in the same change.\n- **Both SDKs project the loop.** Agent-loop, session-lifecycle, and `SessionEventMap` changes update the TypeScript and Python SDK expected outputs in the same PR; `pnpm run test` covers neither ([surfaces](docs/testing.md#when-a-snapshot-test-is-required)).\n- **Choose PR history deliberately.** Split independent changes and fix the introducing PR before propagation. Rebase branches with `rerere.enabled`; merge-forward only on the PR author's explicit request, keeping in-progress checkpoints. Rewrites use `--force-with-lease`, abort on remote movement, never raw `--force`.\n- **Labels:** one PR `kind/*`, all material `area/*`, and native Issue Type ([taxonomy](.agents/notes/implemented/process/2026-08-08-unified-github-label-taxonomy.md)).\n- **PR descriptions:** write and update each with [dsh-pr-description](.agents/skills/dsh-pr-description/SKILL.md).\n- **Public content:** apply [dsh-public-content-check](.agents/skills/dsh-public-content-check/SKILL.md) before committing.\n- TODO markers: `FIXME`/`TODO`/`XXX` by urgency ([semantics](docs/development.md)).\n- Files end with exactly one trailing newline; pre-commit and CI gate it with `git diff --check`.\n\n## Type safety and documentation\n\nEverything compiles under `strict: true` with `noImplicitAny`; every remaining `any` explains why narrowing is infeasible. Every module and export has concise JSDoc for its non-obvious contract; function-like exports include `@param`/`@returns`, as enforced by `verify-export-jsdoc`. Heritage-declared members, plugin-protocol slots, and constructors keep their docs at the declaring Service Definition, protocol, or class.\n\nComments and docs state complete contracts and context, not reasoning transcripts. Use direct, concrete terms. Do not use metaphors. Before writing `contract`, `boundary`, or `shape`, ask whether a more exact term names the subject: write `response fields`, `JSON validation`, or `ESM exports` instead of `response shape`, `validation boundary`, or `module shape`. Keep `contract` for preconditions, postconditions, invariants, compatibility promises, and other obligations that callers, callees, implementers, providers, producers, or consumers rely on. Keep a literal process, wire, security, transaction, or lifecycle boundary. Do not narrate control flow or tests, preserve review history, or restate code. Keep behavior, failure, timing, ownership, and safe-use facts; link the rationale. Use [dsh-prose-standard](.agents/skills/dsh-prose-standard/SKILL.md) for decisions. Wire mechanically checkable invariants into an executed top-level gate and prove each changed acceptance path rejects an invalid case. Use narrow, justified exceptions instead of disabling a rule globally.\n\nDocs accompany every code change: update affected README and JSDoc contracts together. Routine bilingual work follows [docs/AGENTS.md](docs/AGENTS.md); only explicit user invocation may run `dsh-translate-docs`. Current-state prose, one physical line per paragraph, one home per fact, and word budgets live there.\n\n## Editing these instructions\n\n`CLAUDE.md` symlinks `AGENTS.md` at root and `packages/`; edit the real file. Keep ea"
+    },
+    "CLAUDE.md": {
+      "path": "CLAUDE.md",
+      "size_bytes": 16437,
+      "line_count": 129,
+      "truncated": true,
+      "excerpt": "# AGENTS.md\n\nDeepSeek Harness is an all-plugin Cordis agent harness. Read [docs/architecture.md](docs/architecture.md) before changing `packages/`; follow [docs/AGENTS.md](docs/AGENTS.md) for documentation.\n\n## Coding standards\n\n**Read and follow [DSH Core Guidelines](docs/core-guidelines/README.md) when coding.**\n\nRead [docs/defensive-patterns/README.md](docs/defensive-patterns/README.md) before changing a package surface, remote service, client component or state, conversation or Session behavior, or lifecycle, concurrency, subprocess, and teardown code.\n\n## Pre-stable APIs and released Session data\n\nPublic APIs are pre-stable; update every consumer. Follow [version/status](docs/session-format-status.md) and [type acknowledgements](docs/cookbook/reviewing-persistence-type-changes.md). [Adjacent migration](.agents/notes/implemented/architecture/2026-08-31-released-session-format-migrations.md) may add a version-named successor but never move, overwrite, or delete committed generations; predecessors imply neither fallback nor downgrade support. SQLite uses monotonic `SCHEMA_VERSION`.\n\nRecord each externally perceptible breaking change immediately in an [upgrade guide](.agents/skills/dsh-create-upgrade-guide/SKILL.md).\n\n**Application launch.** Only `dsh` profiles launch supported Node apps; package bins, demos, and public SDK argv escapes are forbidden ([rule](docs/architecture.md#application-launch)).\n\n## Repository layout\n\n```\nvendor/      Vendored Cordis (vendor/README.md)\npackages/    @deepseek-ai/dsh-<pkg> workspaces at packages/<group>/<pkg>/ (authoritative group map: packages/README.md)\napps/        Shipped CLI, Web frontend, and Electron Desktop apps\npython/      Python SDK/runtime (python/README.md)\nnative/      @deepseek-ai/node-addon-system source (native/README.md)\nbenchmarks/  Performance gates (benchmarks/AGENTS.md)\n.agents/     Agent workflows and notes (.agents/notes/README.md)\ndocs/        Documentation (docs/AGENTS.md)\nscripts/     Gates and generators (scripts/AGENTS.md)\nwebsite/     VitePress documentation projection (website/AGENTS.md)\n```\n\nAuthoritative package-group map and release/experimental classification: [packages/README.md](packages/README.md).\n\n## Commands\n\n```sh\npnpm install            # install workspace deps (Node floor: package.json, docs/development.md)\npnpm run test           # unit tests (coverage gate: pnpm run test:coverage)\npnpm run test:snapshot  # keyless recorded-session replay; filter: -t <name>\npnpm run typecheck && pnpm run lint && pnpm run duplication\npnpm run build          # build:artifacts + build:check concurrently (or run separately)\npnpm run hygiene        # publint + workspace/package/dependency + NodeNext consumer checks\npnpm run test:docs      # quick doc gates (full doc + website build: pnpm run doc-sync)\npnpm run dev:web | dev:desktop  # build:artifacts then launch (start:* skips build; make web|dev-web|desktop|dev-desktop|build)\npnpm dsh --profile headless \"task\"  # run from source (needs DEEPSEEK_API_KEY)\n```\n\nFull script and test-tier inventories live in [`package.json`](package.json), [development.md](docs/development.md), and [testing.md](docs/testing.md). Run `pnpm run check:windows-wine` only when diagnosing a known Windows failure (needs wine; CI owns this signal).\n\n### Host sandbox failures\n\nIf a required `gh`, `pnpm`, build, test, or generator command fails because the sandbox blocks credentials, network, IPC, watching, or nested `sandbox-exec`, retry unchanged with the narrowest host escalation. Require sandbox evidence; never bypass test failures or the product sandbox.\n\n### Run relevant checks locally\n\nBefore pushing, follow [dsh-pre-push-checks](.agents/skills/dsh-pre-push-checks/SKILL.md); report only commands run. After `gh stack sync`, validate immediately; do not merge before checks pass.\n\n- Match evidence to the surface: focused behavior tests, model/user-output snapshots, `doc-sync` for docs, built smokes for published paths, and real-API e2e for providers.\n- Never default to the full suite or repeat a passing check for commit or push. CI owns exhaustive coverage and the platform matrix; rehearse all locally only by explicit request, for CI diagnosis, or for an irreducibly repository-wide change.\n- `test:coverage`, not `test`, is the CI coverage gate ([why](docs/testing.md)).\n- Develop with `build:artifacts`; before claiming completion, run `build:check` after the latest `build:artifacts`, or `build` ([layout](docs/development.md#typescript-project-layout)).\n- **Web browser automation and GIF recording:** launch with `pnpm dsh web --patch apps/web/tests/pin-browse-picker.overlay.yml` to use the [in-page directory picker](apps/web/tests/pin-browse-picker.overlay.yml); omit this override only when testing native picker behavior explicitly.\n\n## Secrets / .env\n\nWindows packaging/signing: [required reading](apps/desktop/windows-signing/README.md).\n\nNever commit credentials. Real-API tests and demos read `DEEPSEEK_API_KEY` and optional `DEEPSEEK_BASE_URL` from the environment or root `.env` ([key policy](docs/testing.md)). In `cordis.yml`, use `!!js` (never `!js`) per [loader configuration](docs/cordis-primer.md#loader-configuration).\n\n## Conventions\n\n- Packages use `@deepseek-ai/dsh-<name>`; vendor is [rescoped](docs/rescope.md) and published. Harness packages declare `@deepseek-ai/cordis` in `peerDependencies`/`devDependencies`. Workspace dependency sections use DSH `workspace:*`, vendor/native `workspace:~` ([rules](.agents/notes/implemented/process/2026-08-10-npm-release-sequences.md)).\n- ESM everywhere (`\"type\": \"module\"`). Use package names across packages and `.ts` in local relative imports. Config subprocesses run built `lib/` under plain Node; source regressions use their declared launcher ([testing policy](docs/testing.md#test-subprocess-launch-modes)). The `dsh` CLI source launch runs through tsx's ESM-only hook (`node --import tsx/esm`); modules it reaches must stay ESM (no CJS-only exports). Raw/Web `cordis.yml` bare plugins must appear in their resolver manifest's `dependencies`; `verify-cordis-config` enforces it.\n- **Registrations are effects**: every contribution goes through `ctx.effect()` / `ctx.on()`; a registry's `register()` returns the disposer, directly or through its documented registration handle.\n- **Typed events use declaration merging** and merge-extensible maps. Event JSDoc needs `@mode` and payload `@param`. Public service methods document parameters and non-void returns. `SessionEventMap` members are required-on-read unless the envelope carries `ignorable: true`. Bump `SESSION_FORMAT_VERSION` only when existing discriminators cannot prevent unsafe interpretation; same-version changes require safe reader behavior ([review](.agents/notes/implemented/process/2026-10-08-session-reader-compatibility-review.md)).\n- **Switch on discriminant tags.** Closed unions end in `assertNever`; merge-extensible unions fall through a documented default.\n- **Waterfall listeners MUST call `next()`** to delegate ([cordis-primer.md](docs/cordis-primer.md#cordis-waterfall-semantics)).\n- **Model-visible \u27fa logged**: anything that reaches a model request must be reconstructable from the session log; a new model-visible input requires a session event.\n- **Session projections:** follow [dsh-session-projection](.agents/skills/dsh-session-projection/SKILL.md) when creating, extending, or reviewing one, or migrating a fold helper to one.\n- **Plugins, not loop changes**: new behavior goes on documented extension points; changing `agent-loop` requires updating docs/architecture.md.\n- **Design complete capability seams**; split roles only when they evolve independently ([glossary](docs/glossary.md#capability-seam)).\n- **Prefer maintained dependencies over hand-rolling** when they genuinely delete owned code and tests ([policy](.agents/notes/implemented/process/2026-07-26-dependencies-over-hand-rolling.md)).\n- **Explicit > implicit at package boundaries**: defaulting is an explicit `resolve(request): Spec` step in the owning implementation, never a hidden `?? default` inside `run()` (the `dsh-shell` request/spec split is the template).\n- **No hardcoded tunables in plugins**: deployment-varying choices are validated `Config` fields changeable from cordis.yml; a `DEFAULT_*` constant or test hook is not configurability. Protocol constants, external specs, and security invariants stay fixed.\n- **Misconfiguration fails loud** at load when self-contained, otherwise at the earliest resolvable point; never silently skip a missing referent. A value that a released version accepted is classified by its effect first ([G.9](docs/core-guidelines/general.md#g9)).\n- **Opaque cross-boundary ids are branded** (`Branded<B>` from `dsh-brand`), never bare `string`.\n- **Trust TypeScript at typed same-process boundaries.** Do not add runtime validation, fallback behavior, or hostile-input tests solely for values the static interface requires; validate at parser/config, queued, model/tool JSON, durable/file, worker, process, and wire boundaries.\n- **No new assertions to `unknown`** (`as unknown` or `<unknown>`). Preserve or reduce the exact legacy baseline; use typed values or validation for replacements ([checker](scripts/verify-no-unknown-casts.ts)).\n- **Source plane vs artifact plane, never mixed.** Static gates and tests resolve workspace imports through tsconfig `paths` to `src` and pass on a clean tree; gates consuming built `lib/` declare that dependency ([layout](docs/development.md#typescript-project-layout)).\n- **Keep compiler faces explicit.** A package with both Host and Client programs exposes face-specific leaf configs and a solution-only root; repo-wide programs seed a face config, never the root solution ([layout](docs/development.md#typescript-project-layout)).\n- **Error handling:** use typed, structured failures and localized, actionable reports. Coded errors and expected tool failures use `HarnessError`. Define handling ownership, containment, and failure guarantees; stop dependent work and visibly report untrusted state or unknown outcomes. Follow [dsh-error-handling](.agents/skills/dsh-error-handling/SKILL.md).\n- **An empty `catch` names the error** and why; keep its `try` to one statement ([checker](scripts/verify-empty-catch.ts)).\n- **Keep comments local.** Do not restate code, expand unrelated comments, or explain distant behavior without local need ([rationale](.agents/skills/dsh-prose-standard/SKILL.md)).\n- **Ban `prove` + `nance`** ([checker](scripts/verify-concrete-terms.ts)).\n- **Prefer symmetry for parallel values**; unexplained asymmetry usually signals a missed extraction.\n- **Tests describe behavior, not correctness.** Change obsolete behavior with its tests; explain why in the PR.\n- **Create Agent Notes only for durable decision rationale;** mechanical/local edits are exempt, including local UI changes ([scope](.agents/notes/README.md#when-to-write-one)). Archived notes are frozen: never edit or treat them as current authority ([archive policy](.agents/notes/README.md#archiving-and-deletion)).\n- **Official plugin artwork:** use [dsh-official-plugin-artwork](.agents/skills/dsh-official-plugin-artwork/SKILL.md) for official and official experimental plugin icons; obtain designer approval before landing new glyphs.\n- **Client UI copy is locale-owned.** Route product text through typed dictionaries and `t` or localized primitive props; `verify-client-ui-i18n` rejects hardcoded copy ([rules](packages/client/AGENTS.md#styling-and-localization)). English copy, including plugin titles, uses sentence case ([rule](.agents/skills/dsh-prose-standard/SKILL.md#required-coverage-by-prose-location)).\n- **UI changes:** use [dsh-client-ui-ux](.agents/skills/dsh-client-ui-ux/SKILL.md) as the design and review entry point; load its references only as needed.\n- **PR previews show the change:** when a PR changes Session content rendering, such as a message kind or a very long table, that the preview showcase lacks, add that content to [its generator](packages/experimental/webworker-runtime/tests/vfs-example-fixture.ts) and current fixture files.\n- **Testing policy** \u2014 [docs/testing.md](docs/testing.md). Every non-trivial model- or product-user-visible change updates a keyless recorded-session snapshot; [snapshot ownership](snapshots/AGENTS.md) reserves the top-level tree for session-driven cases and keeps other expected output owner-local. Fixtures replay on macOS/Linux; fix fixtures, not normalizers.\n- **Design each tool's UI presentation up front.** Host presenters stay pure; Web cards derive from raw events and persisted result metadata ([cookbook](docs/cookbook/adding-a-tool.md)).\n- **Plan unit, e2e, and snapshot coverage** for capability seams, lifecycle paths, and transcript output; include missing snapshot-harness support in the same change.\n- **Both SDKs project the loop.** Agent-loop, session-lifecycle, and `SessionEventMap` changes update the TypeScript and Python SDK expected outputs in the same PR; `pnpm run test` covers neither ([surfaces](docs/testing.md#when-a-snapshot-test-is-required)).\n- **Choose PR history deliberately.** Split independent changes and fix the introducing PR before propagation. Rebase branches with `rerere.enabled`; merge-forward only on the PR author's explicit request, keeping in-progress checkpoints. Rewrites use `--force-with-lease`, abort on remote movement, never raw `--force`.\n- **Labels:** one PR `kind/*`, all material `area/*`, and native Issue Type ([taxonomy](.agents/notes/implemented/process/2026-08-08-unified-github-label-taxonomy.md)).\n- **PR descriptions:** write and update each with [dsh-pr-description](.agents/skills/dsh-pr-description/SKILL.md).\n- **Public content:** apply [dsh-public-content-check](.agents/skills/dsh-public-content-check/SKILL.md) before committing.\n- TODO markers: `FIXME`/`TODO`/`XXX` by urgency ([semantics](docs/development.md)).\n- Files end with exactly one trailing newline; pre-commit and CI gate it with `git diff --check`.\n\n## Type safety and documentation\n\nEverything compiles under `strict: true` with `noImplicitAny`; every remaining `any` explains why narrowing is infeasible. Every module and export has concise JSDoc for its non-obvious contract; function-like exports include `@param`/`@returns`, as enforced by `verify-export-jsdoc`. Heritage-declared members, plugin-protocol slots, and constructors keep their docs at the declaring Service Definition, protocol, or class.\n\nComments and docs state complete contracts and context, not reasoning transcripts. Use direct, concrete terms. Do not use metaphors. Before writing `contract`, `boundary`, or `shape`, ask whether a more exact term names the subject: write `response fields`, `JSON validation`, or `ESM exports` instead of `response shape`, `validation boundary`, or `module shape`. Keep `contract` for preconditions, postconditions, invariants, compatibility promises, and other obligations that callers, callees, implementers, providers, producers, or consumers rely on. Keep a literal process, wire, security, transaction, or lifecycle boundary. Do not narrate control flow or tests, preserve review history, or restate code. Keep behavior, failure, timing, ownership, and safe-use facts; link the rationale. Use [dsh-prose-standard](.agents/skills/dsh-prose-standard/SKILL.md) for decisions. Wire mechanically checkable invariants into an executed top-level gate and prove each changed acceptance path rejects an invalid case. Use narrow, justified exceptions instead of disabling a rule globally.\n\nDocs accompany every code change: update affected README and JSDoc contracts together. Routine bilingual work follows [docs/AGENTS.md](docs/AGENTS.md); only explicit user invocation may run `dsh-translate-docs`. Current-state prose, one physical line per paragraph, one home per fact, and word budgets live there.\n\n## Editing these instructions\n\n`CLAUDE.md` symlinks `AGENTS.md` at root and `packages/`; edit the real file. Keep ea"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 1574,
+      "line_count": 23,
+      "truncated": false,
+      "excerpt": "# Contributing\n\nEnglish | [\u4e2d\u6587](CONTRIBUTING.zh.md)\n\nThank you for your interest in contributing to DeepSeek Harness!\n\nWe deeply believe in the power of open source communities, and that belief has shaped this project from the very beginning.\n\nDeepSeek Harness is still at an early stage and under active development. We are sorry that we cannot accept external pull requests at the moment. However, contributing code to this repository is far from the only way to help. There are many other ways to get involved:\n\n- Identify and report issues or bugs in GitHub Discussions:\n  - Upvote discussions that you would like to bring to the team's attention. We are a very small team and may not be able to reply to every post, but we monitor them and consider them when allocating resources.\n- Contribute to the ecosystem:\n  - Create a plugin that excites you and share it with others:\n    - Associate your GitHub project with the `dsh-plugin` topic to help others discover your plugin.\n  - Write blog posts and how-to guides about DeepSeek Harness.\n  - Answer questions and help other members of the community.\n\nDeepSeek Harness is designed to be deeply customizable. We do not believe that packages in the official repository are inherently more important than packages created by the community. You may consider this repository an idea, an official showcase, and a source of inspiration, but not a mandate from us.\n\nWe have already seen exciting projects emerge from the community, and we hope to see the ecosystem continue to grow in its own directions.\n\nInto the unknown.\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 2673,
+      "line_count": 77,
+      "truncated": false,
+      "excerpt": "# DeepSeek Harness\n\nEnglish | [\u4e2d\u6587](README.zh.md)\n\nDeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).\n\nIt is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).\n\nDocumentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)\n\n## Developer preview\n\nDeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**\n\nReview the [safety notice](SAFETY.md) before running the project.\n\n## Run\n\n### Run from `npm`\n\nInstall `Node.js`, then run:\n\n```sh\nnpx @deepseek-ai/dsh web\n```\n\nThe command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).\n\n### Run from source\n\nTo run from a repository checkout:\n\n```sh\ngit clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web\n```\n\n`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.\n\n## Community and support\n\n- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).\n- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.\n- Join <a href=\"https://discord.gg/4MrtZUhpxg\">DeepSeek Harness Discord community</a>.\n\n## Contributing\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md).\n\n## Development\n\nStart with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).\n\n`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.\n\nFor agents, follow [AGENTS.md](AGENTS.md).\n\n## Citation\n\n```bibtex\n@misc{deepseek-harness2026,\n  title={DeepSeek Harness: Everything is a Plugin},\n  author={DeepSeek-AI},\n  year={2026},\n  publisher={GitHub},\n  howpublished={\\url{https://github.com/deepseek-ai/deepseek-harness}},\n}\n```\n\n## License\n\n[MIT](LICENSE)\n\nThird-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).\n"
+    },
+    "package.json": {
+      "path": "package.json",
+      "size_bytes": 24159,
+      "line_count": 369,
+      "truncated": true,
+      "excerpt": "{\n  \"name\": \"@deepseek-ai/dsh-root\",\n  \"version\": \"0.4.0-rc.1\",\n  \"license\": \"MIT\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"packageManager\": \"pnpm@11.28.5\",\n  \"engines\": {\n    \"node\": \"^24.22.3 || >=26.13.1\"\n  },\n  \"workspaces\": [\n    \"vendor/*\",\n    \"vendor/im/*\",\n    \"packages/*/*\",\n    \"native/system\",\n    \"native/system/packages/*\",\n    \"apps/*\",\n    \"scripts/review-workbench\",\n    \"website\"\n  ],\n  \"scripts\": {\n    \"review\": \"node scripts/review-workbench/src/cli.ts\",\n    \"prepare:primary-runtime\": \"tsx scripts/primary-runtime/prepare.ts\",\n    \"build\": \"tsx scripts/build.ts --stage-dsh-docs\",\n    \"build:artifacts\": \"tsx scripts/build.ts --scope artifacts\",\n    \"build:check\": \"tsx scripts/build.ts --scope check\",\n    \"build:bench\": \"npm run build:native-system && npm run build:lib && tsdown --config-loader native --config benchmarks/tsdown.config.ts\",\n    \"build:official\": \"tsx scripts/build.ts --profile official --stage-dsh-docs\",\n    \"build:lib\": \"pnpm run build:lib:host && pnpm run build:lib:client\",\n    \"build:lib:host\": \"tsx scripts/compile-referenced-projects.ts host-libraries && tsc-compat -p tsconfig.host.json && pnpm --filter @deepseek-ai/dsh-desktop run bundle\",\n    \"build:lib:client\": \"tsc-compat -b tsconfig.client.json && tsdown --config-loader native --env.DSH_BUILD_FACE client\",\n    \"build:web\": \"pnpm --filter @deepseek-ai/dsh-web-frontend run build\",\n    \"build:desktop\": \"pnpm --filter @deepseek-ai/dsh-desktop run build\",\n    \"dev:desktop\": \"pnpm --filter @deepseek-ai/dsh-desktop run dev\",\n    \"start:desktop\": \"pnpm --filter @deepseek-ai/dsh-desktop run start\",\n    \"prepare:desktop\": \"pnpm --filter @deepseek-ai/dsh-desktop run prepare:package\",\n    \"package:desktop\": \"pnpm --filter @deepseek-ai/dsh-desktop run package\",\n    \"package:desktop:dir\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:dir\",\n    \"package:desktop:mac:arm64\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:mac:arm64\",\n    \"package:desktop:mac:arm64:unsigned\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:mac:arm64:unsigned\",\n    \"package:desktop:mac:arm64:dir\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:mac:arm64:dir\",\n    \"package:desktop:mac:x64\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:mac:x64\",\n    \"package:desktop:mac:x64:unsigned\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:mac:x64:unsigned\",\n    \"package:desktop:mac:x64:dir\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:mac:x64:dir\",\n    \"package:desktop:linux:x64:local\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:linux:x64:local\",\n    \"package:desktop:linux:x64\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:linux:x64\",\n    \"package:desktop:win:x64\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:win:x64\",\n    \"package:desktop:win:x64:unsigned\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:win:x64:unsigned\",\n    \"package:desktop:win:x64:dir\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:win:x64:dir\",\n    \"package:desktop:win:arm64\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:win:arm64\",\n    \"package:desktop:win:arm64:unsigned\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:win:arm64:unsigned\",\n    \"package:desktop:win:arm64:dir\": \"pnpm --filter @deepseek-ai/dsh-desktop run package:win:arm64:dir\",\n    \"upload:mac:arm64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:mac:arm64\",\n    \"upload:mac:x64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:mac:x64\",\n    \"upload:win:x64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:win:x64\",\n    \"upload:win:arm64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:win:arm64\",\n    \"upload:latest:mac:arm64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:latest:mac:arm64\",\n    \"upload:latest:mac:x64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:latest:mac:x64\",\n    \"upload:latest:win:x64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:latest:win:x64\",\n    \"upload:latest:win:arm64\": \"pnpm --filter @deepseek-ai/dsh-desktop run upload:latest:win:arm64\",\n    \"purge:latest\": \"pnpm --filter @deepseek-ai/dsh-desktop run purge:latest\",\n    \"clean\": \"tsx scripts/clean.ts\",\n    \"change-scope\": \"tsx scripts/change-scope.ts\",\n    \"typecheck\": \"tsx scripts/build.ts --scope typecheck\",\n    \"typecheck:cross-check\": \"tsx scripts/build.ts --scope typecheck --cross-check\",\n    \"typecheck:contracts-ready\": \"tsc-compat -b tsconfig.client.json\",\n    \"lint\": \"tsx scripts/compile-referenced-projects.ts host-contracts && npm run lint:contracts-ready\",\n    \"lint:contracts-ready\": \"tsx scripts/run-oxlint.ts .\",\n    \"lint:fix\": \"tsx scripts/compile-referenced-projects.ts host-contracts && npm run lint:fix:contracts-ready\",\n    \"lint:fix:contracts-ready\": \"tsx scripts/run-oxlint.ts --config .oxlintrc.staged.json packages/typert/generator/tests/fixtures/type-model --fix && tsx scripts/run-oxlint.ts . --fix\",\n    \"duplication\": \"jscpd --config .jscpd.json packages scripts\",\n    \"test\": \"pnpm run build:native-system && vitest run\",\n    \"test:coverage\": \"pnpm run build:native-system && vitest run --coverage\",\n    \"build:native-cua\": \"tsx scripts/build-native-cua.ts\",\n    \"build:native-system\": \"tsx native/system/scripts/build.ts --host-addon-only\",\n    \"test:coverage:partitioned\": \"tsx scripts/run-coverage-partitions.ts\",\n    \"test:coverage:merge-shards\": \"tsx scripts/merge-coverage-shards.ts\",\n    \"test:e2e\": \"vitest run --config vitest.e2e.config.ts\",\n    \"test:bench\": \"npm run build:bench && npm run build:web && npm run test:bench:built\",\n    \"test:bench:built\": \"tsx scripts/run-bench-suite.ts\",\n    \"test:bench:memory\": \"tsx scripts/run-memory-pressure-bench.ts\",\n    \"test:expected\": \"vitest run --config vitest.expected.config.ts\",\n    \"test:expected:refresh\": \"DSH_SNAPSHOT=refresh vitest run --config vitest.expected.config.ts\",\n    \"test:approval-policy\": \"node --test .github/review-ownership/check-approval.test.mjs .github/review-ownership/check-approval-cli.test.mjs .github/review-ownership/publis"
+    },
+    ".oxlintrc.json": {
+      "path": ".oxlintrc.json",
+      "size_bytes": 15259,
+      "line_count": 424,
+      "truncated": true,
+      "excerpt": "{\n  \"$schema\": \"./node_modules/oxlint/configuration_schema.json\",\n  \"plugins\": [],\n  \"categories\": {\n    \"correctness\": \"off\"\n  },\n  \"options\": {\n    \"reportUnusedDisableDirectives\": \"warn\",\n    \"typeAware\": true\n  },\n  \"env\": {\n    \"builtin\": true\n  },\n  \"ignorePatterns\": [\n    \"**/lib/**\",\n    \"**/node_modules/**\",\n    \"**/.sessions/**\",\n    \".claude/**\", // Harness-local state belongs to other checkouts, not this checkout's sources.\n    \"**/.doc-typecheck-*/**\",\n    \"**/.node-next-types-*/**\",\n    \"**/.oxlint-contract-*/**\", // Scratch files created by the executable lint-contract tests.\n    \"**/oxlint-contract-*\", // Flat probes use real TypeScript project include paths.\n    \"packages/typert/generator/tests/fixtures/type-model/**\", // tsgolint rejects this fixture's preserved project shapes before rules run.\n    \"scripts/fixtures/client-package-consumer/**\", // Resolves the Client packages only in the temporary install of verify-client-package-consumer-types, which type-checks it.\n    \"website/.generated/**\",\n    \"vendor/**\", // Vendored source keeps upstream style and idioms.\n    \"packages/experimental/claude-code-mods/examples/*/{hooks,tests,types}/**\", // Claude Code's published example mods and their tests keep the upstream style; see the headers.\n    \"native/**\", // The imported landlock-run subtree has its own gates; see native/README.md.\n    \"**/*.js\",\n    \"**/*.mjs\",\n    \"**/*.config.ts\", // Tool and app configs are outside the repository TypeScript programs.\n    \"packages/client/tsdown.client.ts\" // Shared client build preset, also outside a TypeScript program.\n  ],\n  \"overrides\": [\n    {\n      // Shared strict type-aware rules. Source/test differences stay in the short overrides below.\n      \"files\": [\n        \"packages/*/*/src/**/*.{ts,tsx}\",\n        \"packages/*/*/tests/**/*.{ts,tsx}\",\n        \"apps/*/src/**/*.{ts,tsx}\",\n        \"apps/*/tests/**/*.{ts,tsx}\",\n        \"examples/**/*.{ts,tsx}\",\n        \"scripts/**/*.{ts,tsx}\",\n        \"website/**/*.{ts,tsx}\"\n      ],\n      \"rules\": {\n        \"no-var\": \"error\",\n        \"prefer-const\": \"error\",\n        \"prefer-rest-params\": \"error\",\n        \"prefer-spread\": \"error\",\n        \"no-array-constructor\": \"error\",\n        \"no-unused-expressions\": \"error\",\n        \"no-unused-vars\": [\n          \"error\",\n          {\n            \"argsIgnorePattern\": \"^_\",\n            \"varsIgnorePattern\": \"^_\",\n            \"caughtErrorsIgnorePattern\": \"^_\"\n          }\n        ],\n        \"no-useless-constructor\": \"error\",\n        \"no-restricted-properties\": [\n          \"error\",\n          {\n            \"object\": \"crypto\",\n            \"property\": \"randomUUID\",\n            \"message\": \"browsers withhold crypto.randomUUID outside secure contexts (plain-HTTP LAN pages); mint through @deepseek-ai/dsh-util-crypto instead\"\n          }\n        ],\n        \"typescript/await-thenable\": \"error\",\n        \"typescript/ban-ts-comment\": [\n          \"error\",\n          {\n            \"minimumDescriptionLength\": 10\n          }\n        ],\n        \"typescript/no-array-delete\": \"error\",\n        \"typescript/no-base-to-string\": \"error\",\n        \"typescript/no-confusing-void-expression\": \"error\",\n        \"typescript/no-deprecated\": \"error\",\n        \"typescript/no-duplicate-enum-values\": \"error\",\n        \"typescript/no-duplicate-type-constituents\": \"error\",\n        \"typescript/no-dynamic-delete\": \"error\",\n        \"typescript/no-empty-object-type\": \"off\", // Merge-extensible maps intentionally use empty object types.\n        \"typescript/no-explicit-any\": \"error\", // Every intentional any needs a narrow suppression with rationale.\n        \"typescript/no-extra-non-null-assertion\": \"error\",\n        \"typescript/no-extraneous-class\": \"error\",\n        // Lost promises in the agent loop are the repository's highest-value linted bug class.\n        \"typescript/no-floating-promises\": \"error\",\n        \"typescript/no-for-in-array\": \"error\",\n        \"typescript/no-implied-eval\": \"error\",\n        \"typescript/no-invalid-void-type\": \"off\", // Event signatures intentionally use void in source.\n        \"typescript/no-meaningless-void-operator\": \"error\",\n        \"typescript/no-misused-new\": \"error\",\n        \"typescript/no-misused-promises\": \"error\",\n        \"typescript/no-misused-spread\": \"error\",\n        \"typescript/no-mixed-enums\": \"error\",\n        \"typescript/no-namespace\": \"off\", // Cordis Config namespaces are the repository idiom.\n        \"typescript/no-non-null-asserted-nullish-coalescing\": \"error\",\n        \"typescript/no-non-null-asserted-optional-chain\": \"error\",\n        \"typescript/no-redundant-type-constituents\": \"error\",\n        \"typescript/no-require-imports\": \"error\",\n        \"typescript/no-this-alias\": \"error\",\n        \"typescript/no-unnecessary-boolean-literal-compare\": \"error\",\n        \"typescript/no-unnecessary-template-expression\": \"error\",\n        \"typescript/no-unnecessary-type-arguments\": \"error\",\n        \"typescript/no-unnecessary-type-assertion\": \"error\",\n        \"typescript/no-unnecessary-type-constraint\": \"error\",\n        \"typescript/no-unnecessary-type-conversion\": \"error\",\n        \"typescript/no-unnecessary-type-parameters\": \"error\",\n        \"typescript/no-unsafe-argument\": \"error\",\n        \"typescript/no-unsafe-assignment\": \"error\",\n        \"typescript/no-unsafe-call\": \"error\",\n        \"typescript/no-unsafe-declaration-merging\": \"error\",\n        \"typescript/no-unsafe-enum-comparison\": \"error\",\n        \"typescript/no-unsafe-function-type\": \"error\",\n        \"typescript/no-unsafe-member-access\": \"error\",\n        \"typescript/no-unsafe-return\": \"error\",\n        \"typescript/no-unsafe-unary-minus\": \"error\",\n        \"typescript/no-useless-default-assignment\": \"error\",\n        \"typescript/no-wrapper-object-types\": \"error\",\n        \"typescript/prefer-as-const\": \"error\",\n        \"typescript/prefer-literal-enum-member\": \"error\",\n        \"typescript/prefer-namespace-keyword\": \"error\",\n        \"typescript/prefer-promise-reject-errors\": \"error\",\n        \"typescript/prefer-reduce-type-parameter"
+    },
+    "pnpm-workspace.yaml": {
+      "path": "pnpm-workspace.yaml",
+      "size_bytes": 7702,
+      "line_count": 146,
+      "truncated": true,
+      "excerpt": "packages:\n  - vendor/*\n  - vendor/im/*\n  - packages/*/*\n  # The Landlock launcher is developed with its harness consumers but keeps\n  # its native build and publication scripts under native/system.\n  - native/system\n  - native/system/packages/*\n  # Product assemblies over the package tier; apps/cli owns the `dsh` bin.\n  - apps/*\n  # Private package owning repository-level benchmark dependencies.\n  - benchmarks\n  - scripts/review-workbench\n  - website\n  # Deploy root of the single-exe build: a pure dependency manifest whose\n  # closure is what the exe bundles and what the Python runtime distributes.\n  - python/sdk-runtime\n\noverrides:\n  'extract-zip>yauzl': '3.4.0'\n  # Keep every installed undici major on its newest security release: 8.12.4 and 7.30.2 match\n  # the undici bundled in Node 26.13.1 and 24.22.3; 6.29.1 is the newest 6.x release.\n  'undici@^6': '6.29.1'\n  'undici@^7': '7.30.2'\n  'undici@^8': '8.12.4'\n  '@deepseek-ai/cosmokit': 'link:vendor/cosmokit'\n  '@deepseek-ai/schemastery': 'link:vendor/schemastery'\n\npeerDependencyRules:\n  allowedVersions:\n    typescript: '>=5 <7'\n\n# pnpm 10+ blocks any dependency shipping an install/build script until it is\n# explicitly reviewed here (strictDepBuilds defaults to true: an unlisted script\n# is a hard install error). Every such package MUST be listed; we deny by\n# default and only allow scripts we need. esbuild (native binary) and lefthook\n# (git hooks) genuinely need theirs.\nallowBuilds:\n  esbuild: true\n  lefthook: true\n  # Cross-platform boundary for the persistent PTY backend, including ConPTY on Windows.\n  node-pty: true\n  # Pulled in by @earendil-works/pi-ai (optional LLM API backend). pnpm lists\n  # them only because they ship lifecycle scripts, but those are no-ops we don't\n  # need, so we deny them \u2014 install still succeeds.\n  '@google/genai': false\n  protobufjs: false\n  node-addon-require-builtin: false\n  # JSONL durability calls MoveFileExW with write-through publication on Windows.\n  # Consumers pin 3.1.1: Koffi 3.3.2's source build fails under GCC 13 when\n  # optional prebuilts are omitted. Upgrade all consumers together after the\n  # replacement passes that build and the release packed-install check.\n  koffi: true\n  # The Python runtime deploy includes the reviewed workspace postinstall that\n  # restores the executable bit on node-pty's macOS spawn helper.\n  '@deepseek-ai/dsh-subprocess-local@file:packages/subprocess/subprocess-local': true\n  # electron-builder pulls in the optional Squirrel.Windows helper, whose\n  # install script only selects its bundled 7-Zip executable. Desktop ships\n  # Windows through NSIS, so that mutation is not part of our build.\n  electron-winstaller: false\n  # Store-index rewriting only needs msgpackr's portable JavaScript codec.\n  msgpackr-extract: false\n  # The Feishu plugin's CLI downloads its native binary from GitHub Releases or npmmirror.\n  # Repository installs skip it; profiles that install the plugin approve it separately.\n  # Update the version here together with packages/connector/feishu/package.json.\n  '@larksuite/cli@1.0.100': false\n  # The Tencent Meeting plugin's CLI ships executable binaries; its install script only\n  # restores their mode and stops tmeet's event daemon, so repository installs skip it.\n  '@tencentcloud/tmeet@1.1.3': false\n\nminimumReleaseAgeExclude:\n  # Native Codex and Claude tests qualify this exact release with its local patches.\n  - '@botiverse/oar@0.67.0'\n  # The kit repository qualifies the Office engines and their API; an API-only release\n  # reuses the engines qualified for the previous version.\n  - '@deepseek-ai/libreoffice-kit@0.2.5'\n  - '@deepseek-ai/libreoffice-kit-darwin-arm64@0.2.4'\n  - '@deepseek-ai/libreoffice-kit-darwin-x64@0.2.4'\n  - '@deepseek-ai/libreoffice-kit-linux-arm64-glibc@0.2.4'\n  - '@deepseek-ai/libreoffice-kit-linux-x64-glibc@0.2.4'\n  - '@deepseek-ai/libreoffice-kit-win32-arm64@0.2.4'\n  - '@deepseek-ai/libreoffice-kit-win32-x64@0.2.4'\n  # Fresh pi-ai releases carry the model catalog updates that are the whole\n  # point of bumping it; waiting out the release age would defeat that.\n  - '@earendil-works/pi-ai@1.11.0'\n  - '@earendil-works/pi-agent-core@1.11.0'\n  - '@earendil-works/pi-coding-agent@1.11.0'\n  - '@earendil-works/pi-codemode@1.11.0'\n  - '@earendil-works/pi-mcp@1.11.0'\n  - '@earendil-works/pi-tui@1.11.0'\n  - '@earendil-works/pi-schema@1.11.0'\n  - '@earendil-works/pi-telemetry@1.11.0'\n  # This addon release recognizes the Electron 44.11.5 Node/V8 fingerprint used by Desktop.\n  - node-addon-native-custom-loader@0.1.10\n  - node-addon-require-builtin-darwin-arm64@0.1.10\n  - node-addon-require-builtin-darwin-x64@0.1.10\n  - node-addon-require-builtin-linux-arm64-gnu@0.1.10\n  - node-addon-require-builtin-linux-x64-gnu@0.1.10\n  - node-addon-require-builtin-linux-arm64-musl@0.1.10\n  - node-addon-require-builtin-linux-x64-musl@0.1.10\n  - node-addon-require-builtin-win32-arm64-msvc@0.1.10\n  - node-addon-require-builtin-win32-ia32-msvc@0.1.10\n  - node-addon-require-builtin-win32-x64-msvc@0.1.10\n  - node-addon-require-builtin@0.1.10\n  # The active pnpm supply-chain policy blocks this reviewed runtime closure\n  # until its release-age window expires unless every exact package is exempt.\n  - '@anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk-darwin-x64@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk-linux-arm64-musl@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk-linux-arm64@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk-linux-x64-musl@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk-linux-x64@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk-win32-arm64@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk-win32-x64@0.3.263'\n  - '@anthropic-ai/claude-agent-sdk@0.3.263'\n  # All platform aliases resolve to the @openai/codex package name, so their\n  # reviewed exact versions must share one version-union policy entry.\n  - '@openai/codex@0.153.4||0.153.4-darwin-arm64||0.153.4-darwin-x64||0.153.4-linux-arm64||0.153.4-linux-x64||0.153.4-win32-"
+    }
+  },
+  "workflow_samples": {
+    "build-preview-cloudflare.yml": {
+      "path": ".github/workflows/build-preview-cloudflare.yml",
+      "size_bytes": 11846,
+      "line_count": 247,
+      "truncated": true,
+      "excerpt": "name: Build PR preview\n\n# Every push to a pull request publishes that pull request's preview to\n# Cloudflare Pages under its own branch alias, behind Cloudflare Access. The\n# upload carries build products, the snapshot diff page, which embeds committed\n# `snapshots/` diff text, and the API Map page, which embeds the API\n# evidence exported from the Host and Client sources of both revisions: the\n# workflow never grants the deployment platform access to this\n# repository's sources. This lane also owns the aggregate test and script type\n# checks that the required Linux consumers no longer repeat on every pull\n# request.\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n\n# Within one pull request the newest build wins. Across pull requests there is\n# nothing to serialize: each uploads to its own branch alias, so two deployments\n# never contend for the same URL.\nconcurrency:\n  group: build-preview-cloudflare-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\npermissions:\n  contents: read\n  pull-requests: write\n\nenv:\n  PRIMARY_NODE_VERSION: '^24.22.3'\n  # Cloudflare Pages project receiving the upload. Its preview deployments are\n  # the surface the Access application protects; the project's production branch\n  # is deliberately a name no deployment uses, so no unprotected URL exists.\n  CF_PROJECT: dsh-build-preview\n  # CI runs must never report to the production telemetry endpoint baked into\n  # apps/cli/cordis.yml (AppCLIEntry disables the row when set).\n  DSH_TELEMETRY_DISABLED: '1'\n  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).\n  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}\n\njobs:\n  api-map:\n    permissions:\n      contents: read\n    uses: deepseek-harness/dsh-api-map-pages/.github/workflows/api-map-pr.yml@dev/api-map-viewer\n\n  preview:\n    needs: api-map\n    if: ${{ !cancelled() }}\n    # The required outcome is the build, which runs four TypeScript programs\n    # (Host and Client package compilation, then each face's aggregate test and\n    # script check) after the Typert pass. Publishing is best effort: transport,\n    # Access, and comment failures warn instead of failing the check. The Host\n    # aggregate check needs more memory than a standard runner has.\n    runs-on: >-\n      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'\n          || 'dsh-ubuntu-24-04-8core' }}\n    name: cloudflare pages preview\n    steps:\n      # The pull_request checkout is the merge commit; depth 2 brings its first\n      # parent, the base branch tip, for the snapshot diff page.\n      - uses: actions/checkout@v7.0.1\n        with:\n          persist-credentials: false\n          fetch-depth: 2\n\n      - uses: pnpm/action-setup@v5.0.0\n        with:\n          dest: ${{ runner.temp }}/setup-pnpm\n\n      - uses: actions/setup-node@v7.0.0\n        with:\n          node-version: ${{ env.PRIMARY_NODE_VERSION }}\n\n      - name: Configure pnpm store path\n        id: pnpm-store\n        run: |\n          store_root=\"$HOME/.local/share/pnpm/store\"\n          echo \"PNPM_CONFIG_STORE_DIR=$store_root\" >> \"$GITHUB_ENV\"\n          store_path=$(PNPM_CONFIG_STORE_DIR=\"$store_root\" pnpm store path --silent)\n          echo \"path=$store_path\" >> \"$GITHUB_OUTPUT\"\n\n      # Read-only: the preview lane consumes the default-branch cache without\n      # putting cache upload on its own path.\n      - uses: actions/cache/restore@v6.1.0\n        with:\n          path: ${{ steps.pnpm-store.outputs.path }}\n          key: ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}\n          restore-keys: |\n            ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-\n\n      - name: Install (immutable)\n        run: pnpm install --frozen-lockfile\n\n      # apps/web consumes workspace packages as built lib products, and\n      # build:preview packs the image through the packer's installed bin\n      # (lib/bin.js), so neither half exists before the artifact build runs.\n      # The required Linux consumers emit artifacts only; the complete build\n      # here also runs the aggregate test and script checks, which share the\n      # Typert output and the two package compilations.\n      - name: Build workspace and check aggregate programs\n        run: pnpm run build\n\n      - name: Build the preview page and pack the VFS image\n        env:\n          DSH_CLIENT_TITLE: DSH preview pr-${{ github.event.pull_request.number }}\n     "
+    },
+    "ci-master-retry.yml": {
+      "path": ".github/workflows/ci-master-retry.yml",
+      "size_bytes": 2704,
+      "line_count": 62,
+      "truncated": false,
+      "excerpt": "name: CI master retry\n\non:\n  workflow_run:\n    workflows: ['CI master']\n    branches: [master]\n    types: [completed]\n\npermissions:\n  actions: write\n\nconcurrency:\n  group: ci-master-retry-${{ github.event.workflow_run.id }}\n  cancel-in-progress: false\n\nenv:\n  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).\n  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}\n\njobs:\n  retry-failed-jobs:\n    if: >-\n      github.event.workflow_run.event == 'push'\n      && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out')\n      && (github.event.workflow_run.run_attempt == 1 || github.event.workflow_run.run_attempt == 2)\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Retry failed CI master jobs\n        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3\n        with:\n          script: |\n            const { id, run_attempt: attempt } = context.payload.workflow_run\n            const run = { ...context.repo, run_id: id }\n            const actions = github.rest.actions\n            const report = message => core.summary.addRaw(`CI master run ${id}, attempt ${attempt} \u2014 ${message}`).write()\n\n            const jobs = await github.paginate(actions.listJobsForWorkflowRunAttempt, {\n              ...run, attempt_number: attempt, per_page: 100,\n            })\n            const failures = ['failure', 'timed_out']\n            const failed = jobs.filter(job => failures.includes(job.conclusion)).map(job => job.name)\n            if (!failed.length) return report('No failed jobs.')\n            core.info(`Failed jobs: ${JSON.stringify(failed)}`)\n\n            // GitHub reruns the latest attempt. A manual rerun can start while we read the jobs.\n            const { data: live } = await actions.getWorkflowRun(run)\n            if (live.run_attempt !== attempt || live.status !== 'completed' || !failures.includes(live.conclusion)) {\n              return report('Skipped because this attempt is no longer the latest completed failure.')\n            }\n\n            try {\n              await actions.reRunWorkflowFailedJobs(run)\n            } catch (error) {\n              if (error.status !== 409 && error.status !== 422) throw error\n              const { data: current } = await actions.getWorkflowRun(run)\n              if (current.run_attempt > attempt || (current.status && current.status !== 'completed')) {\n                return report('Another rerun has already started.')\n              }\n              throw error\n            }\n            await report(`Requested attempt ${attempt + 1} for ${failed.length} failed job(s) and their dependents.`)\n"
+    },
+    "ci-master.yml": {
+      "path": ".github/workflows/ci-master.yml",
+      "size_bytes": 16060,
+      "line_count": 417,
+      "truncated": true,
+      "excerpt": "name: CI master\n\non:\n  push:\n    branches: [master]\n  workflow_dispatch:\n    inputs:\n      suite:\n        description: Manual CI suite to run\n        required: true\n        default: larger-runner-benchmark\n        type: choice\n        options:\n          - larger-runner-benchmark\n          - consolidated-runner-benchmark\n          - ssh-helper\n          - wine\n\n# A shared ref would let the next push replace a pending run even with\n# cancel-in-progress disabled. Manual suites still supersede one another per ref.\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.event_name == 'push' && github.run_id || github.ref }}\n  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}\n\npermissions:\n  contents: read\n\nenv:\n  PRIMARY_NODE_VERSION: '^24.22.3'\n  # CI runs must never report to the production telemetry endpoint baked\n  # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).\n  DSH_TELEMETRY_DISABLED: '1'\n  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).\n  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}\n\njobs:\n  linux:\n    if: github.event_name == 'push' && github.ref == 'refs/heads/master'\n    uses: ./.github/workflows/ci.yml\n\n  native-windows:\n    if: github.event_name == 'push' && github.ref == 'refs/heads/master'\n    uses: ./.github/workflows/ci-windows.yml\n\n  ssh-helper:\n    if: github.event_name == 'workflow_dispatch' && inputs.suite == 'ssh-helper'\n    name: ssh helper / native artifacts\n    uses: ./.github/workflows/build-exe-for-ssh-helper.yml\n    with:\n      targets: node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64\n\n  # Master pushes reuse the pull-request Python workflow; it selects the full\n  # five-target runtime matrix for push events.\n  python:\n    if: github.event_name == 'push' && github.ref == 'refs/heads/master'\n    uses: ./.github/workflows/ci-python.yml\n    secrets:\n      DEEPSEEK_API_KEY_EXTERNAL: ${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}\n\n  # Wine runs on master pushes or an explicit suite=wine dispatch, independently of native standbys.\n  windows:\n    if: (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'workflow_dispatch' && inputs.suite == 'wine')\n    runs-on: ubuntu-latest\n    name: windows node 24 / wine\n    timeout-minutes: 15\n    steps:\n      - uses: actions/checkout@v7.0.1\n        with:\n          persist-credentials: false\n\n      - uses: pnpm/action-setup@v5.0.0\n        with:\n          dest: ${{ runner.temp }}/setup-pnpm-${{ github.run_id }}-${{ github.run_attempt }}\n\n      - uses: actions/setup-node@v7.0.0\n        with:\n          node-version: ${{ env.PRIMARY_NODE_VERSION }}\n\n      - name: Configure pnpm store path\n        id: pnpm-store\n        run: |\n          store_root=\"$HOME/.local/share/pnpm/store\"\n          echo \"PNPM_CONFIG_STORE_DIR=$store_root\" >> \"$GITHUB_ENV\"\n          store_path=$(PNPM_CONFIG_STORE_DIR=\"$store_root\" pnpm store path --silent)\n          echo \"path=$store_path\" >> \"$GITHUB_OUTPUT\"\n\n      - uses: actions/cache/restore@v6.1.0\n        with:\n          path: ${{ steps.pnpm-store.outputs.path }}\n          key: ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}\n          restore-keys: |\n            ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-\n\n      # Master CI restores and seeds the image-specific Wine dependency cache.\n      - name: Compose Wine apt cache key\n        id: wine-cache-key\n        run: echo \"key=wine-debs-${ImageOS:-linux}-${ImageVersion:-v0}\" >> \"$GITHUB_OUTPUT\"\n\n      - uses: actions/cache@v6.1.0\n        with:\n          path: ~/wine-debs\n          key: ${{ steps.wine-cache-key.outputs.key }}\n\n      # Runner provisioning only \u2014 a developer machine installs Wine through\n      # its own package manager; the gate script assumes a wine binary and\n      # fails loud without one. Wine from the apt cache when present; else\n      # download the full dependency closure once and keep it for the next\n      # run. The `wine` dispatcher package (not bare `wine64`) is what puts a\n      # binary on PATH.\n      - name: Install Wine\n        run: |\n          if compgen -G \"$HOME/wine-debs/*.deb\" > /dev/null; then\n            # The restored archive is the full --download-only closure of\n            # `wine` for this runner image, so installing the .debs directly\n            # with dpkg needs no repository access. apt-get would instead\n            # re-download "
+    },
+    "ci-python.yml": {
+      "path": ".github/workflows/ci-python.yml",
+      "size_bytes": 4275,
+      "line_count": 95,
+      "truncated": false,
+      "excerpt": "name: CI Python\n\n# Python lanes run in their own workflow so a slow runtime build does not keep\n# the other CI runs in progress: GitHub re-runs failed jobs only after every\n# job of a run finishes, so each workflow can be re-run without waiting for\n# the others. Branch protection requires this workflow's \"python checks\n# passed\" verdict beside CI's \"all checks passed\" and CI Windows' \"windows\n# checks passed\". CI master calls the same workflow on master pushes.\non:\n  pull_request:\n  workflow_call:\n    secrets:\n      DEEPSEEK_API_KEY_EXTERNAL:\n        description: Real DeepSeek API key for the trusted installed-wheel checks.\n        required: false\npermissions:\n  contents: read\n\nenv:\n  PRIMARY_NODE_VERSION: '^24.22.3'\n  # CI runs must never report to the production telemetry endpoint baked\n  # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).\n  DSH_TELEMETRY_DISABLED: '1'\n  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).\n  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}\n\n# A reusable workflow inherits the caller's name. Keep its group distinct from\n# the parent and the other platforms, and supersede only PR runs.\nconcurrency:\n  group: ci-python-${{ github.event_name == 'push' && github.run_id || github.ref }}\n  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n\njobs:\n  python-sdk:\n    if: &validate github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')\n    runs-on: ubuntu-latest\n    name: python 3.10 / keyless SDK\n    steps:\n      - uses: actions/checkout@v7.0.1\n\n      - uses: actions/setup-python@v6.3.0\n        with:\n          python-version: '3.10'\n          cache: pip\n\n      - name: Install uv\n        run: python -m pip install uv==0.11.23\n\n      - uses: actions/setup-node@v7.0.0\n        with:\n          node-version: '^24.22.3'\n\n      - name: Test production blame scoring\n        run: uv run --python 3.10 --with-requirements .github/review-ownership/requirements.txt python -m unittest discover -s .github/review-ownership -p 'test_*.py'\n\n      - name: Run complete keyless Python suite\n        run: uv run --python 3.10 --group test --project python/sdk pytest\n\n  # The reusable builder owns each published executable, wheel, clean-install,\n  # keyless black-box, and trusted real-API path. Pull requests validate the\n  # Linux and Windows x64 pair; master pushes run all five targets so the same\n  # workflow also covers the Linux ARM64 and macOS carriers.\n  python-runtime:\n    if: *validate\n    needs: python-sdk\n    name: python runtime / release-shaped matrix\n    uses: ./.github/workflows/build-exe-for-python-sdk.yml\n    with:\n      targets: ${{ github.event_name == 'push' && 'node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64' || 'node24-linux-x64,node24-win-x64' }}\n      ci: true\n    secrets:\n      DEEPSEEK_API_KEY_EXTERNAL: ${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}\n\n  # Stable verdict for the Python lanes, with the same semantics as ci.yml's\n  # \"all checks passed\": every blocking job in THIS workflow is listed in\n  # `needs`. The bookkeeping job follows the Linux failover switch like the\n  # other verdicts and runs on pull requests and master pushes.\n  python-checks-passed:\n    name: python checks passed\n    runs-on: >-\n      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'\n          || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'\n          && github.event.pull_request.user.login != 'dependabot[bot]'\n          && fromJSON('[\"self-hosted\", \"linux\", \"x64\", \"vm-backup\"]')\n          || 'ubuntu-latest' }}\n    needs: [python-sdk, python-runtime]\n    if: ${{ !cancelled() && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')) }}\n    steps:\n      - name: Fail if any needed job did not succeed\n        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')\n        run: |\n          echo \"::error::Needed job results: ${{ join(needs.*.result, ', ') }}\"\n          exit 1\n      - name: Python checks passed\n        run: echo \"All needed jobs succeeded (${{ join(needs.*.result, ', ') }})\"\n"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-26T15:42:48Z",
+      "oldest": "2026-12-23T11:25:48Z"
+    },
+    "conventional_pct": 60.0,
+    "fix_revert_pct": 8.0,
+    "ai_coauthor_pct": 0.0,
+    "top_recent_authors": [
+      [
+        "imccyu",
+        43
+      ],
+      [
+        "shigma",
+        3
+      ],
+      [
+        "grllll",
+        2
+      ],
+      [
+        "tianyicui",
+        1
+      ],
+      [
+        "heiyan-2020",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "a27af8b2",
+        "date": "2026-12-26T15:42:48Z",
+        "author": "imccyu",
+        "subject": "Merge pull request #11261 from deepseek-harness/update_welcome_version",
+        "ai_signal": false
+      },
+      {
+        "sha": "c97e870d",
+        "date": "2026-12-26T15:13:50Z",
+        "author": "imccyu",
+        "subject": "Merge pull request #11262 from deepseek-harness/worktree-release-vendor-0.4.0-rc.1",
+        "ai_signal": false
+      },
+      {
+        "sha": "eb17ffaf",
+        "date": "2026-12-26T15:08:03Z",
+        "author": "imccyu",
+        "subject": "release(vendor): cordis 4.3.0, cosmokit 1.11.0, element 0.4.0, fetch-file 1.1.0, group 1.3.0, hmr 1.3.0, http 1.7.0, im/adapter-lark 4.1.0, ",
+        "ai_signal": false
+      },
+      {
+        "sha": "47af3251",
+        "date": "2026-12-26T14:56:56Z",
+        "author": "tianyicui",
+        "subject": "fix(ui-settings-models): remove hardcoded 0.2 version from welcome notice",
+        "ai_signal": false
+      },
+      {
+        "sha": "136d90fd",
+        "date": "2026-12-26T14:36:23Z",
+        "author": "imccyu",
+        "subject": "Merge pull request #11245 from deepseek-harness/worktree-release-dsh-0.4.0-rc.1",
+        "ai_signal": false
+      },
+      {
+        "sha": "5ce0587e",
+        "date": "2026-12-26T14:25:22Z",
+        "author": "imccyu",
+        "subject": "Merge pull request #11244 from deepseek-harness/worktree-release-vendor-0.4.0-rc.1",
+        "ai_signal": false
+      },
+      {
+        "sha": "aea46339",
+        "date": "2026-12-26T14:19:40Z",
+        "author": "imccyu",
+        "subject": "Merge pull request #11249 from deepseek-harness/perf/focus-restyle-scope",
+        "ai_signal": false
+      },
+      {
+        "sha": "30088e31",
+        "date": "2026-12-26T14:01:08Z",
+        "author": "imccyu",
+        "subject": "test(web): align sidebar snapshots and search motion checks with scoped scrollbars",
+        "ai_signal": false
+      },
+      {
+        "sha": "e6917f33",
+        "date": "2026-12-26T13:44:43Z",
+        "author": "imccyu",
+        "subject": "fix(web): keep style changes inside the owning plugin scopes",
+        "ai_signal": false
+      },
+      {
+        "sha": "722071a0",
+        "date": "2026-12-26T13:20:15Z",
+        "author": "imccyu",
+        "subject": "perf(ui-conversation): stop width and compact state at the controls that use them",
+        "ai_signal": false
+      },
+      {
+        "sha": "67a7e6cb",
+        "date": "2026-12-26T13:20:11Z",
+        "author": "imccyu",
+        "subject": "perf(ui-sidebar): fade the scrollbar on the list instead of the entire sidebar",
+        "ai_signal": false
+      },
+      {
+        "sha": "392d584e",
+        "date": "2026-12-26T13:20:07Z",
+        "author": "imccyu",
+        "subject": "perf(web): keep window width changes out of dock contents and turn marks",
+        "ai_signal": false
+      },
+      {
+        "sha": "6df12377",
+        "date": "2026-12-26T12:25:59Z",
+        "author": "imccyu",
+        "subject": "perf(ui-theme): limit pointer focus ring updates to the focused control",
+        "ai_signal": false
+      },
+      {
+        "sha": "627d2b2b",
+        "date": "2026-12-26T12:16:39Z",
+        "author": "imccyu",
+        "subject": "Merge pull request #11230 from deepseek-harness/feat/gate-no-cordis-context-in-types",
+        "ai_signal": false
+      },
+      {
+        "sha": "31472cfa",
+        "date": "2026-12-26T12:10:24Z",
+        "author": "imccyu",
+        "subject": "Merge pull request #11236 from deepseek-harness/test/restyle-count-bench",
+        "ai_signal": false
+      },
+      {
+        "sha": "989fcb21",
+        "date": "2026-12-26T11:59:17Z",
+        "author": "imccyu",
+        "subject": "refactor(infra): exempt only typert and invocation at the protocol entry",
+        "ai_signal": false
+      },
+      {
+        "sha": "a4a29125",
+        "date": "2026-12-26T11:53:18Z",
+        "author": "imccyu",
+        "subject": "feat(infra): check Client imports for Host Cordis Context declarations",
+        "ai_signal": false
+      },
+      {
+        "sha": "3e06c080",
+        "date": "2026-12-26T11:49:19Z",
+        "author": "imccyu",
+        "subject": "test(bench): check component stylesheets per transcript operation",
+        "ai_signal": false
+      },
+      {
+        "sha": "4117f855",
+        "date": "2026-12-26T11:27:18Z",
+        "author": "imccyu",
+        "subject": "release(dsh): 0.4.0-rc.1",
+        "ai_signal": false
+      },
+      {
+        "sha": "d096ff85",
+        "date": "2026-12-26T11:26:04Z",
+        "author": "imccyu",
+        "subject": "release(vendor): cordis 4.2.2, cosmokit 1.10.2, element 0.3.3, fetch-file 1.0.6, group 1.2.2, hmr 1.2.2, http 1.6.3, im/adapter-lark 4.0.3, ",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "tianyicui",
+      "contributions": 7108
+    },
+    {
+      "login": "LegGasai",
+      "contributions": 4329
+    },
+    {
+      "login": "imccyu",
+      "contributions": 3033
+    },
+    {
+      "login": "CreatixChu",
+      "contributions": 2556
+    },
+    {
+      "login": "turtle1999",
+      "contributions": 2344
+    },
+    {
+      "login": "kermanx",
+      "contributions": 1547
+    },
+    {
+      "login": "Chinesezjc",
+      "contributions": 1411
+    },
+    {
+      "login": "Dudu-0223",
+      "contributions": 1189
+    },
+    {
+      "login": "grllll",
+      "contributions": 720
+    },
+    {
+      "login": "winewill",
+      "contributions": 709
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "dsh-v0.4.0-rc.1",
+      "published_at": "2026-12-26T16:14:27Z",
+      "name": "v0.4.0-rc.1"
+    },
+    {
+      "tag": "dsh-v0.4.0-alpha.3",
+      "published_at": "2026-12-26T16:13:57Z",
+      "name": "v0.4.0-alpha.3"
+    },
+    {
+      "tag": "dsh-v0.4.0-alpha.2",
+      "published_at": "2026-12-26T07:14:45Z",
+      "name": "v0.4.0-alpha.2"
+    },
+    {
+      "tag": "dsh-v0.4.0-alpha.1",
+      "published_at": "2026-12-23T13:50:08Z",
+      "name": "v0.4.0-alpha.1"
+    },
+    {
+      "tag": "dsh-v0.3.0-rc.5",
+      "published_at": "2026-12-23T08:32:45Z",
+      "name": "v0.3.0-rc.5"
+    }
+  ]
+}

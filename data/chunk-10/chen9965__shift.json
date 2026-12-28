@@ -1,0 +1,321 @@
+{
+  "repo": "chen9965/shift",
+  "meta": {
+    "description": "Open-source coding agent harness. Run competing patches in parallel, design tests independently, and compare diffs in Git worktrees. CLI, MCP server, web and desktop.",
+    "homepage": null,
+    "license": "MIT",
+    "stars": 1422,
+    "forks": 204,
+    "open_issues": 12,
+    "archived": false,
+    "created_at": "2026-11-30T17:27:36Z",
+    "pushed_at": "2026-12-27T04:52:21Z",
+    "default_branch": "main",
+    "topics": [
+      "agent-harness",
+      "ai-agents",
+      "claude-code",
+      "codex",
+      "coding-agent",
+      "deepseek",
+      "developer-tools",
+      "git-worktree",
+      "mcp",
+      "mcp-server",
+      "model-context-protocol",
+      "multi-agent",
+      "opencode",
+      "parallel-processing",
+      "swe-bench",
+      "typescript"
+    ]
+  },
+  "languages": {
+    "JavaScript": 839055,
+    "TypeScript": 775824,
+    "Vue": 674451,
+    "CSS": 65367,
+    "Python": 6243,
+    "PowerShell": 5491,
+    "HTML": 649
+  },
+  "structure": {
+    "root": [
+      ".github/",
+      ".gitignore",
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.md",
+      "README.zh-CN.md",
+      "SECURITY.md",
+      "assets/",
+      "desktop/",
+      "docs/",
+      "examples/",
+      "experiments/",
+      "licenses/",
+      "package-lock.json",
+      "package.json",
+      "scripts/",
+      "skills/",
+      "src/",
+      "tests/",
+      "tsconfig.json"
+    ],
+    "workflows": [
+      "ci.yml",
+      "release.yml"
+    ],
+    "docs": [
+      "parallel-evaluation.md"
+    ],
+    "docs_count": 1,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 2762,
+      "line_count": 34,
+      "truncated": false,
+      "excerpt": "# \u8ba9\u5df2\u6709\u7684 Agent \u5b89\u88c5\u548c\u914d\u7f6e Shift\n\n\u8fd9\u4efd\u6307\u5357\u9002\u7528\u4e8e\u7528\u6237\u8981\u6c42\u5728 Windows x64 \u4e0a\u5b89\u88c5 Shift\uff0c\u6216\u628a\u5df2\u6709\u6a21\u578b\u8fde\u63a5\u63a5\u5165 Shift\u3002\u7528\u6237\u63d0\u4f9b\u53d1\u5e03\u9875\u65f6\uff0c\u4f7f\u7528\u8be5\u9875\u7684\u7248\u672c\u548c\u9644\u4ef6\u3002\u5f00\u53d1\u6e90\u7801\u8bf7\u4f7f\u7528\u4ed3\u5e93 README \u7684\u6784\u5efa\u547d\u4ee4\u3002\n\n## \u5b89\u88c5\u684c\u9762\u7a0b\u5e8f\n\n1. \u5728\u7528\u6237\u6307\u5b9a\u7684\u78c1\u76d8\u4e0a\u9009\u62e9\u4e0b\u8f7d\u76ee\u5f55\u548c\u7a0b\u5e8f\u76ee\u5f55\u3002\u5982\u679c\u5df2\u7ecf\u5b89\u88c5\u4e86\u652f\u6301 `--connect-stdin` \u7684\u7248\u672c\uff0c\u76f4\u63a5\u4f7f\u7528\u73b0\u6709\u7684 `Shift.exe`\u3002\n2. \u4ece\u540c\u4e00\u6761 GitHub Release \u7684 Assets \u4e0b\u8f7d `Install-Shift.ps1`\u3001`Connect-Shift.ps1`\u3001`SHA256SUMS` \u548c `Shift-Setup-<\u7248\u672c>-x64.exe`\u3002\u5728\u6267\u884c\u811a\u672c\u524d\uff0c\u7528 `Get-FileHash -Algorithm SHA256` \u5bf9\u7167\u8be5\u7248\u672c\u7684\u6e05\u5355\u3002\n3. \u5728 PowerShell \u4e2d\u4f7f\u7528\u5b9e\u9645\u8def\u5f84\u6267\u884c\u4e0b\u5217\u547d\u4ee4\u3002\u811a\u672c\u6821\u9a8c\u672c\u7248\u5b89\u88c5\u5305\u4e0e\u8fde\u63a5\u52a9\u624b\u540e\u5b89\u88c5\uff0c\u6210\u529f\u65f6\u8fd4\u56de\u7a0b\u5e8f\u7684\u7edd\u5bf9\u8def\u5f84\u3002\n\n```powershell\n$shiftExe = & (Join-Path $releaseDir 'Install-Shift.ps1') -ReleaseDirectory $releaseDir -Destination $installDir\n```\n\n## \u63a5\u5165\u7528\u6237\u9009\u62e9\u7684\u6a21\u578b\n\n\u6cbf\u7528\u5df2\u6709 Shift \u914d\u7f6e\u7684 `SHIFT_DATA_DIR` \u548c `SHIFT_DESKTOP_USER_DATA`\u3002\u9996\u6b21\u4f7f\u7528\u65f6\uff0c\u666e\u901a\u684c\u9762\u5b89\u88c5\u4f7f\u7528\u5f53\u524d\u7528\u6237\u7684\u5e94\u7528\u6570\u636e\u76ee\u5f55\u3002\u7ea6\u5b9a\u4e86\u4e13\u7528\u78c1\u76d8\u7684\u73af\u5883\u5e94\u5728\u542f\u52a8\u7a0b\u5e8f\u524d\u8bbe\u7f6e\u8fd9\u4e24\u9879\u548c `SHIFT_DESKTOP_CACHE_DIR`\u3002\u5df2\u8fd0\u884c\u65e7\u7248\u65f6\u5148\u4fdd\u7559\u8349\u7a3f\u5e76\u6b63\u5e38\u9000\u51fa\uff0c\u518d\u6253\u5f00\u65b0\u7248\u3002\n\n\u4f7f\u7528\u672c\u673a\u5df2\u767b\u5f55\u7684\u539f\u751f\u5ba2\u6237\u7aef\u65f6\uff0c\u5c06 `$providerId` \u8bbe\u4e3a\u7528\u6237\u9009\u62e9\u7684 `codex`\u3001`claude`\u3001`antigravity` \u6216 `opencode`\u3002\u5bf9\u5df2\u8fd0\u884c\u7684 Magpie \u4f7f\u7528 `magpie`\u3002Models.dev \u4e2d\u901a\u8fc7 Shift \u63a5\u5165\u7684 API \u670d\u52a1\u4f7f\u7528 `api:<\u670d\u52a1\u5546 ID>`\u3002\u4f20\u5165\u5df2\u77e5\u7684 `-Model` \u53ef\u4ee5\u6307\u5b9a\u5177\u4f53\u6a21\u578b\u3002\n\n```powershell\n$connect = Join-Path $releaseDir 'Connect-Shift.ps1'\n& $connect -Executable $shiftExe -ProviderId $providerId\n```\n\n\u7528\u6237\u7ed9\u51fa\u517c\u5bb9\u7aef\u70b9\u65f6\uff0c\u4f7f\u7528\u5176\u534f\u8bae\u548c\u5b9e\u9645\u5730\u5740\u3002\u4e0b\u4f8b\u4e2d `$keyVariableName` \u662f\u7528\u6237\u5df2\u6388\u6743\u7684\u73af\u5883\u53d8\u91cf\u540d\u79f0\u3002\u4ea4\u4e92\u8f93\u5165\u4f7f\u7528 `-ApiKey (Read-Host -AsSecureString)`\u3002\u5bc6\u94a5\u901a\u8fc7\u6807\u51c6\u8f93\u5165\u4f20\u7ed9\u684c\u9762\u8fdb\u7a0b\uff0c\u7531\u8be5\u5b9e\u4f8b\u7684\u7cfb\u7edf\u51ed\u636e\u5b58\u50a8\u52a0\u5bc6\u4fdd\u5b58\u3002\n\n```powershell\n& $connect -Executable $shiftExe -BaseUrl $baseUrl -Label $label -Protocol $protocol -KeyEnvironmentVariable $keyVariableName\n```\n\n\u56db\u79cd\u4f20\u8f93\u534f\u8bae\u7684\u53c2\u6570\u503c\u4e3a `openai-compatible`\u3001`openai-responses`\u3001`anthropic-messages` \u548c `google-generative`\u3002\u52a0\u4e0a `-ConfigureOnly` \u53ef\u4ee5\u5b8c\u6210\u63a5\u5165\u540e\u9000\u51fa\uff1b\u5df2\u6709\u7a97\u53e3\u8fd0\u884c\u65f6\u7ee7\u7eed\u4f7f\u7528\u8be5\u7a97\u53e3\u3002\u811a\u672c\u8fd4\u56de\u8fde\u63a5\u540d\u3001\u6240\u9009\u6a21\u578b\u548c\u76ee\u5f55\u6570\u91cf\uff1b\u8bfb\u53d6\u76ee\u5f55\u65e0\u9700\u751f\u6210\u6a21\u578b\u56de\u590d\u3002\u5982\u679c\u670d\u52a1\u4e0d\u63d0\u4f9b\u8d26\u6237\u76ee\u5f55\uff0c\u4ee5\u8fd4\u56de\u7684\u8bf4\u660e\u548c\u7528\u6237\u7ed9\u51fa\u7684\u6a21\u578b ID \u4e3a\u51c6\u3002\u7528\u6237\u8981\u6c42\u4ec5\u5b89\u88c5\u65f6\uff0c\u542f\u52a8\u7a0b\u5e8f\u5373\u53ef\u3002\n\n\u6e90\u7801\u6784\u5efa\u3001\u534f\u8bae\u5b9e\u73b0\u548c\u6388\u6743\u65b9\u5f0f\u89c1\u540c\u7248\u672c\u7684 [README](https://github.com/chen9965/shift#readme)\u3002\n"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 1997,
+      "line_count": 45,
+      "truncated": false,
+      "excerpt": "# Contributing\n\nShift \u662f\u9762\u5411 macOS / Linux / Windows \u7684\u591a Agent \u5e76\u884c\u7f16\u7a0b\u5de5\u4f5c\u53f0\u3002\u524d\u7aef\u4f7f\u7528 Vue\uff0c\u672c\u673a\u670d\u52a1\u8d1f\u8d23\u6a21\u578b\u8fde\u63a5\u3001\u4f1a\u8bdd\u3001\u6280\u80fd\u548c\u5e76\u884c\u4efb\u52a1\uff0cElectron \u58f3\u5c42\u8d1f\u8d23\u684c\u9762\u96c6\u6210\u4e0e\u7cfb\u7edf\u52a0\u5bc6\u51ed\u636e\u5b58\u50a8\u3002\n\n## \u8bbe\u8ba1\u548c\u5b9e\u73b0\n\n\u5f00\u53d1\u91cd\u8981\u529f\u80fd\u65f6\uff0c\u5148\u6cbf\u7528\u6237\u7684\u5b9e\u9645\u64cd\u4f5c\u6d41\u7a0b\u8d70\u4e00\u904d Shift\uff0c\u786e\u4fdd\u72b6\u6001\u5207\u6362\u3001\u9519\u8bef\u63d0\u793a\u4e0e\u8fd4\u56de\u8def\u5f84\u6e05\u6670\u4e00\u81f4\u3002\u5b9e\u73b0\u534f\u8bae\u3001\u8c03\u5ea6\u548c\u5b58\u50a8\u65f6\uff0c\u4f18\u5148\u4fdd\u6301\u63a5\u53e3\u7b80\u6d01\u3001\u8fb9\u754c\u6761\u4ef6\u5b8c\u6574\u4e14\u53ef\u590d\u6d4b\u3002\n\n\u590d\u7528\u7b2c\u4e09\u65b9\u5e93\u6216\u8d44\u6e90\u65f6\u8bf7\u4fdd\u7559\u76f8\u5e94\u8bb8\u53ef\u548c\u7f72\u540d\uff0c\u684c\u9762\u5305\u4e2d\u7684\u7b2c\u4e09\u65b9\u8bf4\u660e\u7531 `scripts/distribution-notices.mjs` \u751f\u6210\u3002\u5728 PR \u4e2d\u8bf4\u660e\u6539\u52a8\u89e3\u51b3\u7684\u95ee\u9898\u3001\u7528\u6237\u80fd\u5b8c\u6210\u7684\u64cd\u4f5c\u4ee5\u53ca\u672c\u5730\u9a8c\u8bc1\u7ed3\u679c\u5373\u53ef\u3002\n\n## \u62a5\u544a\u95ee\u9898\n\n\u8bf7\u9644\u4e0a Shift \u7248\u672c\u3001\u5b9e\u9645\u64cd\u4f5c\u6b65\u9aa4\u3001\u89c2\u5bdf\u5230\u7684\u7ed3\u679c\u548c\u76f8\u5173\u9519\u8bef\u63d0\u793a\u3002\u6a21\u578b\u8fde\u63a5\u95ee\u9898\u8bf7\u6ce8\u660e\u63d0\u4f9b\u65b9\u3001\u534f\u8bae\uff0c\u4ee5\u53ca\u95ee\u9898\u53d1\u751f\u5728\u8bfb\u53d6\u76ee\u5f55\u8fd8\u662f\u6267\u884c\u4efb\u52a1\u65f6\u3002\u5e76\u884c\u95ee\u9898\u8bf7\u6ce8\u660e\u53d7\u5f71\u54cd\u7684\u4efb\u52a1\u548c\u4f9d\u8d56\u5173\u7cfb\u3002\u5206\u4eab\u65e5\u5fd7\u6216\u622a\u56fe\u524d\u79fb\u9664\u5bc6\u94a5\u3001\u8d26\u6237\u4fe1\u606f\u548c\u79c1\u6709\u4efb\u52a1\u5185\u5bb9\u3002\n\n## \u672c\u5730\u5f00\u53d1\n\n\u4f7f\u7528 Node.js 24\u3002\u5b89\u88c5\u3001\u6784\u5efa\u548c\u542f\u52a8\u547d\u4ee4\u89c1 [README](README.md)\u3002\u540e\u7aef\u5728 `src/server`\uff0c\u56e2\u961f\u8fd0\u884c\u7684\u6570\u636e\u7ed3\u6784\u5728 `src/shared`\uff0c\u754c\u9762\u5728 `desktop/src`\uff0cWindows \u96c6\u6210\u5728 `desktop/electron`\u3002\u6570\u636e\u5e93\u8fc1\u79fb\u9700\u8981\u7167\u987e\u5df2\u6709\u7684\u672c\u5730\u6570\u636e\u3002\n\n## \u6587\u6863\u8d21\u732e\n\n\u6587\u6863\u4e5f\u662f\u4ea7\u54c1\u7684\u4e00\u90e8\u5206\u3002\u7279\u522b\u662f\uff1a\n\n- \u4f60\u5728\u67d0\u4e2a\u771f\u5b9e\u9879\u76ee\u6216\u4e0d\u540c\u6a21\u578b\u4e0a\u8dd1\u51fa\u4e86\u590d\u73b0\u7ed3\u679c\u6216\u8fb9\u754c\u60c5\u51b5 \u2014\u2014 \u8fd9\u662f\u6700\u6709\u4ef7\u503c\u7684\u4fe1\u606f\n- \u53d1\u73b0\u6587\u6863\u6216 `AGENTS.md` \u6709\u8868\u8ff0\u4e0e\u5b9e\u9645\u4ee3\u7801\u884c\u4e3a\u4e0d\u7b26 \u2014\u2014 \u4f18\u5148\u540c\u6b65\u66f4\u65b0\u6587\u6863\uff0c\u9664\u975e\u4ee3\u7801\u672c\u8eab\u6709\u7f3a\u9677\n\n---\n\n## \u884c\u4e3a\u51c6\u5219\n\n\u5c31\u4e00\u6761\uff1a**\u5bf9\u4e8b\u4e0d\u5bf9\u4eba\u3002**\n\n\u6279\u8bc4\u5de5\u5177\u3001\u6279\u8bc4\u8bbe\u8ba1\u3001\u6279\u8bc4\u6211\u7684\u5224\u65ad\u90fd\u53ef\u4ee5\uff0c\u800c\u4e14\u6b22\u8fce\u3002\n\u4e0d\u653b\u51fb\u5177\u4f53\u7684\u4eba\u3002\n\n---\n\n## \u6ca1\u6709 CLA\n\n\u4e0d\u9700\u8981\u7b7e\u4efb\u4f55\u4e1c\u897f\u3002\u4f60\u7684\u8d21\u732e\u5c31\u662f\u4f60\u7684\uff0cMIT\u3002\n\n---\n\n## \u5b89\u5168\u95ee\u9898\n\n\u4e0d\u8981\u5f00\u516c\u5f00 issue\u3002\u89c1 [SECURITY.md](SECURITY.md)\u3002\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 20535,
+      "line_count": 288,
+      "truncated": true,
+      "excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/images/logo-dark.svg\" />\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"assets/images/logo-light.svg\" />\n    <img src=\"assets/images/logo-light.svg\" alt=\"Shift\" height=\"48\" />\n  </picture>\n</p>\n\n<p align=\"center\">\n  <strong>Shift \u00b7 One bug, competing patches, independent tests.</strong><br />\n  An open-source coding agent harness for Claude Code, Codex, your terminal or a local workspace.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/chen9965/shift/releases/tag/v0.4.0\"><img src=\"https://img.shields.io/badge/release-v0.4.0-365ABA?style=flat-square\" alt=\"Release v0.4.0\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-1F2937?style=flat-square\" alt=\"MIT License\" /></a>\n  <img src=\"https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-4B5563?style=flat-square\" alt=\"macOS | Linux | Windows\" />\n  <a href=\"#benchmarks\"><img src=\"https://img.shields.io/badge/HARD--51%20%281017%29-48%2F51%20historical-16A34A?style=flat-square\" alt=\"Historical Flash 1017 run \u00b7 HARD-51 48/51\" /></a>\n</p>\n\n<p align=\"center\">\n  <strong><a href=\"https://github.com/chen9965/shift/releases/download/v0.4.0/Shift-Setup-0.4.0-x64.exe\">Download for Windows x64</a></strong> \u00b7 <a href=\"https://github.com/chen9965/shift/releases/tag/v0.4.0\">v0.4.0 release</a> \u00b7 <a href=\"#mcp-and-skills\">CLI / MCP</a><br />\n  <strong>English</strong> \u00b7 <a href=\"README.zh-CN.md\">\u7b80\u4f53\u4e2d\u6587</a> \u00b7 <a href=\"#quickstart\">Quickstart</a> \u00b7 <a href=\"#architecture\">Architecture</a> \u00b7 <a href=\"#skill-market\">Skill Market</a> \u00b7 <a href=\"#benchmarks\">Benchmarks</a>\n</p>\n\n**A cache setting of zero turns into 60 seconds after restart.** Two patches pass the usual cases. One uses `ttl || 60`, the other `ttl ?? 60`. A test written from the contract alone separates them: an explicit zero must stay zero.\n\n[Fast Arena](src/server/team-plan.ts) gives one model three parallel jobs after scouting. Two workers approach the fix independently. A third designs checks from the requirements without seeing either patch. A judge compares diffs and test evidence. The cache example is illustrative. See the [task ledger](experiments/swebench-pro/README.md#task-ledger) for recorded cases.\n\n**Historical benchmark** \u00b7 DeepSeek V4.1 Flash **1017** resolved **48/51** tasks on SWE-bench Pro V2 HARD-51. Each attempt averaged **$0.38 in OpenCode Go allowance** or **$0.64 at the API list prices used then**. This subset has not been rerun on v0.4.0. [Inspect the ledger and costs](#benchmarks).\n\n**v0.4.0** \u00b7 [Resume an interrupted Arena run](#resume-arena) \u00b7 [Inspect candidate checks](src/server/team-arena.ts) \u00b7 [Read the scheduler](src/server/teams.ts)\n\n![Reviewing a parallel run in Shift](assets/images/ui-diff.png)\n\n---\n\n## Quickstart\n\n**Windows x64** \u2014 [Install Shift](https://github.com/chen9965/shift/releases/download/v0.4.0/Shift-Setup-0.4.0-x64.exe), connect a model in Settings and check its name in the composer. Model calls use your provider\u2019s quota.\n\n| What you need | How to start |\n| --- | --- |\n| Ask a question or make a focused edit | Choose **Chat**. Add a folder only when you need local files. Questions need no repository. |\n| Split a goal across agents | Choose **Parallel**, describe the goal and send. **Auto** handles the assignments. In an existing chat, use **+** to start parallel work or type `/swarm`. |\n| Compare patches for the same bug | Choose **Parallel \u2192 Team Setup**. **Arena Fast** compares two candidates. **Arena** compares three and adds cross-checks. |\n\n**For Arena edits**, select the original [Git repository root](src/server/git.ts) on a branch with at least one commit and a clean working tree. Check for pending changes with `git status --short`. Each candidate edits a separate worktree. Review the diffs and test records before applying a patch. Choose **Plan** for read-only analysis.\n\n**CLI and Web** require Node.js 24+. On the web, use a signed-in native client or set a provider environment variable before starting Shift and enter its name in Settings.\n\n<a id=\"mcp-and-skills\"></a>\n### 1. Skill, MCP or CLI\n\nChoose the command you need below. `arena` and `mcp` share `mcp-runtime` by default. Only one process can use a data directory at a time. Wait for the CLI to finish or quit the MCP client that started Shift. To run both, append `--data-dir` with a different absolute path to each command.\n\n```bash\n# Install portable skills from the repository. For the v0.4.0 bundle, use setup below instead.\nnpx skills add chen9965/shift\n\n# Register MCP for this project (macOS, Linux or WSL). For native Windows use the JSON below.\nclaude mcp add shift -- npx -y https://github.com/chen9965/shift/releases/download/v0.4.0/shift-run-cli-0.4.0.tgz mcp\n\n# Install the bundled v0.4.0 skills. This overwrites matching skill files.\nnpx -y https://github.com/chen9965/shift/releases/download/v0.4.0/shift-run-cli-0.4.0.tgz setup --install-skills\n\n# Run Arena Fast from a clean Git repository root. Replace the example goal with your own.\nnpx -y https://github.com/chen9965/shift/releases/download/v0.4.0/shift-run-cli-0.4.0.tgz arena \"Fix retry backoff edge case\" --tier fast\n```\n\n#### Claude Code on Windows 11\n\nWith Node.js 24+ and `npx` on PATH, merge the `shift` entry into the top-level `mcpServers` in `%USERPROFILE%\\.claude.json` for [all projects](https://code.claude.com/docs/en/mcp#user-scope). Keep existing entries. Choose this or the CLI registration above.\n\n```json\n{\n  \"mcpServers\": {\n    \"shift\": {\n      \"command\": \"cmd.exe\",\n      \"args\": [\"/d\", \"/c\", \"npx\", \"-y\", \"https://github.com/chen9965/shift/releases/download/v0.4.0/shift-run-cli-0.4.0.tgz\", \"mcp\"],\n      \"env\": {}\n    }\n  }\n}\n```\n\nRestart Claude Code. In PowerShell, run `claude mcp get shift` and look for `Connected`. In Claude Code, open `/mcp` and check for `shift_connections`, `shift_arena_solve`, `shift_parallel_run` and `shift_run_status`. Call `shift_connections"
+    },
+    "package.json": {
+      "path": "package.json",
+      "size_bytes": 2156,
+      "line_count": 72,
+      "truncated": false,
+      "excerpt": "{\n  \"name\": \"@shift-run/cli\",\n  \"version\": \"0.4.0\",\n  \"description\": \"High-ROI parallel agent orchestration engine \u2014 MCP server, portable skills, and local web/desktop workspace.\",\n  \"keywords\": [\n    \"ai\",\n    \"agents\",\n    \"coding-agent\",\n    \"claude-code\",\n    \"codex\",\n    \"aider\",\n    \"orchestration\",\n    \"git-worktree\",\n    \"parallel\"\n  ],\n  \"license\": \"MIT\",\n  \"type\": \"module\",\n  \"bin\": {\n    \"shift\": \"./dist/cli.js\"\n  },\n  \"main\": \"./dist/cli.js\",\n  \"files\": [\n    \"dist\",\n    \"skills\",\n    \"README.md\",\n    \"README.zh-CN.md\",\n    \"LICENSE\",\n    \"licenses\"\n  ],\n  \"publishConfig\": {\n    \"access\": \"public\"\n  },\n  \"engines\": {\n    \"node\": \">=24.0.0\"\n  },\n  \"scripts\": {\n    \"build\": \"tsc -p tsconfig.json && node scripts/build-service.mjs\",\n    \"build:web\": \"npm run build && npm --prefix desktop run build:renderer\",\n    \"pack:web\": \"npm run build:web && node scripts/stage-web-dist.mjs\",\n    \"build:desktop\": \"npm run build && npm --prefix desktop run build\",\n    \"web\": \"node dist/cli.js --open\",\n    \"start\": \"node dist/cli.js --open\",\n    \"desktop\": \"npm --prefix desktop start\",\n    \"package:win\": \"npm run build:desktop && node desktop/node_modules/electron/install.js && node scripts/distribution-notices.mjs && node desktop/node_modules/electron-builder/cli.js --projectDir desktop --config.electronDist=node_modules/electron/dist --win nsis --x64 && node scripts/release-assets.mjs\",\n    \"watch\": \"tsc -p tsconfig.json --watch\",\n    \"dev\": \"node --enable-source-maps dist/cli.js\",\n    \"test\": \"npm run build && node --test tests/*.test.mjs\",\n    \"prepublishOnly\": \"npm run pack:web\"\n  },\n  \"devDependencies\": {\n    \"@ffmpeg-installer/ffmpeg\": \"^1.1.0\",\n    \"@ffprobe-installer/ffprobe\": \"^2.1.2\",\n    \"@types/node\": \"^24.19.4\",\n    \"@types/ws\": \"^8.18.2\",\n    \"esbuild\": \"^0.27.7\",\n    \"typescript\": \"^5.5.3\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/chen9965/shift.git\"\n  },\n  \"dependencies\": {\n    \"@ai-sdk/anthropic\": \"4.0.113\",\n    \"@ai-sdk/google\": \"4.0.130\",\n    \"ai\": \"7.0.188\",\n    \"tar\": \"7.5.24\",\n    \"skills\": \"1.10.0\",\n    \"ws\": \"^8.18.0\",\n    \"yaml\": \"2.9.1\",\n    \"zod\": \"^4.6.7\"\n  }\n}\n"
+    }
+  },
+  "workflow_samples": {
+    "ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 1863,
+      "line_count": 68,
+      "truncated": false,
+      "excerpt": "name: CI\n\non:\n  push:\n  pull_request:\n  workflow_dispatch:\n\nenv:\n  ELECTRON_SKIP_BINARY_DOWNLOAD: \"1\"\n\njobs:\n  build-and-test:\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n    runs-on: ${{ matrix.os }}\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n\n      - name: Setup Node.js 24\n        uses: actions/setup-node@v4\n        with:\n          node-version: 24\n          cache: npm\n          cache-dependency-path: |\n            package-lock.json\n            desktop/package-lock.json\n\n      - name: Install root dependencies\n        run: npm ci\n\n      - name: Install desktop dependencies\n        run: npm --prefix desktop ci\n\n      - name: Build server and CLI\n        run: npm run build\n\n      - name: Typecheck desktop\n        run: npm --prefix desktop run typecheck\n\n      - name: Build desktop\n        run: npm --prefix desktop run build\n\n      - name: Run automated tests\n        shell: bash\n        run: |\n          set +e\n          node --test --test-reporter=tap tests/*.test.mjs > test-output.tap 2>&1\n          code=$?\n          cat test-output.tap\n          if [ \"$code\" -ne 0 ]; then\n            node -e \"\n              const fs = require('node:fs');\n              const lines = fs.readFileSync('test-output.tap', 'utf8').split(/\\r?\\n/);\n              let count = 0;\n              for (let i = 0; i < lines.length && count < 8; i++) {\n                if (/^\\s*not ok\\b/.test(lines[i])) {\n                  const block = lines.slice(i, Math.min(lines.length, i + 12)).join(' | ').replace(/%/g, '%25').replace(/\\r/g, '%0D').replace(/\\n/g, '%0A');\n                  console.log('::error title=Failed Test::' + block.slice(0, 900));\n                  count++;\n                }\n              }\n            \"\n          fi\n          rm -f test-output.tap\n          exit $code\n"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-26T18:33:48Z",
+      "oldest": "2026-12-09T15:11:32Z"
+    },
+    "conventional_pct": 78.0,
+    "fix_revert_pct": 72.0,
+    "ai_coauthor_pct": 0.0,
+    "top_recent_authors": [
+      [
+        "ydyangdan",
+        34
+      ],
+      [
+        "chen9965",
+        15
+      ],
+      [
+        "NikolayAIML",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "db124f64",
+        "date": "2026-12-26T18:33:48Z",
+        "author": "chen9965",
+        "subject": "Revert the #23-#45 PR merge wave (restore pre-merge state)",
+        "ai_signal": false
+      },
+      {
+        "sha": "f9a04d72",
+        "date": "2026-12-26T18:28:16Z",
+        "author": "ydyangdan",
+        "subject": "fix(settings): persist the UI language across local service restarts (#45)",
+        "ai_signal": false
+      },
+      {
+        "sha": "635dbe8c",
+        "date": "2026-12-26T18:28:13Z",
+        "author": "ydyangdan",
+        "subject": "fix(context): include interrupted answer snapshots in follow-up requests (#44)",
+        "ai_signal": false
+      },
+      {
+        "sha": "06de7ad3",
+        "date": "2026-12-26T18:28:09Z",
+        "author": "ydyangdan",
+        "subject": "fix(audit): count Python assert statements when reviewing test changes (#43)",
+        "ai_signal": false
+      },
+      {
+        "sha": "214e0e2b",
+        "date": "2026-12-26T18:28:06Z",
+        "author": "ydyangdan",
+        "subject": "fix(tools): preserve UTF-8 command output and complete Arena test evidence (#42)",
+        "ai_signal": false
+      },
+      {
+        "sha": "0eb3bbb3",
+        "date": "2026-12-26T18:28:02Z",
+        "author": "ydyangdan",
+        "subject": "fix(tools): let agents read past a truncated file preview before replacement (#41)",
+        "ai_signal": false
+      },
+      {
+        "sha": "590d727c",
+        "date": "2026-12-26T18:27:58Z",
+        "author": "ydyangdan",
+        "subject": "fix(teams): preserve review evidence and verdicts across oversized handoff lines (#40)",
+        "ai_signal": false
+      },
+      {
+        "sha": "c487bd02",
+        "date": "2026-12-26T18:27:53Z",
+        "author": "ydyangdan",
+        "subject": "fix(teams): retain complete plans and worker handoffs after automatic continuation (#39)",
+        "ai_signal": false
+      },
+      {
+        "sha": "273cf15e",
+        "date": "2026-12-26T18:27:49Z",
+        "author": "ydyangdan",
+        "subject": "fix(teams): isolate queued worker failures when a connection is removed (#38)",
+        "ai_signal": false
+      },
+      {
+        "sha": "77e09fbd",
+        "date": "2026-12-26T18:27:46Z",
+        "author": "ydyangdan",
+        "subject": "fix(stream): restore in-progress answers when reopening a session (#37)",
+        "ai_signal": false
+      },
+      {
+        "sha": "9daaea9d",
+        "date": "2026-12-26T18:27:42Z",
+        "author": "ydyangdan",
+        "subject": "fix(git): retain tracked paths and file modes in private snapshots (#36)",
+        "ai_signal": false
+      },
+      {
+        "sha": "490be868",
+        "date": "2026-12-26T18:27:39Z",
+        "author": "ydyangdan",
+        "subject": "fix(verify-patch): require explicit approval instead of inferring it from scores (#35)",
+        "ai_signal": false
+      },
+      {
+        "sha": "5421109d",
+        "date": "2026-12-26T18:27:35Z",
+        "author": "ydyangdan",
+        "subject": "fix(api): check truncated tool batches before executing the first call (#34)",
+        "ai_signal": false
+      },
+      {
+        "sha": "7659757a",
+        "date": "2026-12-26T18:27:32Z",
+        "author": "ydyangdan",
+        "subject": "fix(audit): flag renames that take a test out of discovery (#33)",
+        "ai_signal": false
+      },
+      {
+        "sha": "64290894",
+        "date": "2026-12-26T18:27:28Z",
+        "author": "ydyangdan",
+        "subject": "fix(teams): preserve interrupted coordinator failures across restart (#32)",
+        "ai_signal": false
+      },
+      {
+        "sha": "d678b31c",
+        "date": "2026-12-26T18:27:24Z",
+        "author": "ydyangdan",
+        "subject": "fix(arena): reject Go discovery and empty test selections as passing evidence (#31)",
+        "ai_signal": false
+      },
+      {
+        "sha": "4cb9211e",
+        "date": "2026-12-26T18:27:20Z",
+        "author": "ydyangdan",
+        "subject": "fix(git): preserve reviewed whitespace when applying isolated patches (#30)",
+        "ai_signal": false
+      },
+      {
+        "sha": "730bec08",
+        "date": "2026-12-26T18:27:17Z",
+        "author": "ydyangdan",
+        "subject": "fix(git): stabilize snapshot patches for audit and apply across diff settings (#29)",
+        "ai_signal": false
+      },
+      {
+        "sha": "74eb58f5",
+        "date": "2026-12-26T18:27:13Z",
+        "author": "ydyangdan",
+        "subject": "fix(verdict): require a completed final review before showing a verdict (#28)",
+        "ai_signal": false
+      },
+      {
+        "sha": "709bf864",
+        "date": "2026-12-26T18:27:10Z",
+        "author": "ydyangdan",
+        "subject": "fix(mcp): return the coordinator's current parallel synthesis (#27)",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "ydyangdan",
+      "contributions": 34
+    },
+    {
+      "login": "chen9965",
+      "contributions": 19
+    },
+    {
+      "login": "NikolayAIML",
+      "contributions": 1
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "v0.4.1-preview.15",
+      "published_at": "2026-12-27T04:55:37Z",
+      "name": "Shift v0.4.1-preview.15"
+    },
+    {
+      "tag": "v0.4.0",
+      "published_at": "2026-12-22T18:34:18Z",
+      "name": "Shift v0.4.0"
+    },
+    {
+      "tag": "v0.3.0",
+      "published_at": "2026-12-13T16:37:38Z",
+      "name": "Shift v0.3.0"
+    },
+    {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-09T15:15:23Z",
+      "name": "Shift v0.2.1"
+    }
+  ]
+}
