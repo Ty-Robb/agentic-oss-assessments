@@ -1,0 +1,405 @@
+{
+  "repo": "HarnessRouter/harnessrouter",
+  "meta": {
+    "description": "HarnessRouter Community Edition: the self-hosted, Apache-2.0 edition of the unified interface for agent harnesses. Run Codex, Claude Code, Hermes, PI, DSH, and more through one API, with sessions, streaming, files, cancellation, and failure handling. Implements the Unified Harness Protocol (UHP), an open standard. Your keys, your infrastructure.",
+    "homepage": "https://harnessrouter.ai/",
+    "license": "Apache-2.0",
+    "stars": 4712,
+    "forks": 531,
+    "open_issues": 62,
+    "archived": false,
+    "created_at": "2026-08-09T20:19:14Z",
+    "pushed_at": "2026-12-21T03:53:02Z",
+    "default_branch": "main",
+    "topics": [
+      "agent-api",
+      "agent-framework",
+      "agent-harness",
+      "ai-agents",
+      "ai-infrastructure",
+      "coding-agent",
+      "conformance-testing",
+      "deepseek-harness",
+      "harness-engineering",
+      "hermes",
+      "llm",
+      "open-protocol",
+      "open-source",
+      "open-standard",
+      "pi-coding-agent",
+      "self-hosted",
+      "uhp",
+      "unified-api",
+      "unified-harness-protocol",
+      "unified-interface"
+    ]
+  },
+  "languages": {
+    "Python": 11565073,
+    "TypeScript": 4029856,
+    "CSS": 676483,
+    "HTML": 313197,
+    "JavaScript": 307035,
+    "Shell": 231431,
+    "Dockerfile": 19132,
+    "C": 4648
+  },
+  "structure": {
+    "root": [
+      ".dockerignore",
+      ".env.example",
+      ".github/",
+      ".gitignore",
+      ".oss-scanner/",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "Dockerfile",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "deploy/",
+      "docker-compose.yml",
+      "docker/",
+      "docs/",
+      "gateway/",
+      "protocol/",
+      "runner/",
+      "scripts/",
+      "tests/",
+      "ui/"
+    ],
+    "workflows": [
+      "conformance-measure.yml",
+      "conformance-remeasure.yml",
+      "hub-cleanup.yml",
+      "open-pr.yml",
+      "oss-scanner.yml",
+      "readme-stars.yml",
+      "release.yml",
+      "retag-latest.yml",
+      "tests.yml"
+    ],
+    "docs": [
+      "benchmark-results.json",
+      "benchmark.md",
+      "browser-column.json",
+      "environments.md",
+      "harness-candidates.md",
+      "harness-tag.md",
+      "harness-verification.md",
+      "images/",
+      "memories-engines.md",
+      "memories-matrix-results.json",
+      "memories-matrix.md",
+      "realtime.md",
+      "roder.md",
+      "self-hosting-guide.md",
+      "support-matrix-notes.md",
+      "support-matrix-results.json",
+      "support-matrix.md",
+      "video-models.md",
+      "voice-calls.md"
+    ],
+    "docs_count": 19,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 5074,
+      "line_count": 129,
+      "truncated": false,
+      "excerpt": "# Contributing\n\nContributions are welcome, and so are questions.\n\nThis project is two connected open-source layers: the Unified Harness Protocol (UHP), an open\nstandard for how products work with agent harnesses, and this repository, a working implementation\nof it. Both take contributions \u2014 the specification, the conformance suite, harness support, the\nimplementation, and the documentation.\n\n## Verifying a harness\n\nA harness that answers is not a harness that works. Before a change to harness support ships, it is\nmeasured: five scenarios per harness and model, plus a custom harness carrying its own skill and\ntool policy, judged by rules that are enforced in code rather than by eye.\n[docs/harness-verification.md](docs/harness-verification.md) says what must be proven, how each\nclaim is measured, and where the rule lives. Read it before adding a harness or changing how one\nroutes, and check a change against it rather than against a green turn.\n\n## Where things go\n\n- Proposals and bug reports: GitHub Issues.\n- Discussion: the HarnessRouter Discord community, https://discord.gg/nPcbwqVPb2\n- Security vulnerabilities: privately, per [SECURITY.md](SECURITY.md). Not in a public issue.\n\n## Substantial changes: describe before you build\n\nFor anything beyond a small fix, open an issue first. Describe the problem you are solving, the\nchange you propose, and its expected impact, before writing the implementation. Once a maintainer\nagrees on the direction, either you or a maintainer implements it.\n\nSmall, obvious fixes such as typos or a clear bug with an equally clear fix can go straight to a\npull request.\n\n## Changes to the protocol\n\nThe Unified Harness Protocol has a stricter process, because a specification, a reference\nimplementation, and a conformance suite have to stay in step. If your change touches the protocol,\nfollow [protocol/GOVERNANCE.md](protocol/GOVERNANCE.md): open a UHP Enhancement Proposal (UEP) as\nan issue labelled `uep` with Problem, Proposal, Compatibility, and Alternatives. Maintainers\nrespond within 10 working days. An accepted UEP ships as one pull request that updates the\nspecification, the schema, the reference implementation, a conformance test, and the changelog\ntogether.\n\n## Pull requests\n\nKeep each pull request to one problem. Before requesting review: link the issue when one exists;\nadd or update tests for behavior changes; update the documentation when the public API, protocol,\nconfiguration, or user workflow changes; call out compatibility, security, or licensing\nimplications; and check that no credentials, generated dependencies, or unrelated files ride\nalong.\n\n### Describing a bug fix\n\nA pull request that fixes a bug is described under these four headings, whether or not an issue\nexists for it:\n\n```markdown\n## The bug\nWhat goes wrong and how to see it: the version, the steps or the input, and what comes back.\n\n## Expected behavior\nWhat should happen instead.\n\n## The fix\nWhat the cause is and what you changed.\n\n## Verification\nThe steps you ran and what each one showed, written so a reviewer can repeat them: the test you\nadded, the commands, and the result before and after the fix.\n```\n\nA reviewer reads this before the diff and repeats the verification before merging. A test that\nfails without the fix and passes with it is the strongest verification; where a test is not\npossible, say what you ran by hand and what you saw.\n\n## Development checks\n\nRun the checks that match the area you changed.\n\nFor the console:\n\n```bash\ncd ui\nnpm ci\nnpm run type-check\nnpm test\nnpm run build\n```\n\nFor the gateway:\n\n```bash\npython -m pytest gateway/tests\n```\n\nFor container-level changes, build the image and walk the documented self-hosted flow before\nrequesting review. A change to what the image installs at first start also runs the pin check:\n\n```bash\npython3 scripts/test-check-install-pins.py && python3 scripts/check-install-pins.py\n```\n\nA change to `deploy/memories` runs its check, then `deploy/memories/up.sh` against a running\ncontainer, as the Memories section of the self-hosting guide does:\n\n```bash\npython3 scripts/test-memories-deploy.py\n```\n\nFor the optional open-source audit environment and enrollment process, see\n[the scanner preparation guide](.oss-scanner/README.md). These smoke tests do not\nreplace the development checks above.\n\n## License\n\nBy contributing, you agree that your contribution is licensed under the Apache License 2.0, the\nsame license as this repository.\n\n## How changes land on main\n\n`main` takes pull requests only: one approval, every check green, no bypass for anyone, admins\nincluded. A pull request cannot be approved by its own author, so an agent working through a\nmaintainer's account opens its pull requests with the `open-pr` workflow instead, which creates\nthem as `github-actions[bot]`; the maintainer then reviews and approves like any other change.\n\n```bash\ngh workflow run open-pr.yml -f branch=<branch> -f title=\"<title>\" -f body=\"<body>\"\ngit commit --allow-empty -m \"ci: start checks\" && git push   # a bot-opened PR needs one push to run CI\n```\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 24684,
+      "line_count": 433,
+      "truncated": true,
+      "excerpt": "<h1 align=\"center\">\n  <a href=\"https://harnessrouter.ai/open-source#gh-light-mode-only\">\n    <img alt=\"HarnessRouter\" src=\".github/images/logo-light.png\" width=\"280\">\n  </a>\n  <a href=\"https://harnessrouter.ai/open-source#gh-dark-mode-only\">\n    <img alt=\"HarnessRouter\" src=\".github/images/logo-dark.png\" width=\"280\">\n  </a>\n<br>\nThe unified interface for agent harnesses.\n</h1>\n\n<p align=\"center\">\n<a href=\"https://github.com/HarnessRouter/harnessrouter#top\" title=\"Back to the top to star this repository\"><img src=\"https://raw.githubusercontent.com/HarnessRouter/harnessrouter/readme-badges/docs/images/github-stars.svg\" alt=\"GitHub Stars, exact count\" title=\"Back to the top, then click GitHub\u2019s Star button. Official GitHub data, periodically refreshed; the last successful count is retained if refresh fails.\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-Apache%202.0-285AFF?logo=apache&amp;logoColor=white&amp;style=flat&amp;labelColor=444c56\" alt=\"License: Apache 2.0\"></a>\n  <a href=\"https://hub.docker.com/r/harnessrouter/harnessrouter\"><img src=\"https://img.shields.io/docker/pulls/harnessrouter/harnessrouter?style=flat&amp;logo=docker&amp;logoColor=white&amp;label=Docker+pulls&amp;labelColor=444c56&amp;color=285aff\" alt=\"Docker pulls\"></a>\n  <a href=\"protocol/conformance\"><img src=\"https://img.shields.io/badge/UHP-Full-16824B?style=flat&amp;labelColor=444c56\" alt=\"UHP conformance: Full\"></a>\n  <a href=\"#the-unified-harness-protocol\"><img src=\"https://img.shields.io/badge/OpenAI%20Responses-Compatible-2247D5?style=flat&amp;labelColor=444c56\" alt=\"OpenAI Responses: Compatible\"></a>\n</p>\n\n**Build agent products without handling harness engineering.** HarnessRouter is the infrastructure layer that turns existing harnesses like Codex and Claude Code into plug-and-play agent backends, letting your product run tasks, retrieve results, and switch harnesses through one API.\n\n<a href=\"https://github.com/HarnessRouter/harnessrouter#top\" title=\"Back to the top to star this repository\">\n  <picture>\n    <source media=\"(max-width: 600px)\" srcset=\"docs/images/github-readme-star-cta-mobile.svg\">\n    <img src=\"docs/images/github-readme-star-cta-desktop.svg\" width=\"100%\" alt=\"Help grow the HarnessRouter community. Star this repo \u2192\">\n  </picture>\n</a>\n\n<a id=\"what-it-is\"></a>\n\n<a id=\"one-integration\"></a>\n\n<img src=\"docs/images/2026-09-13-harnessrouter-integration-comparison-cropped-v5.gif\" width=\"100%\" alt=\"Animated diagram comparing separate harness integrations with one HarnessRouter API. Without HarnessRouter, four harnesses require 36 integration responsibilities, increasing to 45 with a fifth. With HarnessRouter, the product keeps one integration as harnesses are added.\">\n\nHarnessRouter implements the [Unified Harness Protocol (UHP)](#the-unified-harness-protocol) and provides an OpenAI Responses-compatible API, handling persistent sessions, streaming progress, files, artifacts, cancellation, and structured failures.\n\n<a id=\"one-interface-the-freedom-to-choose\"></a>\n\n## Switch harnesses. Optimize cost and latency.\n\n<picture>\n  <source media=\"(max-width: 600px)\" srcset=\"docs/images/benchmark-summary-mobile.svg\">\n  <img src=\"docs/images/benchmark-summary.svg\" width=\"100%\" alt=\"Cost: 99.8% lower, from 223 to 0.47 credits. End-to-end latency: 3.2 times faster, from 4m 36s to 1m 25s. Eight harness and model configurations on the same task. Each metric compares its best and worst results. The lowest-cost and fastest configurations vary by task.\">\n</picture>\n\nEight harness \u00d7 model configurations on the same task. Each metric compares its best and worst results. The lowest-cost and fastest configurations vary by task. [Methodology](https://harnessrouter.ai/benchmarks)\n\n**35 harness bases today:** Codex, Claude Code, Hermes, Pi, DeepSeek Harness, OpenCode, Kilo Code, Qwen Code, Gemini CLI, Cline, Oh My Pi, goose, Kimi Code CLI, MiniMax Code, Aider, OpenHands, CheetahClaws, Grok Build, Agent Zero, System One, Qoder Cloud Agent, MiMo Code, jcode, OpenSquilla, nanobot, ZeroClaw, Mistral Vibe, Docker Agent, fast-agent, Deep Agents Code, Roder, Realtime Harness, Z Code, JiuwenSwarm and fx. The [support matrix](docs/support-matrix.md) shows which run on which provider.\n\n> [!TIP]\n> **Get started:** [Run locally](#quickstart) \u00b7 [Integrate into your product](#use-the-api-directly) \u00b7 [Starter kits](#starter-kits) \u00b7 [Use managed Cloud](https://harnessrouter.ai)\n\n<a id=\"install\"></a>\n\n<br>\n\n## Quickstart\n\nSelf-host Community Edition with your own provider keys, on infrastructure you control.\n\nStart with one Docker command, wait for the first launch, then connect a model provider and run your first task.\n\n<a id=\"what-you-need\"></a>\n\n**You need:** Docker \u00b7 About **4 GB** of disk \u00b7 A **provider API key**\n\nNo HarnessRouter account required. No bundled model or trial key.\n\n### 1. Start HarnessRouter\n\n```bash\ndocker run -d --name harnessrouter \\\n  -p 127.0.0.1:3000:3000 \\\n  -v harnessrouter:/data \\\n  harnessrouter/harnessrouter\n```\n\nDocker pulls the image if needed. The named volume preserves your database, files, installed harness CLIs, and workspaces between restarts.\n\n<details>\n<summary>Existing installation or custom setup</summary>\n\n**Already installed?** `docker pull harnessrouter/harnessrouter` downloads the latest image but does not upgrade a running container. Follow the [upgrade and backup guide](docs/self-hosting-guide.md#restarts-upgrades-and-backups).\n\n**Port 3000 busy?** Use `-p 127.0.0.1:3100:3000` and open port 3100 instead. Keep the loopback binding while using the initial credentials.\n\n**Do not add `--user`.** The entrypoint and Runner need root to manage per-session users. The Console and Gateway run unprivileged; agent processes run as their session\u2019s user.\n\nFor version pinning, Compose, and scripted setup, see the [setup guide](docs/self-hosting-guide.md#install).\n\n</details>\n\n### 2. Wait for the first launch\n\n```bash\ndocker logs -f harnessrouter\n```\n\nThe first launch installs the ena"
+    }
+  },
+  "workflow_samples": {
+    "open-pr.yml": {
+      "path": ".github/workflows/open-pr.yml",
+      "size_bytes": 2784,
+      "line_count": 61,
+      "truncated": false,
+      "excerpt": "# Open a pull request as github-actions[bot].\n#\n# Main requires a pull request, one approval, and green checks, with no bypass for anyone. A\n# pull request cannot be approved by its own author, so an operator who works alone (or through\n# an agent using their account) could never merge. This workflow lets the agent open the PR\n# under the bot identity instead; the operator is then a reviewer, not the author, and approves\n# like anyone else.\n#\n# Trigger it with the branch to open, e.g.\n#   gh workflow run open-pr.yml -f branch=fix/x -f title=\"...\" -f body=\"...\"\n#\n# A PR opened with GITHUB_TOKEN does not start the checks workflow by itself (GitHub's guard\n# against recursive runs), and main's ruleset expects the four checks, so such a PR stays blocked\n# until a push to its branch starts them (2026-09-06: a docs PR sat blocked for exactly that). With\n# a GitHub App installed on the repo (permissions: Pull requests write, Contents read, Metadata\n# read) and its id and private key stored as OPEN_PR_APP_ID and OPEN_PR_APP_PRIVATE_KEY, the PR is\n# opened with the App's installation token instead: the checks start on their own, and the App,\n# not the operator, is the author, so the operator can still approve. A personal access token\n# would not do: the operator would author the PR and could not approve it. Without the App\n# secrets the bot token is used and the next push to the branch starts the checks (an empty\n# commit is enough).\nname: open-pr\non:\n  workflow_dispatch:\n    inputs:\n      branch:\n        description: head branch to open against main\n        required: true\n      title:\n        description: pull request title\n        required: true\n      body:\n        description: pull request body (markdown)\n        required: false\n        default: \"\"\npermissions:\n  contents: read\n  pull-requests: write\njobs:\n  open:\n    runs-on: ubuntu-latest\n    env:\n      # the secrets context is not allowed in a step's `if`; an env var carries the presence test\n      OPEN_PR_APP_ID: ${{ secrets.OPEN_PR_APP_ID }}\n    steps:\n      - uses: actions/checkout@v4\n      - id: app\n        if: ${{ env.OPEN_PR_APP_ID != '' }}\n        uses: actions/create-github-app-token@v2\n        with:\n          app-id: ${{ secrets.OPEN_PR_APP_ID }}\n          private-key: ${{ secrets.OPEN_PR_APP_PRIVATE_KEY }}\n      - env:\n          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}\n          BRANCH: ${{ inputs.branch }}\n          TITLE: ${{ inputs.title }}\n          BODY: ${{ inputs.body }}\n        run: |\n          existing=$(gh pr list --head \"$BRANCH\" --state open --json number -q '.[0].number')\n          if [ -n \"$existing\" ]; then echo \"PR #$existing already open for $BRANCH\"; exit 0; fi\n          gh pr create --base main --head \"$BRANCH\" --title \"$TITLE\" --body \"$BODY\"\n"
+    },
+    "retag-latest.yml": {
+      "path": ".github/workflows/retag-latest.yml",
+      "size_bytes": 3459,
+      "line_count": 73,
+      "truncated": false,
+      "excerpt": "# Move `latest` to an already-published version, without rebuilding it.\n#\n# WHY THIS IS NOT PART OF THE RELEASE WORKFLOW\n#\n# Rebuilding in order to move a pointer is how one version number comes to mean two different\n# images: the second build picks up a newer base layer, a dependency that floated, a different\n# timestamp, and now `0.4.2` is not the `0.4.2` anyone already pulled. `imagetools create` copies\n# the manifest, so `latest` and the version resolve to the SAME digest, byte for byte, and the\n# job proves it before it finishes.\n#\n# It is deliberately manual. `latest` is what an unpinned `docker run` gets, so moving it is a\n# decision about what strangers receive, not a step that should follow automatically from a build.\nname: retag-latest\n\non:\n  workflow_dispatch:\n    inputs:\n      version:\n        description: 'Published version to point latest at, without the v (e.g. 0.4.2)'\n        required: true\n\nenv:\n  IMAGE: harnessrouter/harnessrouter\n\npermissions: {}\n\njobs:\n  retag:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check the version is a real published tag\n        run: |\n          set -euo pipefail\n          V='${{ inputs.version }}'\n          case \"$V\" in\n            [0-9]*.[0-9]*.[0-9]*) ;;\n            *) echo \"::error::'$V' is not a semver version\"; exit 1 ;;\n          esac\n          T=$(curl -sf \"https://auth.docker.io/token?service=registry.docker.io&scope=repository:${IMAGE}:pull\" | jq -r .token)\n          code=$(curl -s -o /dev/null -w '%{http_code}' -H \"Authorization: Bearer $T\" \\\n            -H 'Accept: application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.list.v2+json,application/vnd.docker.distribution.manifest.v2+json' \\\n            \"https://registry-1.docker.io/v2/${IMAGE}/manifests/$V\")\n          [ \"$code\" = 200 ] || { echo \"::error::${IMAGE}:$V is not published (HTTP $code)\"; exit 1; }\n          echo \"$V is published\"\n\n      - uses: docker/setup-buildx-action@v3\n\n      - uses: docker/login-action@v3\n        with:\n          username: ${{ secrets.DOCKERHUB_USERNAME }}\n          password: ${{ secrets.DOCKERHUB_TOKEN }}\n\n      - name: Point latest at it\n        run: docker buildx imagetools create -t \"${IMAGE}:latest\" \"${IMAGE}:${{ inputs.version }}\"\n\n      # Read it back from the registry rather than trusting the command's exit code: the whole\n      # promise of this job is that the two tags are the same bytes.\n      - name: Prove the two tags are one image\n        run: |\n          set -euo pipefail\n          T=$(curl -sf \"https://auth.docker.io/token?service=registry.docker.io&scope=repository:${IMAGE}:pull\" | jq -r .token)\n          dig() {\n            curl -s -o /dev/null -D - -H \"Authorization: Bearer $T\" \\\n              -H 'Accept: application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.list.v2+json,application/vnd.docker.distribution.manifest.v2+json' \\\n              \"https://registry-1.docker.io/v2/${IMAGE}/manifests/$1\" \\\n              | tr -d '\\r' | awk -F': ' 'tolower($1)==\"docker-content-digest\"{print $2}'\n          }\n          A=$(dig \"${{ inputs.version }}\"); B=$(dig latest)\n          echo \"${{ inputs.version }} = $A\"\n          echo \"latest = $B\"\n          [ -n \"$A\" ] && [ \"$A\" = \"$B\" ] || { echo \"::error::latest does not match ${{ inputs.version }}\"; exit 1; }\n          echo \"### latest now serves ${{ inputs.version }}\" >> \"$GITHUB_STEP_SUMMARY\"\n          echo \"\\`$A\\`\" >> \"$GITHUB_STEP_SUMMARY\"\n"
+    },
+    "tests.yml": {
+      "path": ".github/workflows/tests.yml",
+      "size_bytes": 12222,
+      "line_count": 217,
+      "truncated": true,
+      "excerpt": "# Run every test suite the repository carries, on every pull request and every push to main.\n#\n# This exists because until now nothing did: `release.yml` gates what ships, but the tests in\n# gateway/tests, runner/tests, protocol/conformance/tests and ui only ran when someone remembered\n# to run them \u2014 which is how a green-looking PR carries a red suite. CONTRIBUTING.md's\n# \"Development checks\" section tells contributors which commands to run; this workflow runs the\n# same commands, so the two cannot drift apart without this file changing.\n#\n# One job per suite, because they fail for unrelated reasons and a contributor should see WHICH\n# area broke without reading logs: a gateway failure is not a console failure. No job depends on\n# another; they all run in parallel and each is a required signal on its own.\nname: tests\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n\njobs:\n  readme-badge:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n      - run: python3 scripts/test-star-badge.py\n\n  # The release's secret-canary gate: the scan it makes while turns run never opens a prompt file the runner\n  # handed a CLI, which could make the runner remove it before the CLI reads it and blind the gate.\n  canary-gate:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n      - run: python3 scripts/test-secret-canary-gate.py\n\n  # What a fresh volume installs at first start is pinned: no `releases/latest`, no npm or pip\n  # install without an exact version (or a hashed lock), no sums file fetched beside its asset, no\n  # curl | sh (#623). The self-test first, so a check that can no longer fail fails here.\n  install-pins:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: python3 scripts/test-check-install-pins.py\n      - run: python3 scripts/check-install-pins.py\n      - run: python3 scripts/test-install-env.py\n      # The browser libraries root installs with apt (docker/entrypoint.sh, CHROMIUM_LIBS) are the pinned\n      # Playwright's own, read off its source at that tag, for the image's Debian 13 on both architectures.\n      # The release gate checks the same against the driver the venv installed, in the container.\n      - run: python3 scripts/test-check-chromium-libs.py\n      - run: python3 scripts/check-chromium-libs.py --fetch --distro debian13-x64 --distro debian13-arm64\n\n  # deploy/memories/up.sh, the parts that need no Docker: .env at mode 600, which container is\n  # HarnessRouter, and that the image never carries a .env from the engines' folder.\n  memories-deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: python3 scripts/test-memories-deploy.py\n\n  gateway:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n          cache: pip\n          cache-dependency-path: gateway/requirements.txt\n      # The media tests build real fixtures (a one-second mp4, an mp3 with a readable duration)\n      # and gate themselves on `have_ffmpeg()` \u2014 without ffmpeg they silently skip, and a media\n      # regression would ride a green run. Installing it makes them actually run here.\n      - name: Install ffmpeg for the media fixtures\n        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg\n      # jsonschema is test-only: test_response_error_envelope.py validates failed Responses\n      # against the spec schema. It stays out of requirements.txt so it never ships in the image.\n      - run: pip install -r gateway/requirements.txt pytest pytest-asyncio jsonschema\n      - name: What ships stays under permissive licences\n        run: python scripts/check-licenses.py --python\n      - run: python -m pytest gateway/tests -q\n      # the benchmark suite's rules are pinned by its tests; they read the gateway's vendor tables\n      # from source (scripts/support-matrix/samemodel.py) and need nothing the gateway job lacks\n      - run: python -m pytest scripts/benchmark -q\n      # the memories matrix runner against a memory server and an agent written in its own test\n      - run: python -m pytest scripts/support-matrix/memories -q\n\n  runner:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n          cache: pip\n  "
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-20T03:35:14Z",
+      "oldest": "2026-12-06T20:24:33Z"
+    },
+    "conventional_pct": 20.0,
+    "fix_revert_pct": 4.0,
+    "ai_coauthor_pct": 62.0,
+    "top_recent_authors": [
+      [
+        "richard-epsilla",
+        21
+      ],
+      [
+        "github-actions[bot]",
+        18
+      ],
+      [
+        "sunny-chokshi",
+        4
+      ],
+      [
+        "guestgituser67",
+        3
+      ],
+      [
+        "easedai",
+        1
+      ],
+      [
+        "jumakitula",
+        1
+      ],
+      [
+        "kishorekaarthik",
+        1
+      ],
+      [
+        "Kanzlemar",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "c33c4ffe",
+        "date": "2026-12-20T03:35:14Z",
+        "author": "richard-epsilla",
+        "subject": "Merge pull request #946 from HarnessRouter/fix/served-repo-id-1220",
+        "ai_signal": false
+      },
+      {
+        "sha": "d81e8c62",
+        "date": "2026-12-20T03:23:06Z",
+        "author": "richard-epsilla",
+        "subject": "CI: start the checks for #946",
+        "ai_signal": true
+      },
+      {
+        "sha": "57f2f72d",
+        "date": "2026-12-20T03:23:06Z",
+        "author": "richard-epsilla",
+        "subject": "Served model: Muse Glimmer 1.5 answered under its weights' repo id is the asked model, not a substitution",
+        "ai_signal": true
+      },
+      {
+        "sha": "37c58c8b",
+        "date": "2026-12-19T23:57:45Z",
+        "author": "richard-epsilla",
+        "subject": "Merge pull request #945 from HarnessRouter/models/sweep-1219",
+        "ai_signal": false
+      },
+      {
+        "sha": "c6efca91",
+        "date": "2026-12-19T23:44:35Z",
+        "author": "richard-epsilla",
+        "subject": "Models: the measured results for Gemini Helium and Muse Glimmer 1.5 (0.45.8-rc.1)",
+        "ai_signal": true
+      },
+      {
+        "sha": "ea3056d5",
+        "date": "2026-12-19T23:07:06Z",
+        "author": "richard-epsilla",
+        "subject": "ci: start checks for #945",
+        "ai_signal": false
+      },
+      {
+        "sha": "1042920c",
+        "date": "2026-12-19T23:06:02Z",
+        "author": "richard-epsilla",
+        "subject": "Models: Gemini Helium and Muse Glimmer 1.5, offered beside their siblings",
+        "ai_signal": true
+      },
+      {
+        "sha": "104ff0b4",
+        "date": "2026-12-18T21:21:59Z",
+        "author": "richard-epsilla",
+        "subject": "Merge pull request #943 from HarnessRouter/rel/0.45.7",
+        "ai_signal": false
+      },
+      {
+        "sha": "c5d4fb85",
+        "date": "2026-12-18T20:56:49Z",
+        "author": "richard-epsilla",
+        "subject": "ci: start checks for #943",
+        "ai_signal": true
+      },
+      {
+        "sha": "0e0a193f",
+        "date": "2026-12-18T20:53:02Z",
+        "author": "richard-epsilla",
+        "subject": "Merge #942: Open extensionless produced files from relative reply links (@easedai)",
+        "ai_signal": false
+      },
+      {
+        "sha": "35bce7f2",
+        "date": "2026-12-18T19:38:10Z",
+        "author": "easedai",
+        "subject": "Open task-produced relative filenames without extensions",
+        "ai_signal": false
+      },
+      {
+        "sha": "63f153fe",
+        "date": "2026-12-18T04:32:49Z",
+        "author": "richard-epsilla",
+        "subject": "Merge pull request #936 from HarnessRouter/fix/mistral5-temperature",
+        "ai_signal": false
+      },
+      {
+        "sha": "9d9fa236",
+        "date": "2026-12-18T03:57:44Z",
+        "author": "richard-epsilla",
+        "subject": "ci: start checks for #936",
+        "ai_signal": false
+      },
+      {
+        "sha": "41987db1",
+        "date": "2026-12-18T03:55:54Z",
+        "author": "richard-epsilla",
+        "subject": "runner relay: Vercel's Mistral 5 wording for a refused temperature is read as one, so the call goes again without it",
+        "ai_signal": true
+      },
+      {
+        "sha": "de9cf95e",
+        "date": "2026-12-18T02:30:13Z",
+        "author": "richard-epsilla",
+        "subject": "0.45.5: environments of packages alone build, Python 3.13 environments build, served_model in one form (#934)",
+        "ai_signal": false
+      },
+      {
+        "sha": "290dfcbd",
+        "date": "2026-12-18T02:06:19Z",
+        "author": "richard-epsilla",
+        "subject": "environments: the venv probe runs at most once per Python binary every 5 minutes",
+        "ai_signal": true
+      },
+      {
+        "sha": "ab6bfb59",
+        "date": "2026-12-18T02:03:43Z",
+        "author": "richard-epsilla",
+        "subject": "environments: Python 3.13 builds work, and a Python that cannot make a virtualenv is not offered",
+        "ai_signal": true
+      },
+      {
+        "sha": "fc26e969",
+        "date": "2026-12-18T01:36:35Z",
+        "author": "richard-epsilla",
+        "subject": "served_model: the vendor lookup is built once per reported value, and a value past 256 characters or 8 ids is kept as reported",
+        "ai_signal": true
+      },
+      {
+        "sha": "34104c0f",
+        "date": "2026-12-18T01:33:34Z",
+        "author": "richard-epsilla",
+        "subject": "Merge #923: docs: how to pin a Node or Python version for a task's environment (@guestgituser67)",
+        "ai_signal": true
+      },
+      {
+        "sha": "23f3a595",
+        "date": "2026-12-18T01:33:33Z",
+        "author": "richard-epsilla",
+        "subject": "Merge #930: Qualify known served model IDs and explain missing values in the gateway (@sunny-chokshi)",
+        "ai_signal": true
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "github-actions[bot]",
+      "contributions": 471
+    },
+    {
+      "login": "richard-epsilla",
+      "contributions": 362
+    },
+    {
+      "login": "rudycelekli",
+      "contributions": 32
+    },
+    {
+      "login": "leninworld",
+      "contributions": 21
+    },
+    {
+      "login": "sakurahello1",
+      "contributions": 14
+    },
+    {
+      "login": "kuanzema",
+      "contributions": 13
+    },
+    {
+      "login": "eric-epsilla",
+      "contributions": 11
+    },
+    {
+      "login": "renoschubert",
+      "contributions": 8
+    },
+    {
+      "login": "ZixiaoL",
+      "contributions": 7
+    },
+    {
+      "login": "arunp0",
+      "contributions": 6
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "v0.46.0-rc.21",
+      "published_at": "2026-12-21T03:53:03Z",
+      "name": "v0.46.0-rc.21"
+    },
+    {
+      "tag": "v0.46.0-rc.20",
+      "published_at": "2026-12-21T03:21:50Z",
+      "name": "v0.46.0-rc.20"
+    },
+    {
+      "tag": "v0.46.0-rc.19",
+      "published_at": "2026-12-21T00:50:19Z",
+      "name": "v0.46.0-rc.19"
+    },
+    {
+      "tag": "v0.46.0-rc.18",
+      "published_at": "2026-12-20T05:24:31Z",
+      "name": "v0.46.0-rc.18"
+    },
+    {
+      "tag": "v0.46.0-rc.17",
+      "published_at": "2026-12-20T05:04:30Z",
+      "name": "v0.46.0-rc.17"
+    }
+  ]
+}

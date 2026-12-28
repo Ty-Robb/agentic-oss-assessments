@@ -1,0 +1,140 @@
+{
+  "repo": "warpdotdev/open-factory-spec",
+  "meta": {
+    "description": "Open Factory Spec is an open, declarative specification for building software factories.",
+    "homepage": "",
+    "license": "MIT",
+    "stars": 1732,
+    "forks": 131,
+    "open_issues": 8,
+    "archived": false,
+    "created_at": "2026-12-09T22:12:08Z",
+    "pushed_at": "2026-12-18T20:14:56Z",
+    "default_branch": "main",
+    "topics": [
+      "agentic-ai",
+      "ai-agents",
+      "coding-agents",
+      "developer-tools",
+      "factories-as-code",
+      "open-specification",
+      "software-factory"
+    ]
+  },
+  "languages": {},
+  "structure": {
+    "root": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "SPEC.md",
+      "docs/",
+      "schemas/"
+    ],
+    "workflows": [],
+    "docs": [
+      "assets/",
+      "automations.md",
+      "benchmarks.md",
+      "blueprints.md",
+      "factory.md",
+      "runners.md",
+      "scorers.md",
+      "skills.md",
+      "webhooks.md",
+      "workers.md"
+    ],
+    "docs_count": 10,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 15212,
+      "line_count": 176,
+      "truncated": true,
+      "excerpt": "# Open Factory Spec\n\nAn open specification for defining software factories as code.\n\n## What is the Open Factory Spec?\n\nThe **Open Factory Spec** is a declarative, version-controlled specification for describing the architecture and behavior of a **software factory**, independent of the infrastructure that runs it.\n\nA software factory centralizes a system of agents into one shared configuration to build high-quality software. This means progressing from localized agent setups on each contributor's machine to a single definition, so that a team can build, measure, and improve agent outputs together.\n\nThe Open Factory Spec defines the infrastructure to make this possible. It is a coordinated system of agents, workflows, triggers, execution environments, governance controls, and evaluation loops, defined as structured Markdown and YAML files:\n\n```text\nmy-factory/\n\u251c\u2500\u2500 factory.yaml                                # Required definition for repositories, defaults, governance, and an optional factory blueprint\n\u251c\u2500\u2500 imports/<alias>.yaml                        # Optional import files for shared components hosted in your own Git repositories\n\u251c\u2500\u2500 stages/<name>.md                            # Stage prompt files referenced by blueprint\n\u251c\u2500\u2500 automations/<name>/automation.md            # Triggers to bring work into the factory using event-, webhook-, or cron- events\n\u251c\u2500\u2500 workers/                                    # Agent definitions to complete work sent to the factory\n\u2502   \u251c\u2500\u2500 foreman/\n\u2502   \u2502   \u2514\u2500\u2500 worker.md                           # Primary orchestrator for factory tasks (workerRole: foreman); can also come from a shared component\n\u2502   \u2514\u2500\u2500 <name>/\n\u2502       \u251c\u2500\u2500 worker.md                           # Optional specialist workers (triage, spec, implement, review, ...)\n\u2502       \u2514\u2500\u2500 skills/                             # Optional skills scoped to a single worker\n\u251c\u2500\u2500 runners/<name>.yaml                         # Linux, macOS, or Windows sandboxes where each worker runs\n\u251c\u2500\u2500 webhooks/<name>.yaml                        # Third-party webhook sources that can be tied to automations\n\u251c\u2500\u2500 skills/                                     # Agent Skills (SKILL.md) shared across all workers\n\u251c\u2500\u2500 scorers/<slug>/scorer.md                    # LLM-as-a-judge evaluators for runs, stages, or tasks\n\u2514\u2500\u2500 benchmarks/<suite-slug>/                    # Benchmarks to replay past factory runs to compare different factory configurations\n    \u251c\u2500\u2500 suite.yaml                              # model/harness comparison matrix\n    \u2514\u2500\u2500 tasks/<task-slug>.yaml                  # reproducible tasks pinned to exact Git commit SHAs\n```\n\nTogether, these files encode how an engineering organization builds software:\n\n- **Blueprints:** How work moves between agents, humans, and systems.\n- **Workers & Skills:** Agent responsibilities, instructions, reusable playbooks, and model or harness configurations.\n- **Automations & Webhooks:** Events, schedules, and integrations that initiate work automatically.\n- **Governance & Runners:** Repositories, execution sandboxes, network policies, cloud identity federation, and secret references.\n- **Evaluation:** How factory performance is scored in production and benchmarked across changes.\n\n## Why software factories as code?\n\nThe systems that build software should be engineered with the same rigor as the software they produce.\n\nAs teams move from individual coding agents to multi-agent software factories, two challenges surface quickly:\n\n1. **Prompts and skills alone are hard to coordinate and measure.** Guiding a single agent with prompts and `SKILL.md` files works well in isolation. Once multiple specialist agents, repositories, triggers, and review loops interact, scattering orchestration logic across prose blocks makes it difficult to see how parts fit together. Plus, it's risky to adjust one step without breaking another, and impossible to tell whether a model or prompt change improved throughput or caused a quality regression.\n2. **Every team shouldn't have to invent its own ad-hoc config format.** Grounding software factories in an explicit specification gives engineering teams a shared architecture to discuss, version, template, and build tooling around.\n\nJust as infrastructure as code changed how teams provision and manage cloud infrastructure, defining a software factory declaratively lets teams govern their system of agents. This architecture serves three goals:\n\n1. **Versioning:** The factory should be tracked in version control. This allows the team to review changes to the factory, compare different configurations as branches, and either commit or roll back changes after measuring performance.\n- **Reproducibility:** Factory specs should be reproducible to share proven factory architectures across projects and across teams.\n- **Improvability:** A factory spec should include tools to measure and improve its performance using your own data. Here, this is accomplished with [LLM-as-a-judge scoring](./docs/scorers.md) and [benchmarking](./docs/benchmarks.md) to measure performance against your own factory's tasks.\n\n## How does the Open Factory Spec work?\n\nAn Open Factory Spec repository connects three pieces: **the workers and environments that execute tasks**, **the workflows that guide work from intake to delivery**, and **the evaluation loops that measure quality**.\n\n### 1. Workers, runners, and environments\n\nEvery factory job starts with a **[worker](./docs/workers.md)**. At its core, a factory has a **foreman** that coordinates work and runs inside a **[runner](./docs/runners.md)**, an isolated cloud sandbox. The foreman is the entry point for incoming tasks. Work can arrive directly from Slack or an issue tracker, or through an **[automation](./docs/automations.md)** triggered by a repository event, cron schedule, or **[webhook](./docs/webhooks.md)**. From there, the foreman delegates specialized work to other workers as needed.\n\n**[Factory configuration](./docs/factory.md)** in `factory.yaml` sets the shared enviro"
+    }
+  },
+  "workflow_samples": {},
+  "commit_stats_last_50": {
+    "count": 5,
+    "date_span": {
+      "newest": "2026-12-18T17:43:13Z",
+      "oldest": "2026-12-09T22:27:16Z"
+    },
+    "conventional_pct": 0.0,
+    "fix_revert_pct": 0.0,
+    "ai_coauthor_pct": 60.0,
+    "top_recent_authors": [
+      [
+        "harryalbert",
+        2
+      ],
+      [
+        "bholmesdev",
+        2
+      ],
+      [
+        "danielpeng2",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "131a6e04",
+        "date": "2026-12-18T17:43:13Z",
+        "author": "harryalbert",
+        "subject": "Sync schemas and spec for hosting your own shared Factory components (#13)",
+        "ai_signal": true
+      },
+      {
+        "sha": "b1eb020d",
+        "date": "2026-12-14T21:50:25Z",
+        "author": "harryalbert",
+        "subject": "Specify Warp hosted shared factory components (#5)",
+        "ai_signal": true
+      },
+      {
+        "sha": "cc7327b0",
+        "date": "2026-12-14T14:28:01Z",
+        "author": "danielpeng2",
+        "subject": "Define portable hooks in Open Factory Spec v0.2.0 (#6)",
+        "ai_signal": true
+      },
+      {
+        "sha": "a2e08ab5",
+        "date": "2026-12-10T17:17:47Z",
+        "author": "bholmesdev",
+        "subject": "Adopt Open Factory Spec naming, refine README & component guides, and link examples (#1) (#1)",
+        "ai_signal": false
+      },
+      {
+        "sha": "c5829126",
+        "date": "2026-12-09T22:27:16Z",
+        "author": "bholmesdev",
+        "subject": "Initial Software Factory Specification (v0.1), docs, and examples",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "bholmesdev",
+      "contributions": 2
+    },
+    {
+      "login": "harryalbert",
+      "contributions": 2
+    },
+    {
+      "login": "danielpeng2",
+      "contributions": 1
+    }
+  ],
+  "recent_releases": []
+}
