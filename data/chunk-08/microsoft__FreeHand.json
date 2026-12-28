@@ -1,0 +1,389 @@
+{
+  "repo": "microsoft/FreeHand",
+  "meta": {
+    "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+    "homepage": "https://microsoft.github.io/FreeHand/",
+    "license": "MIT",
+    "stars": 11512,
+    "forks": 903,
+    "open_issues": 396,
+    "archived": false,
+    "created_at": "2026-11-17T09:07:41Z",
+    "pushed_at": "2026-12-14T03:32:47Z",
+    "default_branch": "main",
+    "topics": [
+      "agent-harness",
+      "agentopt",
+      "ai-agents",
+      "cli",
+      "coding-agent",
+      "llm-agents",
+      "terminal-agent"
+    ]
+  },
+  "languages": {
+    "Python": 2928255,
+    "JavaScript": 887131,
+    "CSS": 171428,
+    "HTML": 15904,
+    "Shell": 2833
+  },
+  "structure": {
+    "root": [
+      ".github/",
+      ".gitignore",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "README.es.md",
+      "README.fr.md",
+      "README.ja.md",
+      "README.ko.md",
+      "README.md",
+      "README.zh-CN.md",
+      "SECURITY.md",
+      "SUPPORT.md",
+      "THIRD_PARTY_NOTICES.md",
+      "desktop/",
+      "docs/",
+      "install.sh",
+      "pyproject.toml",
+      "scripts/",
+      "src/",
+      "tests/",
+      "uv.lock"
+    ],
+    "workflows": [
+      "ci.yml",
+      "desktop-release.yml",
+      "nightly-live.yml",
+      "pr-hygiene.yml",
+      "release.yml"
+    ],
+    "docs": [
+      "acp.md",
+      "assets/",
+      "benchmarks.md",
+      "ci.md",
+      "config.md",
+      "container.md",
+      "copilot.md",
+      "gateway.md",
+      "releases/",
+      "releasing.md",
+      "security.md",
+      "usage.md",
+      "web-ui.md",
+      "workbench.md"
+    ],
+    "docs_count": 14,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 3723,
+      "line_count": 60,
+      "truncated": false,
+      "excerpt": "# Rules for coding agents in this repository\n\nFreehand itself loads this file into the first message of a session started here. Other agents that read `AGENTS.md`\ndo the same.\n\n## Commands\n\n```bash\nuv sync --extra dev                                # set up\nuv run pyflakes src tests .github/scripts          # lint; must print nothing\nuv run pytest -q tests/test_runtime.py -k <name>   # targeted test (fast: run this while iterating)\nuv run pytest -q tests/test_web_e2e.py --require-browser  # targeted real-browser test file\n# Broad local core check (3 parallel shards, ~1.5-2 min); avoid single-threaded `pytest -q` (~15 min with Chrome):\nuv run --no-sync python .github/scripts/ci.py parallel --shards 3 -- uv run --no-sync pytest -q --suite=core\n```\n\nWhile iterating locally, run `pyflakes` and only the directly affected test file(s); leave the full cross-OS and full\nbrowser suite to GitHub CI rather than running single-threaded `uv run pytest -q` after every edit.\n\nWhen changing `src/freehand/runtime/`, verify stdlib-only Python 3.9 imports:\n\n```bash\nuv run --no-project --python 3.9 python -I -c \\\n  \"import sys; sys.path.insert(0, 'src/freehand/runtime'); import agent, providers, auth, shellenv, wsclient, calltrace\"\n```\n\nWhen changing `desktop/`, run `python3 ../.github/scripts/npm_audit.py`, `npm run test:build-deps`, and\n`npm run test:updates` inside `desktop/`.\n\n## Layout\n\n- `src/freehand/runtime/`: the agent loop and providers. Standard library only, and it must import on Python 3.9,\n  because it is copied into benchmark containers. Do not add a dependency or 3.10+ syntax here\n  (`from __future__ import annotations` is what makes the type hints work).\n- `src/freehand/`: the command line and the interactive interface (prompt_toolkit, rich), Python 3.10+.\n- `src/freehand/control.py`, `server.py`, `web/`: the browser interface (`freehand web`). Standard library and plain\n  JavaScript, no build step and no dependency. `desktop/` is an Electron shell around it and holds no agent code.\n- `src/freehand/mcp.py`: the MCP client behind `freehand mcp`. Servers are reached from bash; they are never turned\n  into tools of the model.\n- `src/freehand/prompt.md`: the system prompt.\n- `tests/`: offline tests. `fakes.py` and `fake_providers.py` script the model APIs; `repl_driver.py` drives the\n  interactive interface in a pseudo-terminal.\n\n## Rules\n\n- What the model sees (`prompt.md`, the tool descriptions in `tool_specs`, the status line, harness notes, the\n  first message's context block in `session.context_block`) is not changed as part of another task. Ask first.\n- Do not add a feature that decides something for the model: no plan mode, todo tool, sub-agent tool, automatic\n  compaction or approval prompt.\n- A change in behaviour comes with a test. Never call a real model API from a test.\n- The version lives in four places that must match: `__version__` in `src/freehand/__init__.py`, `VERSION` in\n  `src/freehand/runtime/agent.py`, `version` in `desktop/package.json`, and `desktop/package-lock.json`.\n- Do not edit `CHANGELOG.md` in ordinary pull requests; maintainers update it at release time to avoid merge conflicts.\n- Lines are at most 120 characters. Comments say why, not what.\n- Never write credentials, tokens or the contents of `~/.freehand/auth.json` to a log, transcript or test fixture.\n- Do not commit temporary debugging or reproduction artifacts (such as local `reproductions/` scripts or screenshots).\n- After implementing a feature and verifying that its tests pass, commit your changes for that feature.\n- Commit only your own changes; leave unrelated or pre-existing changes untouched unless explicitly asked to\n  include them.\n- Do not push or tag unless asked.\n"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 4570,
+      "line_count": 82,
+      "truncated": false,
+      "excerpt": "# Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License\nAgreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution.\nFor details, visit https://cla.opensource.microsoft.com.\n\nWhen you submit a pull request, a CLA bot will automatically determine whether you need to provide a CLA and decorate\nthe PR appropriately (e.g., status check, comment). Simply follow the instructions provided by the bot. You will only\nneed to do this once across all repos using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).\nFor more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact\n[opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.\n\n## Before you write code\n\nOpen an issue first for anything larger than a small fix, and say what you intend to change. It saves you from\nwriting something that will not be merged.\n\nFreehand has one design rule: **minimal for the model, complete for the human.**\n\n- Changes that serve the person at the keyboard (display, sessions, undo, export, providers, installation) are\n  welcome.\n- Changes that decide something for the model are out of scope: plan mode, todo tools, built-in sub-agents, automatic\n  compaction, per-command approval prompts, fixed poll intervals.\n- Changes to what the model sees (the system prompt in `src/freehand/prompt.md`, the tool descriptions, the status\n  line, harness notes) change benchmark behaviour. Such a pull request needs benchmark evidence that it helps.\n\n## Pull requests\n\n```bash\nuv sync --extra dev\nuv run pyflakes src tests\nuv run pytest -q\n```\n\nBoth checks must pass. For faster local feedback, run `uv run pytest -q --suite=core`; real-browser tests run with\n`uv run pytest -q --suite=browser --require-browser`. The default command still runs everything. See\n[CI checks and troubleshooting](docs/ci.md) for partitions, failure artifacts and the required PR check.\n\nBoth suites must pass before merging code changes. In addition:\n\n- Add or update a test for any change in behaviour. Tests run offline against the scripted fake model APIs in\n  `tests/`.\n- `src/freehand/runtime/` uses only the standard library and must import on Python 3.9.\n- Do not edit [CHANGELOG.md](CHANGELOG.md) in ordinary pull requests; maintainers update it at release time.\n- Keep a pull request to one change, and keep open pull requests to 2-3 at a time so reviews stay thorough.\n- For visual or interactive changes (CLI/TUI, web UI, desktop, HTML export), attach a before/after screenshot,\n  terminal snippet, or short recording in the pull request description.\n\nAI-assisted pull requests are welcome. Please test the change yourself, describe in plain language what changed and\nhow you verified it, and be ready to follow up on review questions. Run your agent from the repository root so it\nloads [AGENTS.md](AGENTS.md), and disclose AI assistance in the pull request template.\n\n## Layout\n\n```\nsrc/freehand/runtime/    stdlib-only agent loop (agent.py, providers.py, auth.py, run.sh); also runs in task containers\nsrc/freehand/cli.py      command line; ui.py the interactive session; tui.py the input area and pickers;\n                         session.py sessions and first-message context; export.py the HTML export\nsrc/freehand/control.py  a session driven by a program; server.py and web/ the browser interface on top of it\nsrc/freehand/mcp.py      MCP client behind `freehand mcp`\ndesktop/                 Electron shell around `freehand web`\nsrc/freehand/prompt.md   system prompt ({transcript_path} and {image_part} are filled in at startup)\nsrc/freehand/integrations/harbor.py   Harbor adapter for benchmark runs\ntests/                   offline tests against scripted fake model APIs\n```\n\nThe runtime needs only Python 3.9+ and no packages, so the code that ships is the code that runs in benchmark\ncontainers.\n\n## Reporting bugs\n\nUse the bug template. Include the Freehand version (`freehand --version`), the operating system, the provider and\nmodel, and the steps to reproduce. `freehand sessions export <id>` produces a web page of a session; check it for\nsecrets before you attach it.\n\nSecurity problems are not reported in issues: see [SECURITY.md](SECURITY.md).\n\n## Releases\n\nSee [the release checklist](docs/releasing.md) for mandatory checks, desktop dependency overrides and platform targets.\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 17883,
+      "line_count": 280,
+      "truncated": true,
+      "excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/readme-header-dark.svg?v=bold-2\">\n    <img src=\"docs/assets/readme-header-light.svg?v=bold-2\" alt=\"Freehand. Give the model a freehand!\" width=\"640\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://microsoft.github.io/FreeHand/\"><img alt=\"Project Page\" src=\"https://img.shields.io/badge/project_page-FreeHand-FF8A2A?style=for-the-badge&labelColor=0B0B0C\"></a>\n  <a href=\"https://arxiv.org/abs/2612.02442\"><img alt=\"arXiv\" src=\"https://img.shields.io/badge/arXiv-2612.02442-FF4A4A?style=for-the-badge&logo=arxiv&logoColor=white&labelColor=0B0B0C\"></a>\n  <a href=\"https://pypi.org/project/freehand-ai/\"><img alt=\"PyPI\" src=\"https://img.shields.io/pypi/v/freehand-ai?style=for-the-badge&logo=pypi&logoColor=white&labelColor=0B0B0C&color=0E9FD8\"></a>\n  <a href=\"pyproject.toml\"><img alt=\"Python 3.10+\" src=\"https://img.shields.io/badge/python-3.10+-D43DD0?style=for-the-badge&logo=python&logoColor=white&labelColor=0B0B0C\"></a>\n  <a href=\"LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/license-MIT-3A78FF?style=for-the-badge&labelColor=0B0B0C\"></a>\n</p>\n\n<p align=\"center\"><b>English</b> \u00b7 <a href=\"README.zh-CN.md\">\u7b80\u4f53\u4e2d\u6587</a> \u00b7 <a href=\"README.ja.md\">\u65e5\u672c\u8a9e</a> \u00b7 <a href=\"README.ko.md\">\ud55c\uad6d\uc5b4</a> \u00b7 <a href=\"README.fr.md\">Fran\u00e7ais</a> \u00b7 <a href=\"README.es.md\">Espa\u00f1ol</a></p>\n\n# Freehand\n\n<!-- agentopt-series-line:start -->\n> \ud83e\udded **Freehand is part of the AgentOpt series**, which covers each part of an agent system: [SkillLens](https://microsoft.github.io/SkillLens/) \u00b7 [SkillOpt](https://microsoft.github.io/SkillOpt/) \u00b7 [Resource2Skill](https://microsoft.github.io/Resource2Skill/) \u00b7 [EnvOpt](https://microsoft.github.io/EnvOpt/) \u00b7 [EvalOpt](https://microsoft.github.io/EvalOpt/) \u00b7 **Freehand**. See the [AgentOpt series page](https://microsoft.github.io/SkillOpt/agentopt/).\n<!-- agentopt-series-line:end -->\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/392718?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-392718\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/392718/daily?language=Python\" alt=\"microsoft%2FFreeHand | Trendshift\" width=\"250\" height=\"55\"/></a>\n  <a href=\"https://trendshift.io/repositories/392718?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-392718\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/392718/weekly?language=Python\" alt=\"microsoft%2FFreeHand | Trendshift\" width=\"250\" height=\"55\"/></a>\n</p>\n\n**An agent harness that leaves the decisions to the model.**\n\nFreehand gives a frontier model a runtime description of about 200 words, one `bash` tool, and control over its own\ncontext. Against Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness, on five benchmarks with three model\nfamilies, it scored highest and cost least in every setting we ran, and it was fastest on average.\n\n**Use it with a frontier model.** Freehand leaves the decisions to the model, so it pays off when the model can make\nthem well: with weaker models, traditional harnesses still do better ([Results](#results)).\n\n[Quick start](#quick-start) \u00b7 [Paper](https://arxiv.org/abs/2612.02442) \u00b7 [Usage](docs/usage.md) \u00b7 [Gateways](docs/gateway.md) \u00b7\n[Benchmarks](docs/benchmarks.md) \u00b7 [Security](docs/security.md) \u00b7 [Changelog](CHANGELOG.md)\n\n> Alpha. **Freehand has no sandbox:** the model's commands run with your permissions and nothing asks first. Use a\n> container or VM for code you do not trust ([how](docs/container.md)), and read the\n> [security model](docs/security.md).\n\n<p align=\"center\">\n  <img src=\"docs/assets/readme-header-benchmarks.png\" alt=\"Freehand versus first-party harnesses, OpenCode, Pi and DeepSeek Harness, averaged over five benchmarks with GPT-6-astra and Claude Opus 5.5: best mean score (63.2%), lowest mean cost per task ($3.41) and fastest mean normalized time per task (31.7 minutes).\">\n</p>\n\n## News\n\n- **[2026.12]** \u2b50 Thank you to everyone who starred Freehand! See them all on the [stargazers page](https://microsoft.github.io/FreeHand/stargazers/).\n- **[2026.12]** \ud83d\udcc4 Released the [Freehand paper](https://arxiv.org/abs/2612.02442) and open-sourced `freehand-ai` on [PyPI](https://pypi.org/project/freehand-ai/).\n\n## Install\n\nSupported platforms: **macOS and Linux**. The CLI and web interface also run in Linux under WSL2.\n**Native Windows: coming soon.** Desktop builds target macOS (Apple Silicon and Intel) and Linux (x64);\nsee [desktop/README.md](desktop/README.md) for build details.\n\nOn macOS or Linux:\n\n```bash\ncurl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh\n```\n\nOr install from [PyPI](https://pypi.org/project/freehand-ai/) (Python 3.10+):\n\n```bash\npip install freehand-ai\n# or: uv tool install freehand-ai\n```\n\nThe script installs [uv](https://docs.astral.sh/uv/) if it is missing, then Freehand with its own Python 3.12. If you\nalready have uv, the same thing is `uv tool install --python 3.12 git+https://github.com/microsoft/FreeHand`.\n`freehand update` upgrades the uv tool installation. To work on Freehand itself, see [Development](#development).\n\n## Quick start\n\n### Terminal\n\n```bash\nfreehand login            # Continue with ChatGPT (Plus or Pro); or an API key: freehand login openai | anthropic\ncd your/project\nfreehand                  # interactive session in this directory\nfreehand -c               # continue the last session here\nfreehand -p \"fix the failing test\"   # headless: activity on stderr, the final summary on stdout\nfreehand web              # the same sessions in a browser window\n```\n\nEvery command, key, slash command and setting is in [docs/usage.md](docs/usage.md) and\n[docs/config.md](docs/config.md).\n\n### Desktop app (beta)\n\n<p align=\"center\">\n  <img src=\"docs/assets/desktop-demo.webp\" width=\"900\" alt=\"The Freehand desktop app opens with its a"
+    },
+    "pyproject.toml": {
+      "path": "pyproject.toml",
+      "size_bytes": 2076,
+      "line_count": 60,
+      "truncated": false,
+      "excerpt": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\n# Published as freehand-ai because \"freehand\" is taken on PyPI; the command, the import package and the harness are\n# all called freehand.\nname = \"freehand-ai\"\ndynamic = [\"version\"]\ndescription = \"An agent harness that leaves the decisions to the model, including what stays in its context.\"\nreadme = \"README.md\"\nlicense = \"MIT\"\nlicense-files = [\"LICENSE\", \"THIRD_PARTY_NOTICES.md\"]\nauthors = [{ name = \"Microsoft Corporation\" }]\nkeywords = [\"agent\", \"coding-agent\", \"llm\", \"cli\", \"chatgpt\", \"openai\", \"anthropic\", \"claude\"]\nclassifiers = [\n    \"Development Status :: 3 - Alpha\",\n    \"Environment :: Console\",\n    \"Intended Audience :: Developers\",\n    \"Operating System :: MacOS\",\n    \"Operating System :: POSIX :: Linux\",\n    \"Programming Language :: Python :: 3\",\n    \"Topic :: Software Development\",\n]\nrequires-python = \">=3.10\"\n# The runtime (src/freehand/runtime) stays stdlib-only and Python 3.9-compatible so it can run inside task\n# containers; anthropic is imported only when the Anthropic provider is used.\n# SDK 2.x changes API-key authentication; compatible endpoints still require x-api-key.\ndependencies = [\n    \"prompt_toolkit>=3.0.43\",\n    \"rich>=13.7\",\n    \"anthropic>=1.13,<2\",\n    \"pillow>=12.3\",\n]\n\n[project.urls]\nHomepage = \"https://github.com/microsoft/FreeHand\"\nIssues = \"https://github.com/microsoft/FreeHand/issues\"\n\n[project.scripts]\nfreehand = \"freehand.cli:main\"\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\", \"pyflakes>=3\"]\ncopilot = [\"microsoft-copilot-sdk==2.0.6; python_version >= '3.11'\"]\nvertex = [\"google-auth[requests]>=2,<3\"]\n\n[tool.setuptools.dynamic]\nversion = { attr = \"freehand.__version__\" }\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\n\n[tool.setuptools.package-data]\nfreehand = [\"prompt.md\", \"model-icons.json\", \"model-icons.LICENSE\", \"model-metadata.json\", \"runtime/*.sh\", \"web/*\"]\n\n[tool.pytest.ini_options]\npythonpath = [\"src\", \"tests\"]\ntestpaths = [\"tests\"]\nmarkers = [\"browser: requires a real Chrome/Chromium process\"]\n"
+    }
+  },
+  "workflow_samples": {
+    "ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 7651,
+      "line_count": 194,
+      "truncated": true,
+      "excerpt": "name: CI\n\non:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_call:\n\npermissions:\n  contents: read\n\n# A release caller has a separate group and must not be cancelled by an ordinary PR/main build.\nconcurrency:\n  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}\n  cancel-in-progress: >-\n    ${{ github.event_name == 'pull_request' ||\n        (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.workflow == 'CI') }}\n\njobs:\n  scope:\n    name: Change scope\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    outputs:\n      full: ${{ steps.scope.outputs.full }}\n    steps:\n      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5\n        with:\n          fetch-depth: 0\n      - id: scope\n        run: python .github/scripts/ci.py scope\n\n  quality:\n    name: Quick checks\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5\n      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4\n        with:\n          node-version: \"22\"\n      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6\n      - run: uv sync --locked --extra dev --python 3.10\n      - run: uv run --no-sync pyflakes src tests .github/scripts\n      - name: Check JS syntax\n        run: for file in desktop/*.js src/freehand/web/*.js; do node --check \"$file\"; done\n      - name: Validate workflow syntax and expressions\n        working-directory: ${{ runner.temp }}\n        run: |\n          curl -fsSL --retry 3 -o actionlint.tar.gz \\\n            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz\n          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz' | sha256sum -c\n          tar -xzf actionlint.tar.gz actionlint\n          ./actionlint -color -shellcheck= -pyflakes= \"$GITHUB_WORKSPACE\"/.github/workflows/*.yml\n      - name: Check CI contracts and documentation assets\n        run: uv run --no-sync pytest -q tests/test_ci.py tests/test_release_workflows.py tests/test_brand_assets.py\n      - name: Build wheel and source distribution\n        run: uv build\n\n  core:\n    name: Core (${{ matrix.os }}, Python ${{ matrix.python }})\n    needs: [scope, quality]\n    if: needs.scope.outputs.full == 'true'\n    timeout-minutes: 25\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, macos-latest]\n        python: [\"3.10\", \"3.14\"]\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5\n      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4\n        with:\n          node-version: \"22\"\n      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6\n      - run: uv sync --locked --extra dev --python ${{ matrix.python }}\n      - run: >-\n          uv run --no-sync python .github/scripts/ci.py parallel --shards 3 --\n          uv run --no-sync pytest -q --suite=core\n          --durations=20 --junitxml=test-results/core-shard-{shard}.xml -o faulthandler_timeout=120\n      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4\n        if: always()\n        with:\n          name: core-${{ matrix.os }}-${{ matrix.python }}\n          path: test-results/\n          if-no-files-found: warn\n          retention-days: 7\n\n  browser:\n    name: Browser (${{ matrix.os }}, shard ${{ matrix.shard }}/3)\n    needs: [scope, quality]\n    if: needs.scope.outputs.full == 'true'\n    runs-on: ${{ matrix.os }}\n    timeout-minutes: 25\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, macos-latest]\n        shard: [1, 2, 3]\n    steps:\n      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5\n      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4\n        with:\n          node-version: \"22\"\n      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6\n      - uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2\n        id: chrome\n        with:\n          chrome-version: stable\n          install-dependencies: true\n      - run: uv sync --locked --extra dev --python 3.10\n      - name: Preserve the macOS Chrome application bundle\n        env:\n          CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}\n        run: uv run --no-sync python .github/scripts/ci.py chrome\n      - name: "
+    },
+    "pr-hygiene.yml": {
+      "path": ".github/workflows/pr-hygiene.yml",
+      "size_bytes": 890,
+      "line_count": 31,
+      "truncated": false,
+      "excerpt": "name: PR hygiene reminders\n\non:\n  pull_request_target:\n    types: [opened, edited, synchronize, reopened]\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: pr-hygiene-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\n\njobs:\n  remind:\n    name: PR hygiene reminders\n    if: github.event.pull_request.user.login != 'dependabot[bot]'\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    permissions:\n      contents: read\n      pull-requests: write\n    steps:\n      # Check out only the trusted default branch; never check out or execute untrusted PR code.\n      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5\n        with:\n          ref: ${{ github.event.repository.default_branch }}\n      - name: Post or update hygiene reminders\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: python3 .github/scripts/pr_hygiene.py\n"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-14T03:32:44Z",
+      "oldest": "2026-12-06T11:12:21Z"
+    },
+    "conventional_pct": 36.0,
+    "fix_revert_pct": 26.0,
+    "ai_coauthor_pct": 0.0,
+    "top_recent_authors": [
+      [
+        "ClarenceStark",
+        29
+      ],
+      [
+        "adeerkhan",
+        4
+      ],
+      [
+        "Yif-Yang",
+        3
+      ],
+      [
+        "skippka",
+        2
+      ],
+      [
+        "RickyYii",
+        2
+      ],
+      [
+        "mdsvr",
+        1
+      ],
+      [
+        "wangyaofenghist",
+        1
+      ],
+      [
+        "Sinfinal",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "a5e3ebef",
+        "date": "2026-12-14T03:32:44Z",
+        "author": "ClarenceStark",
+        "subject": "Add copy and save actions to image previews (#619)",
+        "ai_signal": false
+      },
+      {
+        "sha": "2b4cef12",
+        "date": "2026-12-14T03:31:49Z",
+        "author": "mdsvr",
+        "subject": "Validate Git branch and remote names in workbench operations (#563)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ec4a24b1",
+        "date": "2026-12-14T03:30:25Z",
+        "author": "ClarenceStark",
+        "subject": "Optimize large image attachments locally in web, desktop and terminal (#620)",
+        "ai_signal": false
+      },
+      {
+        "sha": "b5d7ffa8",
+        "date": "2026-12-14T02:54:34Z",
+        "author": "ClarenceStark",
+        "subject": "Show the connection behind each model in the picker and composer (#618)",
+        "ai_signal": false
+      },
+      {
+        "sha": "0b42bc5b",
+        "date": "2026-12-14T02:52:58Z",
+        "author": "wangyaofenghist",
+        "subject": "Fix rewind overwriting unrelated files with glob-like names (#559)",
+        "ai_signal": false
+      },
+      {
+        "sha": "67a96833",
+        "date": "2026-12-11T05:02:03Z",
+        "author": "Yif-Yang",
+        "subject": "README: thank our stargazers in News",
+        "ai_signal": false
+      },
+      {
+        "sha": "c6cf586a",
+        "date": "2026-12-10T19:28:22Z",
+        "author": "ClarenceStark",
+        "subject": "fix(auth): send a provider's own API key only to that provider's address (#498)",
+        "ai_signal": false
+      },
+      {
+        "sha": "2bcb41fa",
+        "date": "2026-12-10T19:11:35Z",
+        "author": "ClarenceStark",
+        "subject": "fix(session): tidy a stopped turn while the session lock is held (#497)",
+        "ai_signal": false
+      },
+      {
+        "sha": "1abb49f5",
+        "date": "2026-12-10T15:25:20Z",
+        "author": "Sinfinal",
+        "subject": "fix(headless): read session workdir from config.json before attaching hooks and expanding commands (#199)",
+        "ai_signal": false
+      },
+      {
+        "sha": "036da277",
+        "date": "2026-12-10T14:51:57Z",
+        "author": "ClarenceStark",
+        "subject": "fix(runtime): time out a stream that carries only keep-alives (#483)",
+        "ai_signal": false
+      },
+      {
+        "sha": "7011bccc",
+        "date": "2026-12-10T14:43:04Z",
+        "author": "Time-coding",
+        "subject": "fix(runtime): keep Chat requests valid after transcript edits (#239)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ee2e106f",
+        "date": "2026-12-09T21:30:20Z",
+        "author": "ClarenceStark",
+        "subject": "Update the citation to the paper's current 15 authors (#466)",
+        "ai_signal": false
+      },
+      {
+        "sha": "50ffa884",
+        "date": "2026-12-09T14:54:30Z",
+        "author": "ClarenceStark",
+        "subject": "chore(release): prepare 0.1.5 Preview (#454)",
+        "ai_signal": false
+      },
+      {
+        "sha": "c32f8060",
+        "date": "2026-12-09T14:11:03Z",
+        "author": "skippka",
+        "subject": "fix(snapshots): clear a stale index.lock and recover undo after transient errors (#442)",
+        "ai_signal": false
+      },
+      {
+        "sha": "a8d2f0a8",
+        "date": "2026-12-09T14:10:48Z",
+        "author": "Suneeth12",
+        "subject": "Wrap persistent MCP socket timeouts as McpError and retain stdio EOF (#189)",
+        "ai_signal": false
+      },
+      {
+        "sha": "1d9a54b3",
+        "date": "2026-12-09T14:02:16Z",
+        "author": "ClarenceStark",
+        "subject": "Add a last-resort compaction fallback at the context window's edge (#215)",
+        "ai_signal": false
+      },
+      {
+        "sha": "54de5291",
+        "date": "2026-12-09T13:49:58Z",
+        "author": "ClarenceStark",
+        "subject": "Copy a mouse selection as the text was written (#229)",
+        "ai_signal": false
+      },
+      {
+        "sha": "6c94656d",
+        "date": "2026-12-09T11:41:19Z",
+        "author": "adeerkhan",
+        "subject": "ci(desktop): keep signing secrets out of dependency installs (#430)",
+        "ai_signal": false
+      },
+      {
+        "sha": "149a72c8",
+        "date": "2026-12-09T11:41:12Z",
+        "author": "skippka",
+        "subject": "fix(mcp): restart persistent server after its child crashes (#437)",
+        "ai_signal": false
+      },
+      {
+        "sha": "ab883e62",
+        "date": "2026-12-09T11:41:06Z",
+        "author": "dimslaev",
+        "subject": "Let send_reasoning from config.json reach new sessions (#393)",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "ClarenceStark",
+      "contributions": 123
+    },
+    {
+      "login": "Afloat16",
+      "contributions": 12
+    },
+    {
+      "login": "Yif-Yang",
+      "contributions": 12
+    },
+    {
+      "login": "microsoft-github-operations[bot]",
+      "contributions": 6
+    },
+    {
+      "login": "adeerkhan",
+      "contributions": 4
+    },
+    {
+      "login": "qinghua362330",
+      "contributions": 4
+    },
+    {
+      "login": "RickyYii",
+      "contributions": 2
+    },
+    {
+      "login": "skippka",
+      "contributions": 2
+    },
+    {
+      "login": "yophon",
+      "contributions": 2
+    },
+    {
+      "login": "mir-ashiq",
+      "contributions": 1
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "v0.1.5",
+      "published_at": "2026-12-10T18:48:59Z",
+      "name": "Freehand v0.1.5 (Preview)"
+    },
+    {
+      "tag": "v0.1.4",
+      "published_at": "2026-12-09T00:21:52Z",
+      "name": "Freehand v0.1.4 (Preview)"
+    },
+    {
+      "tag": "v0.1.3",
+      "published_at": "2026-12-06T12:29:37Z",
+      "name": "Freehand v0.1.3 (Preview)"
+    },
+    {
+      "tag": "v0.1.2",
+      "published_at": "2026-12-04T12:49:03Z",
+      "name": "Freehand v0.1.2 (Preview)"
+    },
+    {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-03T04:53:19Z",
+      "name": "Freehand v0.1.1 (Preview)"
+    }
+  ]
+}
