@@ -1,10 +1,10 @@
 # Agentic OSS Assessments
 
-> **Live Website:** **[https://agentic-oss-site.vercel.app](https://agentic-oss-site.vercel.app)** — Interactive 38-repo explorer, charts, one-click Week 1 Upgrade Prompt, Playbook, Executive Brief, and individual audit pages.
+> **Live Website:** **[https://agentic-oss-site.vercel.app](https://agentic-oss-site.vercel.app)** — Interactive explorer, charts, one-click Week 1 Upgrade Prompt, Playbook, Executive Brief, and individual audit pages.
 
-Structured, primary-source engineering and agent-workflow assessments of **T3 Code rivals**, **flagship AI coding harnesses**, **orchestration platforms**, and **agent skill/workflow stacks** (**38 public repositories** — 36 standalone assessments across 7 chunks + `pingdotgg/t3code` as reference baseline + path-scoped `cursor/plugins/pstack` as #36; **3,062,987 / ~3.06M combined GitHub stars** from the 37 standalone repos (35 original repos as of **2026-11-25** = 3,040,947, plus `qm` and `mistral-vibe` as of **2026-12-07** = 22,040); #36 is excluded from the star sum because host monorepo stars are not pstack-only; MIT-licensed research data).
+Structured, primary-source engineering and agent-workflow assessments of **T3 Code rivals**, **flagship AI coding harnesses**, **orchestration platforms**, and **agent skill/workflow stacks** (**51 public repositories** — 49 standalone assessments across 10 chunks + `pingdotgg/t3code` as reference baseline + path-scoped `cursor/plugins/pstack` as #36; **4,037,015 / ~4.04M combined GitHub stars** from the 50 star-counted repos (35 original repos as of **2026-11-25** = 3,040,947, plus `qm` and `mistral-vibe` as of **2026-12-07** = 22,040, plus the 13 Chunk 8–10 new-tool scan entries at their scan snapshots: 328,830 as of **2026-12-14**, 332,658 as of **2026-12-21** and 312,540 as of **2026-12-28**); #36 is excluded from the star sum because host monorepo stars are not pstack-only; MIT-licensed research data).
 
-The assessments use GitHub API snapshots of file trees, agent instructions, CI workflows, and commit history. A **three-model review panel** checked the original 35 entries and the synthesis. The review log includes addenda for the path-scoped assessment and for Chunk 7 (`qm`, `mistral-vibe`, accepted 2026-12-07 without a panel pass). [Review log](synthesis/MULTI_MODEL_REVIEW.md)
+The assessments use GitHub API snapshots of file trees, agent instructions, CI workflows, and commit history. A **three-model review panel** checked the original 35 entries and the synthesis. The review log includes addenda for the path-scoped assessment and for Chunk 7 (`qm`, `mistral-vibe`, accepted 2026-12-07 without a panel pass). Chunks 8–10 (the 2026-12-14, 2026-12-21 and 2026-12-28 new-tool scans, accepted 2026-12-28) were assessed without a panel pass and are not yet folded into the synthesis. [Review log](synthesis/MULTI_MODEL_REVIEW.md)
 
 ## Start Here
 
@@ -13,7 +13,7 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 - **[`synthesis/MULTI_MODEL_REVIEW.md`](synthesis/MULTI_MODEL_REVIEW.md)** — Adversarial review log from **Codex (`gpt-6.2-astra`)**, **Claude (`claude-opus-5-5`)**, and **Grok (`grok-4.7`)** and every correction made before publication.
 - **[`distribution/x-article.md`](distribution/x-article.md)** & **[`distribution/x-launch-posts.md`](distribution/x-launch-posts.md)** — Ready-to-publish long-form teardown, 2-card light-mode Research Note launch kit, stack-aware Week 1 prompt ([`upgrade-prompt.txt`](distribution/upgrade-prompt.txt)), and retina PNG visuals under `distribution/assets/`.
 - **[`RUBRIC.md`](RUBRIC.md)** — Standardized 5-axis evaluation rubric and `pingdotgg/t3code` reference baseline.
-- See the [contribution guide](CONTRIBUTING.md) to report a factual correction or nominate a repository for Chunk 8.
+- See the [contribution guide](CONTRIBUTING.md) to report a factual correction or nominate a repository for the next chunk.
 
 ## Assessment Coverage
 
@@ -27,11 +27,11 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 | **Chunk 5** | Mobile, Terminal & Guardrail Specialists | `getpaseo/paseo`, `slopus/happy`, `manaflow-ai/cmux`, `smtg-ai/claude-squad`, `stackblitz-labs/bolt.diy`, `code-yeongyu/oh-my-openagent`, `zgsm-ai/costrict` | 183.6k | Done | [Chunk 5 Summary](chunks/chunk-05-specialists/SUMMARY.md) |
 | **Chunk 6** | Agent Skill, Spec & Workflow Stacks | `mattpocock/skills`, `mattpocock/sandcastle`, `obra/superpowers`, `github/spec-kit`, `garrytan/gstack`, `Fission-AI/OpenSpec`, `gsd-build/get-shit-done`, `bmad-code-org/BMAD-METHOD`, `cursor/plugins/pstack` (path-scoped #36, stars excluded), `backnotprop/pstack`, `michael-denyer/pstack-claude` | 1,168.2k | Done | [Chunk 6 Summary](chunks/chunk-06-skill-stacks/SUMMARY.md) |
 | **Chunk 7** | New-Tool Scan Intake (Slack-native team harness, lab terminal agent) | `yc-software/qm`, `mistralai/mistral-vibe` | 22.0k | Done (added 2026-12-07; assessed, not panel-reviewed) | [Chunk 7 Summary](chunks/chunk-07-new-tool-scan/SUMMARY.md) |
-| **Chunk 8** *(proposed)* | New-Tool Scan Intake (not yet in synthesis or headline counts) | `NousResearch/hermes-agent`, `can1357/oh-my-pi`, `microsoft/FreeHand`, `vercel-labs/fx` | 328.8k | Draft (2026-12-14 scan) | [Chunk 8 Summary](chunks/chunk-08-new-tool-scan/SUMMARY.md) |
-| **Chunk 9** *(proposed)* | New-Tool Scan Intake (not yet in synthesis or headline counts) | `affaan-m/ECC`, `HarnessRouter/harnessrouter`, `warpdotdev/open-factory-spec`, `SakanaAI/SakanaCode` | 332.7k | Draft (2026-12-21 scan) | [Chunk 9 Summary](chunks/chunk-09-new-tool-scan/SUMMARY.md) |
-| **Chunk 10** *(proposed)* | New-Tool Scan Intake (not yet in synthesis or headline counts) | `deepseek-ai/deepseek-harness`, `yetone/alma`, `pingdotgg/t3os`, `chen9965/shift`, `AgentlyLabs/OpenFactory` | 312.5k | Draft (2026-12-28 scan) | [Chunk 10 Summary](chunks/chunk-10-new-tool-scan/SUMMARY.md) |
+| **Chunk 8** | New-Tool Scan Intake (personal agent, Pi fork, minimal research harness, embeddable Zig harness) | `NousResearch/hermes-agent`, `can1357/oh-my-pi`, `microsoft/FreeHand`, `vercel-labs/fx` | 328.8k | Done (added 2026-12-28 from the 2026-12-14 scan; assessed, not panel-reviewed) | [Chunk 8 Summary](chunks/chunk-08-new-tool-scan/SUMMARY.md) |
+| **Chunk 9** | New-Tool Scan Intake (cross-harness skill pack, harness router, software-factory spec, lab Rust coding agent) | `affaan-m/ECC`, `HarnessRouter/harnessrouter`, `warpdotdev/open-factory-spec`, `SakanaAI/SakanaCode` | 332.7k | Done (added 2026-12-28 from the 2026-12-21 scan; assessed, not panel-reviewed) | [Chunk 9 Summary](chunks/chunk-09-new-tool-scan/SUMMARY.md) |
+| **Chunk 10** | New-Tool Scan Intake (plugin-based lab harness, agent GUI client, agent-run Ubuntu setup, worktree harness, multi-agent factory) | `deepseek-ai/deepseek-harness`, `yetone/alma`, `pingdotgg/t3os`, `chen9965/shift`, `AgentlyLabs/OpenFactory` | 312.5k | Done (added 2026-12-28 from the 2026-12-28 scan; assessed, not panel-reviewed) | [Chunk 10 Summary](chunks/chunk-10-new-tool-scan/SUMMARY.md) |
 
-*Note on licenses: 36 of 38 repos are OSI open-source (`cursor/plugins/pstack` ships MIT in `pstack/LICENSE`); `code-yeongyu/oh-my-openagent` is source-available (SUL-1.0) and `manaflow-ai/cmux` has BSL-licensed server directories. All 38 are public GitHub repositories (or a public path in one). Combined stars still exclude #36.*
+*Note on licenses: 49 of 51 repos are OSI open-source (`cursor/plugins/pstack` ships MIT in `pstack/LICENSE`); `code-yeongyu/oh-my-openagent` is source-available (SUL-1.0) and `manaflow-ai/cmux` has BSL-licensed server directories. All 51 are public GitHub repositories (or a public path in one). Combined stars still exclude #36.*
 
 ## Headline Findings
 
@@ -52,7 +52,7 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 ├── scripts/
 │   ├── collect_chunk.py         # Reproducible GitHub API primary-source collector (whole repos)
 │   └── collect_path.py          # Path-scoped collector for monorepo subdirectories (e.g. cursor/plugins/pstack)
-├── data/                        # Raw JSON snapshots collected per chunk (38 JSONs; #36 is path-scoped)
+├── data/                        # Raw JSON snapshots collected per chunk (51 JSONs; #36 is path-scoped)
 │   ├── chunk-01/
 │   ├── chunk-02/
 │   ├── chunk-03/
@@ -60,10 +60,10 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 │   ├── chunk-05/
 │   ├── chunk-06/
 │   ├── chunk-07/                # new-tool scan intake (qm, mistral-vibe; #37-#38)
-│   ├── chunk-08/                # proposed new-tool scan intake (not in the 38 count)
-│   ├── chunk-09/                # proposed new-tool scan intake (not in the 38 count)
-│   └── chunk-10/                # proposed new-tool scan intake (not in the 38 count)
-├── chunks/                      # 37 individual assessments + 7 chunk summaries (pstack family is 3 files)
+│   ├── chunk-08/                # new-tool scan intake (hermes-agent, oh-my-pi, FreeHand, fx; #39-#42)
+│   ├── chunk-09/                # new-tool scan intake (ECC, harnessrouter, open-factory-spec, SakanaCode; #43-#46)
+│   └── chunk-10/                # new-tool scan intake (deepseek-harness, alma, t3os, shift, OpenFactory; #47-#51)
+├── chunks/                      # 50 individual assessments + 10 chunk summaries (pstack family is 3 files)
 │   ├── chunk-01-direct-rivals/
 │   ├── chunk-02-agent-harnesses/
 │   ├── chunk-03-autonomous-and-ide/
@@ -71,9 +71,9 @@ The assessments use GitHub API snapshots of file trees, agent instructions, CI w
 │   ├── chunk-05-specialists/
 │   ├── chunk-06-skill-stacks/
 │   ├── chunk-07-new-tool-scan/  # new-tool scan; see candidates/ for unassessed finds
-│   ├── chunk-08-new-tool-scan/  # proposed; see candidates/ for unassessed finds
-│   ├── chunk-09-new-tool-scan/  # proposed; see candidates/ for unassessed finds
-│   └── chunk-10-new-tool-scan/  # proposed; see candidates/ for unassessed finds
+│   ├── chunk-08-new-tool-scan/  # new-tool scan; see candidates/ for unassessed finds
+│   ├── chunk-09-new-tool-scan/  # new-tool scan; see candidates/ for unassessed finds
+│   └── chunk-10-new-tool-scan/  # new-tool scan; see candidates/ for unassessed finds
 ├── synthesis/
 │   ├── EXECUTIVE_BRIEF.md
 │   ├── MULTI_MODEL_REVIEW.md    # 3-model adversarial review & corrections log

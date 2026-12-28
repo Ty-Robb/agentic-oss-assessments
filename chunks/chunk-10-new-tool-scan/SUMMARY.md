@@ -1,6 +1,8 @@
-# Chunk 10 (proposed): New-Tool Scan Intake, 2026-12-28
+# Chunk 10: New-Tool Scan Intake, 2026-12-28
 
-These are entries added by the weekly new-tool scan on 2026-12-28. They have not been reviewed by the three-model panel or folded into the synthesis, so `synthesis/`, `distribution/` and the headline 38-repo counts and star sum (3,062,987) are **unchanged**. Accepting them would add 312,540★ (as of 2026-12-28), almost all of it from `deepseek-harness`. Chunk 10 is used because the open draft PR #5 (2026-12-14 scan) already proposes Chunk 8 and the open draft PR #6 (2026-12-21 scan) already proposes Chunk 9, each with four entries; if all three PRs are accepted, the study would go from 38 to 51 repos.
+> **Accepted 2026-12-28:** PRs #5, #6 and #7 were merged, so Chunks 8–10 are part of the study. The headline is now 51 repos (50 star-counted) and 4,037,015 combined stars. The synthesis and distribution material still describe the 38-repo set.
+
+These are entries added by the weekly new-tool scan on 2026-12-28. They have not been reviewed by the three-model panel or folded into the synthesis, so `synthesis/` and `distribution/` still describe the earlier 38-repo set. They were accepted into the study on 2026-12-28, and the headline is now 51 repos and 4,037,015 combined stars. They add 312,540★ (as of 2026-12-28), almost all of it from `deepseek-harness`.
 
 Three of the five are harnesses or clients for coding agents: `deepseek-harness` is DeepSeek AI's plugin-based harness, `alma` is a desktop and mobile client for Claude Code, Codex and pi agents with its own agent, and `shift` runs competing patches in separate Git worktrees. `OpenFactory` is a standard for AI factories plus a terminal that connects several coding agents, and `t3os` is `pingdotgg`'s Ubuntu-based setup for spare PCs that coding agents control.
 
@@ -12,7 +14,7 @@ Three of the five are harnesses or clients for coding agents: `deepseek-harness`
 | `chen9965/shift` | 1,422 | MIT | Worktree harness for competing patches and independent tests (near Chunk 1 and Chunk 5) | [shift.md](shift.md) |
 | `AgentlyLabs/OpenFactory` | 717 | MIT | AI-factory standard and multi-agent terminal (near Chunk 6 specs and Chunk 4 orchestration) | [openfactory.md](openfactory.md) |
 
-Combined stars of the proposed entries: **312,540**.
+Combined stars of the Chunk 10 entries: **312,540**.
 
 ## Quick contrasts
 - **Instruction files:** `deepseek-harness` has a 16.4 KB `AGENTS.md` that routes to docs and 23 skills, duplicated as `CLAUDE.md`. `alma` has a 1.9 KB `AGENTS.md` that defers to a 15.9 KB `CLAUDE.md` built on 770 postmortems. `t3os` has a 2.0 KB safety-first `AGENTS.md`. `OpenFactory` has a 5.2 KB `AGENTS.md` that starts with a setup block for outside agents. `shift`'s `AGENTS.md` is a Chinese install guide, not a contributor guide. `t3os` and `OpenFactory` make `CLAUDE.md` a one-line `@AGENTS.md`.
