@@ -1,6 +1,8 @@
-# Chunk 9 (proposed): New-Tool Scan Intake, 2026-12-21
+# Chunk 9: New-Tool Scan Intake, 2026-12-21
 
-These are entries added by the weekly new-tool scan on 2026-12-21. They have not been reviewed by the three-model panel or folded into the synthesis, so `synthesis/`, `distribution/` and the headline 38-repo counts and star sum (3,062,987) are **unchanged**. Accepting them would add 332,658★ (as of 2026-12-21), almost all of it from `ECC`. Chunk 9 is used because the open draft PR #5 (2026-12-14 scan) already proposes Chunk 8 with four entries; if both PRs are accepted, the study would go from 38 to 46 repos.
+> **Accepted 2026-12-28:** PRs #5, #6 and #7 were merged, so Chunks 8–10 are part of the study. The headline is now 51 repos (50 star-counted) and 4,037,015 combined stars. The synthesis and distribution material still describe the 38-repo set.
+
+These are entries added by the weekly new-tool scan on 2026-12-21. They have not been reviewed by the three-model panel or folded into the synthesis, so `synthesis/` and `distribution/` still describe the earlier 38-repo set. They were accepted into the study on 2026-12-28, and the headline is now 51 repos and 4,037,015 combined stars. They add 332,658★ (as of 2026-12-21), almost all of it from `ECC`.
 
 Two of the four are cross-harness layers rather than harnesses: `ECC` is a large agent, skill and hook pack for many harnesses, and `harnessrouter` puts one API in front of 35 harnesses. `open-factory-spec` is Warp's declarative spec for multi-agent software factories, and `SakanaCode` is a new lab-owned Rust coding agent.
 
@@ -11,7 +13,7 @@ Two of the four are cross-harness layers rather than harnesses: `ECC` is a large
 | `warpdotdev/open-factory-spec` | 1,732 | MIT | Declarative software-factory spec (Chunk 6 peer of `spec-kit`, `OpenSpec`) | [open-factory-spec.md](open-factory-spec.md) |
 | `SakanaAI/SakanaCode` | 320 | Apache-2.0 | Lab-owned extensible Rust coding agent (Chunk 2 peer of `gemini-cli`, `mistral-vibe`) | [sakana-code.md](sakana-code.md) |
 
-Combined stars of the proposed entries: **332,658**.
+Combined stars of the Chunk 9 entries: **332,658**.
 
 ## Quick contrasts
 - **Instruction files:** `SakanaCode` has a compact, layout-first `AGENTS.md` (4.3 KB) plus a short `REVIEW.md`. `ECC` has a 13.3 KB `AGENTS.md` that is mostly an agent catalogue, with repo-specific notes in `CLAUDE.md`. `harnessrouter` and `open-factory-spec` have no agent instruction file.

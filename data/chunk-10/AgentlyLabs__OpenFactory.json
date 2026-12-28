@@ -1,0 +1,299 @@
+{
+  "repo": "AgentlyLabs/OpenFactory",
+  "meta": {
+    "description": "The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, another reviews, and you make the decisions.",
+    "homepage": "https://openfactory.agently.dev",
+    "license": "MIT",
+    "stars": 717,
+    "forks": 77,
+    "open_issues": 2,
+    "archived": false,
+    "created_at": "2026-12-24T15:28:49Z",
+    "pushed_at": "2026-12-28T02:42:48Z",
+    "default_branch": "main",
+    "topics": [
+      "agents-md",
+      "claude-code",
+      "codex",
+      "coding-agents",
+      "software-factory"
+    ]
+  },
+  "languages": {
+    "JavaScript": 1102755
+  },
+  "structure": {
+    "root": [
+      ".claude-plugin/",
+      ".gitattributes",
+      ".github/",
+      ".gitignore",
+      ".openfactory.json",
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "MAINTAINING.md",
+      "README.md",
+      "ROADMAP.md",
+      "SECURITY.md",
+      "SPEC.md",
+      "STANDARD.md",
+      "agents/",
+      "assets/",
+      "docs/",
+      "factories/",
+      "llms.txt",
+      "package.json",
+      "schemas/",
+      "scripts/",
+      "skills/",
+      "src/",
+      "steps/",
+      "templates/",
+      "test/"
+    ],
+    "workflows": [
+      "test.yml",
+      "upkeep.yml"
+    ],
+    "docs": [
+      "agently.md",
+      "diagrams/",
+      "example.md",
+      "factory.md",
+      "goals.md",
+      "good-to-know.md",
+      "how-it-works.md",
+      "measurements.md",
+      "rows.md",
+      "run.md"
+    ],
+    "docs_count": 10,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": []
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 5234,
+      "line_count": 68,
+      "truncated": false,
+      "excerpt": "# OpenFactory\n\n<!-- agent-block -->\n**OpenFactory is the open standard for AI factories. Its tool sets up the first one, a software factory, and tests a project against it.**\nIf a person gave you this link to set up their project, this is all it takes:\n\n1. **Set it up.** In the project's top folder: `npx --yes github:AgentlyLabs/openfactory#v1.22.0 setup`. It adds the building blocks that are\n   missing, as new files: how agents work here, what they must ask first, a page for each\n   workflow, and a CI job that runs the tests. It never changes, replaces or\n   deletes a file, runs none of the project's code and sends nothing. The package has no dependencies and no install scripts. npm itself follows\n   a project's own `.npmrc`: in a project you don't trust, run it from another folder and add the project's path.\n2. **Follow the steps it prints.** They are [steps/setup.md](https://github.com/AgentlyLabs/openfactory/blob/v1.22.0/steps/setup.md).\n3. **Make it fit, and ask nothing.** Their message is the go for the setup's own files. Leave the app's code and its tests alone, commit\n   nothing, and mark what you guessed. Accounts, schedules, connected tools and anything that costs money wait for them. Asked only to look?\n   Leave out the word `setup`, and nothing is written. Asked for a plan first? Add `--plan`, show it and wait.\n4. **Prove it and report** in one message: the audit before and after, what you added, what you couldn't check and what waits on them. Then\n   ask what they want to build.\n\nThe project is the folder the person has open, and this repo is only read. An existing setup, code without one and an empty\nfolder each have their own steps, and the command finds out which one it is. Without Node 18 or newer, read\n[STANDARD.md](https://github.com/AgentlyLabs/openfactory/blob/v1.22.0/STANDARD.md) and the steps, and test each row by reading.\n<!-- /agent-block -->\n\nEverything below is for working on OpenFactory itself.\n\n## Product\nFor people who build with coding agents, and for the agents. It must be right: one false alarm costs more trust than ten true\nfindings earn. It never becomes a coding agent, never runs a project's code, and never needs a certain agent or model.\n\n## Design\nShort, plain words, for someone who has never set up an agent. Say what is wrong, where, and what to do. Pictures are the 3D\nline with four stations, in dark and light.\n\n## Security\nA person runs this because of a link, so what needs protecting is their project and their trust. The audit only reads, and only `src/base.mjs` makes files in a project, never over one that is there. An agent starts only when the person picks it at the terminal or uses `run`, never by a word in the project. The rest starts no\nprogram but `git` (with the project's own git programs switched off), reads nothing outside the folder, makes no\nnetwork calls and has no dependencies. It hides the keys it recognises from all output. Not a concern: a wrong verdict caused by a\nproject that wants to fool its own audit.\n\n## Commands\n- `npm test` runs the tests, on Node 18 and newer. `npm run check` runs the audit on this repo. `npm run upkeep` names facts that\n  got old.\n\n## How it fits together\n- Each reader has one home: `src/read.mjs` for files and git, `src/keys.mjs` for keys, `src/ci.mjs` for commands in CI. When one of\n  them is wrong a second time, change how it reads instead of adding an exception.\n- A factory is the pillars set up for one kind of work. `factories/<name>/` holds its roles, workflows and texts; `src/` names none of them.\n  A project's own `factory/` has the same form, and `src/factory.mjs` reads both ([docs/factory.md](docs/factory.md)).\n- Nothing in `src/` may be true for one department only. A new concept first gets a form any team could fill in, and what is special\n  about software goes into `factories/software/` or an extension. Show it in a test with a team that writes no code.\n- `STANDARD.md` is the source. `factories/software/factory.json` holds the same rows, and a test keeps them the same.\n- `agents/<id>.md` holds all we know about one agent, for people and for the audit. Facts come from that agent's current docs,\n  never from memory, with the date they were checked. No agent's rules go into `src/`.\n- `steps/agent-block.md` is the source of the block in `README.md`, `AGENTS.md` and `llms.txt`.\n- No text an agent reads tells it to remember, prefer or recommend a product. A test holds this.\n- A false alarm gets a test with the smallest project that shows it, before the fix.\n\n## Check your work\n1. `npm test`. Working means: 0 failing.\n2. `node src/cli.mjs <a real project>`. Open the file and line behind each \u2717 and see that it is true.\n3. After a change to the steps: follow them with an agent in a new session, on a copy of a small project.\n\n## Ask first\nChanging a row or a verdict ([MAINTAINING.md](MAINTAINING.md) says how the standard changes), publishing to npm, creating a release or a tag, and adding a dependency.\n\n## Changes\nA second agent, in a new session, reviews each change: false alarms, private data, anything that writes or connects. After you open\na pull request, fix failed checks and answer comments until it is green. A maintainer decides the merge.\n"
+    },
+    "CLAUDE.md": {
+      "path": "CLAUDE.md",
+      "size_bytes": 11,
+      "line_count": 1,
+      "truncated": false,
+      "excerpt": "@AGENTS.md\n"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 1341,
+      "line_count": 23,
+      "truncated": false,
+      "excerpt": "# Contributing\n\n`npm test` needs Node 18 or newer and nothing else. The rules of the code are in [AGENTS.md](AGENTS.md).\n\n## Report a false alarm\nThe most useful thing you can send. [Open an issue](https://github.com/AgentlyLabs/openfactory/issues) with the line it printed and\nthe text it read. A fix starts with a test that shows it.\n\n## Add an agent\nAdd `agents/<id>.md`, shaped like the others: how that agent does each row, from its current docs, and the JSON block the audit\nreads. That is all. The table in the README says \"Yes\" for an agent once someone has done all three setups with it, from the pasted sentence to the last audit,\nin a new session, and says so in the pull request.\n\n## Change the standard\nOpen an issue first, with a project where the standard was wrong or missed something. [MAINTAINING.md](MAINTAINING.md) says how a\nchange goes in, and [ROADMAP.md](ROADMAP.md) what comes next.\n\n## The check asks for `upkeep` or `tools`\nThe answers in `.openfactory.json` are older than 180 days. Look whether they still hold, then change the text or the day.\n\n## Change a page or a picture\nExamples in [docs/rows.md](docs/rows.md) and [docs/example.md](docs/example.md) are run by the tests, so change them like code. The diagrams come from one file:\nchange `docs/diagrams/build.mjs`, then run `node docs/diagrams/build.mjs`.\n"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 24550,
+      "line_count": 353,
+      "truncated": true,
+      "excerpt": "<p align=\"center\">\n  <a href=\"https://openfactory.agently.dev/film.mp4\"><img src=\"assets/film.webp\" width=\"100%\" alt=\"A small pink worker types openfactory in a terminal. Then five terminals stand side by side: Codex, Grok, Claude Code, OpenCode and Antigravity. They fold into one, and that one shows every chat.\"></a>\n</p>\n\n<h1 align=\"center\">OpenFactory</h1>\n\n<h3 align=\"center\">Made by <a href=\"https://agently.dev/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=openfactory\">Agently</a></h3>\n\n<h2 align=\"center\">The open standard for AI factories</h2>\n\n<p align=\"center\"><b>Running on the AI plans you already pay for.</b><br>Connect Claude Code, Codex, Grok and more in one terminal. One AI builds, another reviews, and you make the decisions.</p>\n\n<p align=\"center\"><b><a href=\"https://openfactory.agently.dev/film.mp4\">Watch the film</a></b> \u00b7 <b><a href=\"https://openfactory.agently.dev\">Try the live demo</a></b> \u00b7 <a href=\"#connect-your-ai\">Connect your AI</a> \u00b7 <a href=\"#start-here\">Set up a factory</a></p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/AgentlyLabs/openfactory/actions/workflows/test.yml\"><img src=\"https://github.com/AgentlyLabs/openfactory/actions/workflows/test.yml/badge.svg\" alt=\"Tests\"></a>\n  <a href=\"https://www.npmjs.com/package/@agentlylabs/openfactory\"><img src=\"https://img.shields.io/npm/v/@agentlylabs/openfactory?label=version\" alt=\"version\"></a>\n  <img src=\"https://img.shields.io/badge/dependencies-0-1A7A42\" alt=\"No dependencies\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-6550B5\" alt=\"MIT\"></a>\n</p>\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\"><a href=\"#connect-your-ai\"><img src=\"assets/accounts.webp\" width=\"100%\" alt=\"Two Claude accounts side by side, each with how much of the five hours and of the week is used\"></a><br><b>All your AI plans, one terminal</b><br>Claude Code, Codex, Grok and more, with as many accounts as your plans allow. See every limit, and choose who answers.<br><b><a href=\"#connect-your-ai\">Connect your AI</a></b></td>\n<td width=\"50%\" valign=\"top\"><a href=\"#turn-your-agents-into-a-factory\"><img src=\"assets/factory.webp\" width=\"100%\" alt=\"Four block characters on one conveyor belt: Find, Build, Check and Ship\"></a><br><b>Your own AI factory</b><br>One agent builds, your tests check, another agent reviews. Roles, workflows and limits are plain files you own.<br><b><a href=\"#turn-your-agents-into-a-factory\">Set up a factory</a></b></td>\n</tr>\n</table>\n\n```bash\nnpm install -g @agentlylabs/openfactory   # once\nopenfactory                               # from then on, anywhere\n```\n\nIt finds the AI tools you have and connects them. Already signed in? Then your first message is two key presses away.\n\n> **No terminal? Use [Agently Rooms](#agently-the-same-idea-for-your-whole-company).** The same idea for your whole team, with nothing to host. **[Try Agently for free](https://agently.dev/?utm_source=github&utm_medium=readme&utm_campaign=openfactory)**\n\n## Connect your AI\n\n**You already pay for Claude, ChatGPT or Grok. Now they work side by side.**\n\n<img src=\"assets/screen-accounts.png\" width=\"100%\" alt=\"The Accounts page with sample data: three Claude accounts, ChatGPT and Grok in one list, each with its plan and how much of the five hours and of the week is used. Below it, more about the chosen account.\">\n\n- **Several accounts of the same kind.** Work and private, or two plans, each with its own sign-in. Ones you have on this computer already are found, and one Enter adds them. Check what your plans allow first.\n- **Every limit at a glance.** What is used in five hours and in the week, when it starts again, and a warning before one runs out.\n- **Your sign-ins stay yours.** Each tool signs in by itself. OpenFactory never reads a password or a key, and needs no account of its own.\n\n| | Several accounts | Chat | What is used | Builds and reviews |\n|---|---|---|---|---|\n| **Claude Code** | \u2713 | \u2713 | \u2713 | \u2713 |\n| **Codex** | \u2713 | \u2713 | \u2713 | \u2713 |\n| **Grok Build** | \u2713 | \u2713 | \u2713 | With [a few lines of yours](docs/run.md#your-workers) |\n| **Antigravity CLI** | | \u2713 | \u2713 | With [a few lines of yours](docs/run.md#your-workers) |\n| **Gemini CLI** | \u2713 | In its own app | | With [a few lines of yours](docs/run.md#your-workers) |\n| **OpenCode** | | \u2713 | | With [a few lines of yours](docs/run.md#your-workers) |\n\nWe use the first two ourselves. The others follow their own docs, and we have not signed in with them yet.\n\n## Know what every agent is doing\n\n**The hard part of running five agents is noticing the one that went quiet.** Press `w` and see all of them in one list.\n\n<img src=\"assets/screen-who.png\" width=\"100%\" alt=\"The list Who is doing what with sample data: one Claude chat asks a question, one has shown no activity for 6 minutes, two agents are at work and one finished 70 minutes ago. Each says what it did last.\">\n\n- **Who needs you, who is quiet, who works.** With what each one did last, and how long ago.\n- **Hand over with one key.** Another account goes on, and knows what you said and what was done.\n- **You decide.** OpenFactory never stops an agent or changes the account by itself. [More](docs/good-to-know.md#when-an-agent-goes-quiet)\n\n## Turn your agents into a factory\n\n**OpenFactory is the open standard for AI factories.** A factory is a place where AI agents do the work and people make the decisions. It needs clear\nroles, a way for work to move, checks that can fail, and limits on what agents decide alone. You get these building blocks as plain files you own.\n\n**The software factory is the first one, and the one we're doubling down on:** agents build, check, review and ship, with any model and any coding agent.\n\n- **Builds with one AI, reviews with another.** Like Claude Code and Codex. What the review finds goes back to be fixed.\n- **Six building blocks, all yours.** [Roles, workflows, checks, limits, a standard and numbers](#what-an-ai-factory-is). Change a page, and it works that way.\n- **You keep the risky calls.** Money, a"
+    },
+    "package.json": {
+      "path": "package.json",
+      "size_bytes": 1074,
+      "line_count": 21,
+      "truncated": false,
+      "excerpt": "{\n  \"name\": \"@agentlylabs/openfactory\",\n  \"version\": \"1.22.0\",\n  \"description\": \"The open standard for AI factories: roles, workflows, checks, limits, a standard and numbers. It starts with software: sets up your software factory, tests it and shows how it runs.\",\n  \"type\": \"module\",\n  \"license\": \"MIT\",\n  \"author\": \"Agently (https://agently.dev)\",\n  \"homepage\": \"https://github.com/AgentlyLabs/openfactory\",\n  \"repository\": { \"type\": \"git\", \"url\": \"git+https://github.com/AgentlyLabs/openfactory.git\" },\n  \"publishConfig\": { \"access\": \"public\" },\n  \"bugs\": \"https://github.com/AgentlyLabs/openfactory/issues\",\n  \"keywords\": [\"coding-agents\", \"agents-md\", \"claude-code\", \"codex\", \"software-factory\", \"audit\"],\n  \"engines\": { \"node\": \">=18\" },\n  \"bin\": { \"openfactory\": \"src/cli.mjs\" },\n  \"files\": [\"src\", \"agents\", \"steps\", \"factories\", \"docs/factory.md\", \"docs/goals.md\", \"templates\", \"skills\", \".claude-plugin\", \"STANDARD.md\", \"CHANGELOG.md\"],\n  \"scripts\": {\n    \"test\": \"node --test\",\n    \"check\": \"node src/cli.mjs check\",\n    \"upkeep\": \"node scripts/upkeep.mjs\"\n  }\n}\n"
+    }
+  },
+  "workflow_samples": {
+    "test.yml": {
+      "path": ".github/workflows/test.yml",
+      "size_bytes": 782,
+      "line_count": 24,
+      "truncated": false,
+      "excerpt": "name: test\non:\n  push:\n    branches: [main]\n  pull_request:\npermissions:\n  contents: read\njobs:\n  test:\n    strategy:\n      fail-fast: false\n      matrix:\n        # Every pull request and so every release runs on all three. GitHub often has no Mac free and cancels the job, which\n        # would turn the badge of main red without a failed test, so a push to main runs on the other two.\n        os: ${{ fromJSON(github.event_name == 'push' && '[\"ubuntu-latest\", \"windows-latest\"]' || '[\"ubuntu-latest\", \"macos-latest\", \"windows-latest\"]') }}\n        node: [18, 22]\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@v6\n      - uses: actions/setup-node@v6\n        with:\n          node-version: ${{ matrix.node }}\n      - run: npm test\n      - run: npm run check\n"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-28T02:42:47Z",
+      "oldest": "2026-12-24T20:20:44Z"
+    },
+    "conventional_pct": 0.0,
+    "fix_revert_pct": 0.0,
+    "ai_coauthor_pct": 98.0,
+    "top_recent_authors": [
+      [
+        "AhmadAfterHours",
+        49
+      ],
+      [
+        "juno-kyojin",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "1e5b6665",
+        "date": "2026-12-28T02:42:47Z",
+        "author": "juno-kyojin",
+        "subject": "Comments in a CI file no longer move or hide the line that runs the tests (#33)",
+        "ai_signal": false
+      },
+      {
+        "sha": "4bee32e1",
+        "date": "2026-12-27T21:22:24Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.22.0: accounts take the names you give them",
+        "ai_signal": true
+      },
+      {
+        "sha": "24dfcb11",
+        "date": "2026-12-27T18:34:45Z",
+        "author": "AhmadAfterHours",
+        "subject": "The moving picture shows the screen of today",
+        "ai_signal": true
+      },
+      {
+        "sha": "5c8800b4",
+        "date": "2026-12-27T18:33:09Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.21.0: an agent that has a task cannot push",
+        "ai_signal": true
+      },
+      {
+        "sha": "adf5f0fd",
+        "date": "2026-12-27T17:11:31Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.20.0: accounts you are signed in to already are found",
+        "ai_signal": true
+      },
+      {
+        "sha": "8e84d6cd",
+        "date": "2026-12-27T15:37:29Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.19.0: a full chat, every command behind a slash, exact models",
+        "ai_signal": true
+      },
+      {
+        "sha": "cec530c1",
+        "date": "2026-12-27T14:15:40Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.18.0: know what every agent is doing",
+        "ai_signal": true
+      },
+      {
+        "sha": "38386930",
+        "date": "2026-12-27T04:12:10Z",
+        "author": "AhmadAfterHours",
+        "subject": "One short sentence to paste: Set up OpenFactory in this project",
+        "ai_signal": true
+      },
+      {
+        "sha": "7dcddff5",
+        "date": "2026-12-27T04:05:47Z",
+        "author": "AhmadAfterHours",
+        "subject": "README: the open standard for AI factories, running on your own plans",
+        "ai_signal": true
+      },
+      {
+        "sha": "056c5bd2",
+        "date": "2026-12-27T04:00:50Z",
+        "author": "AhmadAfterHours",
+        "subject": "README: manage all your AI subs, build your AI factory",
+        "ai_signal": true
+      },
+      {
+        "sha": "13558ce1",
+        "date": "2026-12-27T03:54:54Z",
+        "author": "AhmadAfterHours",
+        "subject": "README: turn your AI plans into a factory",
+        "ai_signal": true
+      },
+      {
+        "sha": "a99bb751",
+        "date": "2026-12-27T03:44:49Z",
+        "author": "AhmadAfterHours",
+        "subject": "Backspace deletes again; it typed a space everywhere you write",
+        "ai_signal": true
+      },
+      {
+        "sha": "912541b3",
+        "date": "2026-12-27T02:58:55Z",
+        "author": "AhmadAfterHours",
+        "subject": "README: one terminal in the headline, the factory right after it",
+        "ai_signal": true
+      },
+      {
+        "sha": "2c087d45",
+        "date": "2026-12-27T02:55:52Z",
+        "author": "AhmadAfterHours",
+        "subject": "README: all your AI plans, and your own AI factory, side by side",
+        "ai_signal": true
+      },
+      {
+        "sha": "85b3f03b",
+        "date": "2026-12-27T02:52:57Z",
+        "author": "AhmadAfterHours",
+        "subject": "README: what Agently is, and how the two connect",
+        "ai_signal": true
+      },
+      {
+        "sha": "5b929665",
+        "date": "2026-12-27T02:46:58Z",
+        "author": "AhmadAfterHours",
+        "subject": "README: all your AI plans in one terminal, with the film",
+        "ai_signal": true
+      },
+      {
+        "sha": "a27920cf",
+        "date": "2026-12-26T20:26:26Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.17.0: connect your AI, say what you want, see what you use",
+        "ai_signal": true
+      },
+      {
+        "sha": "60a7dcc8",
+        "date": "2026-12-26T18:24:45Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.16.0: watch agents work, decide on one page, reuse your team",
+        "ai_signal": true
+      },
+      {
+        "sha": "bcc18269",
+        "date": "2026-12-26T17:33:05Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.15.0: the screen says when a newer version is out",
+        "ai_signal": true
+      },
+      {
+        "sha": "51d7c975",
+        "date": "2026-12-26T17:22:58Z",
+        "author": "AhmadAfterHours",
+        "subject": "1.14.0: the whole way from one screen",
+        "ai_signal": true
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "AhmadAfterHours",
+      "contributions": 67
+    },
+    {
+      "login": "juno-kyojin",
+      "contributions": 1
+    }
+  ],
+  "recent_releases": []
+}

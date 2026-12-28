@@ -1,6 +1,8 @@
-# Chunk 8 (proposed): New-Tool Scan Intake, 2026-12-14
+# Chunk 8: New-Tool Scan Intake, 2026-12-14
 
-These are entries added by the weekly new-tool scan on 2026-12-14. They have not been reviewed by the three-model panel or folded into the synthesis, so `synthesis/`, `distribution/` and the headline 38-repo counts and star sum (3,062,987) are **unchanged**. Accepting them would make the study 42 repos and add 328,830★ (as of 2026-12-14), most of it from `hermes-agent`.
+> **Accepted 2026-12-28:** PRs #5, #6 and #7 were merged, so Chunks 8–10 are part of the study. The headline is now 51 repos (50 star-counted) and 4,037,015 combined stars. The synthesis and distribution material still describe the 38-repo set.
+
+These are entries added by the weekly new-tool scan on 2026-12-14. They have not been reviewed by the three-model panel or folded into the synthesis, so `synthesis/` and `distribution/` still describe the earlier 38-repo set. They were accepted into the study on 2026-12-28, and the headline is now 51 repos and 4,037,015 combined stars. They add 328,830★ (as of 2026-12-14), most of it from `hermes-agent`.
 
 Three of the four are launch apps in Google's AI Ultra third-party coding-agent pilot, [announced 2026-12-09](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) (the other launch apps, `opencode`, `pi` and `openclaw`, are already in the study; no public source repository was found for `Amp`). The fourth, `microsoft/FreeHand`, is a research harness that argues against most of what the other harnesses do.
 
@@ -11,7 +13,7 @@ Three of the four are launch apps in Google's AI Ultra third-party coding-agent 
 | `microsoft/FreeHand` | 11,512 | MIT | Minimal one-tool research harness (Chunk 2 counterpoint) | [freehand.md](freehand.md) |
 | `vercel-labs/fx` | 4,332 | Apache-2.0 | Embeddable native Zig harness (Chunk 2 peer) | [fx.md](fx.md) |
 
-Combined stars of the proposed entries: **328,830**.
+Combined stars of the Chunk 8 entries: **328,830**.
 
 ## Quick contrasts
 - **Instruction size:** `FreeHand` keeps `AGENTS.md` to 3.7 KB, and `hermes-agent` caps its hub at 12k characters with a script. `oh-my-pi` is 31 KB, and `fx` is 78 KB plus a separate `RULES.md`, the largest in the study.
