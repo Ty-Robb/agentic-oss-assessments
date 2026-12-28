@@ -1,0 +1,659 @@
+{
+  "repo": "NousResearch/hermes-agent",
+  "meta": {
+    "description": "The agent that grows with you",
+    "homepage": "https://hermesagent.com",
+    "license": "NOASSERTION",
+    "stars": 271873,
+    "forks": 62484,
+    "open_issues": 55990,
+    "archived": false,
+    "created_at": "2025-07-22T22:22:28Z",
+    "pushed_at": "2026-12-14T07:36:13Z",
+    "default_branch": "main",
+    "topics": [
+      "ai",
+      "ai-agent",
+      "ai-agents",
+      "anthropic",
+      "chatgpt",
+      "claude",
+      "claude-code",
+      "codex",
+      "hermes",
+      "hermes-agent",
+      "llm",
+      "nous-research",
+      "openai"
+    ]
+  },
+  "languages": {
+    "Python": 154999804,
+    "TypeScript": 64755450,
+    "JavaScript": 3944306,
+    "CSS": 1352537,
+    "Shell": 920137,
+    "MDX": 773170,
+    "PowerShell": 662197,
+    "TeX": 434546,
+    "Rust": 308900,
+    "Nix": 262961,
+    "HTML": 185467,
+    "BibTeX Style": 156486,
+    "DIGITAL Command Language": 52148,
+    "Dockerfile": 46599,
+    "Objective-C": 16350,
+    "C": 10890,
+    "Just": 9357,
+    "C#": 8902,
+    "AutoHotkey": 8830,
+    "Go Template": 2740,
+    "Batchfile": 1145,
+    "Makefile": 1054,
+    "Roff": 864,
+    "Io": 488,
+    "Ruby": 230,
+    "Perl": 140,
+    "BitBake": 95,
+    "C++": 87,
+    "Berry": 83,
+    "Charity": 71,
+    "Erlang": 64,
+    "xBase": 56,
+    "NewLisp": 45,
+    "QMake": 25,
+    "LOLCODE": 17,
+    "Common Lisp": 16,
+    "RenderScript": 14,
+    "Standard ML": 13,
+    "Nu": 10,
+    "IL Assembly": 9
+  },
+  "structure": {
+    "root": [
+      ".coderabbit.yaml",
+      ".dockerignore",
+      ".env.example",
+      ".envrc",
+      ".gitattributes",
+      ".github/",
+      ".gitignore",
+      ".hadolint.yaml",
+      ".mailmap",
+      ".npmrc",
+      ".nvmrc",
+      ".oxfmtrc.json",
+      ".python-version",
+      "AGENTS.md",
+      "CONTRIBUTING.es.md",
+      "CONTRIBUTING.md",
+      "Dockerfile",
+      "LICENSE",
+      "README.es.md",
+      "README.md",
+      "README.ur-pk.md",
+      "README.zh-CN.md",
+      "SECURITY.es.md",
+      "SECURITY.md",
+      "SOUL.md",
+      "acp_adapter/",
+      "activate",
+      "activate.fish",
+      "activate.ps1",
+      "agent/",
+      "approval/",
+      "apps/",
+      "assets/",
+      "batch_runner.py",
+      "bots/",
+      "browser/",
+      "cli-config.yaml.example",
+      "cli.py",
+      "contributors/",
+      "cron/",
+      "docker-compose.windows.yml",
+      "docker-compose.yml",
+      "docker/",
+      "evals/",
+      "flake.lock",
+      "flake.nix",
+      "gateway/",
+      "hermes",
+      "hermes_agent/",
+      "hermes_bootstrap.py",
+      "hermes_cli/",
+      "hermes_constants.py",
+      "hermes_constants_scratch.py",
+      "hermes_constants_scratch_detach.py",
+      "hermes_constants_scratch_stuck.py",
+      "hermes_dir_acl.py",
+      "hermes_logging.py",
+      "hermes_platform/",
+      "hermes_scope.py",
+      "hermes_startup_watchdog.py",
+      "hermes_state.py",
+      "hermes_state_common.py",
+      "hermes_state_loop_guard.py",
+      "hermes_state_registry.py",
+      "hermes_time.py",
+      "hermes_yaml.py",
+      "justfile",
+      "lefthook.yml",
+      "lineage_adoption.py",
+      "locales/",
+      "model_tools.py",
+      "nix/",
+      "optional-skills/",
+      "oxlint.config.shared.mts",
+      "package.json",
+      "persistence/",
+      "persistence_assembly.py",
+      "plugin-catalog/",
+      "plugins/",
+      "pm/",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "process_identity.py",
+      "providers/",
+      "pyproject.toml",
+      "registration_lifecycle.py",
+      "ruff.toml",
+      "run_agent.py",
+      "scripts/",
+      "session_keys.py",
+      "session_rescue.py",
+      "session_retention.py",
+      "session_rules/",
+      "setup-hermes.ps1",
+      "setup-hermes.sh",
+      "setup.py",
+      "skills/",
+      "speech/",
+      "sqlite_support.py",
+      "storage_errors.py",
+      "storage_limits.py",
+      "storage_space.py",
+      "storage_user_copy.py",
+      "terminal_backends/",
+      "tests-js/",
+      "tests/",
+      "tools/",
+      "toolset_distributions.py",
+      "toolsets.py",
+      "trajectory_compressor.py",
+      "tui_gateway/",
+      "ui-tui/",
+      "utils/",
+      "uv.lock",
+      "web/",
+      "website/"
+    ],
+    "workflows": [
+      "archive-inputs.yml",
+      "bootstrap-installer-build.yml",
+      "bootstrap-installer.yml",
+      "canary-e2e.yml",
+      "canary-release.yml",
+      "catalog-core-imports.yml",
+      "catalog-dead-repos.yml",
+      "catalog-tests.yml",
+      "ci-review-comment.yml",
+      "ci.yaml",
+      "codeql-canaries.yml",
+      "codeql.yml",
+      "deploy-site.yml",
+      "desktop-bundle-smoke.yml",
+      "desktop-bundled-release.yml",
+      "desktop-deps-warm.yml",
+      "desktop-release-linux.yml",
+      "desktop-release-publish.yml",
+      "desktop-release-win32-bundle.yml",
+      "docker-preview.yml",
+      "docker.yml",
+      "docs-search-monitor.yml",
+      "docs-site-checks.yml",
+      "e2e-desktop-core.yml",
+      "e2e-desktop-update.yml",
+      "install-e2e-macos-bundled.yml",
+      "install-e2e-macos-run.yml",
+      "install-e2e-red.yml",
+      "install-e2e-run.yml",
+      "install-e2e-windows-bundled.yml",
+      "install-e2e-windows-run.yml",
+      "install-e2e.yml",
+      "js-autofix.yml",
+      "js-tests.yml",
+      "label-rerun.yml",
+      "lint.yml",
+      "live-providers.yml",
+      "nix.yml",
+      "osv-scanner.yml",
+      "plugin-catalog-ci.yml",
+      "plugin-catalog-review-relay.yml",
+      "plugin-catalog-trusted-tier.yml",
+      "pm-bundle.yml",
+      "remote-backends.yml",
+      "repo-guards.yml",
+      "rust-tests.yml",
+      "sandbox-image.yml",
+      "skills-index-freshness.yml",
+      "skills-index.yml",
+      "stable-release-publication.yml",
+      "stable-release.yml",
+      "termux-verify.yml",
+      "tests-os.yml",
+      "tests.yml",
+      "windows-bundle-sdk.yml",
+      "windows-desktop-attach-e2e.yml",
+      "windows-install-update-e2e.yml",
+      "windows-venv-e2e.yml"
+    ],
+    "docs": [],
+    "docs_count": 0,
+    "agents_dir": [],
+    "agents_skills": [],
+    "claude_dir": [],
+    "cursor_dir": [],
+    "evals_dir": [
+      "__init__.py",
+      "acp_empty_session_wire.py",
+      "anthropic_proxy_thinking_replay.py",
+      "api_delegation_http_probe.py",
+      "api_delegation_sync_probe.py",
+      "approval_deny_dispatch.py",
+      "auth_pool_controls.py",
+      "auxiliary_resource_exhausted.py",
+      "botmode-dm-delivery/",
+      "botmode-dm-matrix/",
+      "browser_use/",
+      "child_cache_marker/",
+      "cli_deferred_notice.py",
+      "cli_fallback_add_picker_error.py",
+      "codebase_navigability/",
+      "codex_echo/",
+      "codex_masked_replay_review.py",
+      "compaction/",
+      "completion_backlog_probe.py",
+      "core_tool_deferral/",
+      "cron_error_diagnostics.py",
+      "cron_timeout_fork_race.py",
+      "dashboard_auth/",
+      "delegation_group_schema/",
+      "delegation_grouping/",
+      "delivery_flood_wire.py",
+      "desktop-pane-fixture/",
+      "desktop-reap-clock-pressure.cjs",
+      "desktop_bug_campaign/",
+      "desktop_gateway_ticket_native/",
+      "desktop_mcp_oauth/",
+      "fanout_resource_bench.py",
+      "gateway/",
+      "gateway_completion/",
+      "gateway_failure_ownership/",
+      "gateway_status_render/",
+      "gemini_type_array_probe.py",
+      "goal_command_parity.py",
+      "heartbeat_idle_wire.py",
+      "hosted_attachment_transfer/",
+      "kanban_graph_identity.py",
+      "kanban_pr_acceptance_live.py",
+      "kanban_scope_probe.py",
+      "key_cmd_picker_live.py",
+      "liveness/",
+      "mcp_device_flow.py",
+      "native_compaction/",
+      "openrouter_pkce_ab/",
+      "output_caps_local_capture.py",
+      "output_caps_scope.md",
+      "output_caps_surfaces.py",
+      "plugin_isolation/",
+      "postmortem/",
+      "prefix_rediet/",
+      "process_result_receipt_probe.py",
+      "prompt_footprint/",
+      "provider_fallback/",
+      "provider_wire/",
+      "providers/",
+      "readtool/",
+      "reasoning_replay/",
+      "schema_dedupe/",
+      "session_search_schema/",
+      "session_snapshot_removal.py",
+      "shared_gateway/",
+      "sibling_prompt_cache/",
+      "slack_stream_wire_contract.py",
+      "subagent_process_handoff/",
+      "token_accounting/",
+      "tool_search/",
+      "toolperf_abeval/",
+      "tts_connections_deferral/",
+      "update_check_ssh_pty.py",
+      "update_obligation_identity.py",
+      "update_pipeline/",
+      "update_streaming/",
+      "update_unit_client_budget.py",
+      "vault_fill_live_e2e.py",
+      "webhook_auth/"
+    ]
+  },
+  "key_files": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "size_bytes": 11988,
+      "line_count": 171,
+      "truncated": false,
+      "excerpt": "# Hermes Agent - Development Guide\n\nThis root file is a hub: what applies everywhere, then a routing table. Each area's `AGENTS.md`\nloads automatically when you work in that directory; read it before editing there.\n`python scripts/check` caps this file at 12k chars and every root-to-area chain at 30k: long form\ngoes in `apps/docs/content/en/developer-guide/`.\n\n**Never give up on the right solution.**\n\n## What Hermes Is\n\nHermes is a personal AI agent that runs one agent core across a CLI, a TUI, an Electron desktop\napp, a web dashboard, ACP editors and a messaging gateway (25+ platform plugins). It is extended\nthrough **plugins and skills**, not by growing the core.\n\nTwo invariants shape almost every design decision and are the lens for reviewing any change:\n\n- **Per-conversation prompt caching is sacred.** Mutating past context, swapping toolsets,\n  reloading memories or rebuilding the system prompt mid-conversation breaks the cached prefix and\n  multiplies the user's cost; the ONE exception is context compression. Slash commands that change\n  system-prompt state defer to the next session, with an opt-in `--now` (`/skills install --now`).\n- **The core is a narrow waist; capability lives at the edges.** Every model tool is sent on\n  every API call, so the bar for a new *core* tool is high. New capability should arrive as a\n  CLI command + skill, a service-gated tool, or a plugin \u2014 not as core surface.\n\nA change to the stock system prompt or `tools[]` fails `tests/ci/test_prompt_surface.py` until\n`scripts/ci/prompt_surface.py render` is committed with it, and that snapshot\n(`tests/fixtures/prompt_surface/`) needs a hermes-agent-core approval to merge.\n\n## Contribution rubric\n\nThe project's intent layer, for contributors and for the triage sweeper (which may only close on\n`implemented_on_main`, `cannot_reproduce` or `incoherent`; taste-based closes are a maintainer's\ncall, and when in doubt a PR stays open). Long form with examples:\n`apps/docs/content/en/developer-guide/contributing.md` \u00a7 Contribution rubric.\n\n**Wanted:** real bug fixes (repro on `main`, the exact line, the whole class incl. sibling paths);\nreach at the edges (adapters, providers, models, UI features) wired into the existing setup UX;\ngod-file \u2192 module refactors; extending before duplicating (3+ PRs in one category \u2192 an ABC +\norchestrator); behaviour-contract tests; E2E with real imports against a temp `HERMES_HOME` for\nresolution, config, security and I/O changes; salvage by cherry-pick so authorship survives.\n\n**Rejected even when well-built:** hooks with no concrete consumer; new `HERMES_*` env vars for\nnon-secret config (`.env` is secrets only, behaviour goes in `config.yaml`); a new core tool when\nterminal + file or a skill already does the job; `offset`/`limit` pagination on instructional tools;\n\"fixes\" that destroy the feature they secure; outbound telemetry without an opt-in gate;\nchange-detector tests; plugins that touch core files; third-party products in the core tree (ship a\nstandalone plugin repo).\n\n**Before you call it a bug,** verify the claim AND the intent (`git log -p -S \"<symbol>\"`): the\nisolation is often the design (profiles are islands on purpose), an absence can be load-bearing,\nand a fix that cannot point to the line where the bug manifests has an unverified premise.\n\n**Security:** `SECURITY.md` is the scope authority. A \u00a73.1 finding goes private (GitHub Security\nAdvisories or security@nousresearch.com), never into a public issue, PR, commit or comment; \u00a73.2\nhardening is ordinary public work. Name the \u00a72 boundary crossed, with a repro on `main`.\n\n**Footprint ladder** (take the highest rung that solves it): extend existing code \u2192 CLI command +\nskill \u2192 service-gated tool (`check_fn` answers reachability/opt-in, never per-session surface) \u2192\nplugin \u2192 MCP server in the catalog \u2192 new core tool (fundamental, broadly useful, unreachable\notherwise).\n\n## Development Environment\n\n`source ./activate` (`activate.fish`, `activate.ps1`) provisions and activates the PM environment; pick an isolated `HERMES_HOME`/`HERMES_RUNTIME_DIR` first\n(`apps/docs/content/en/reference/package-management.md#developer-workflow`). Tests need the separate test\nenvironment in `CONTRIBUTING.md`. **`python scripts/check`** (`just check`) runs every blocking\nlint check CI runs, with CI's pinned tools; `--install-hook pre-push` runs it on every push (re-run\nafter pulling to refresh the hook). `just` lists every developer command (lefthook calls the same\nrecipes); a new command is a `scripts/` file plus a recipe. The `HX0xx`/`PS-P0x` rules and their\nfixes are in `scripts/code_health/config.py`; `# noqa` does not waive a finding,\n`# health: allow <RULE> -- <why>` does.\n\n## Project Structure\n\nThe filesystem is canonical. Load-bearing entry points:\n\n```\nhermes-agent/\n\u251c\u2500\u2500 run_agent.py          # AIAgent facade; the turn loop lives in agent/turn_*.py\n\u251c\u2500\u2500 cli.py                # HermesCLI (REPL, slash dispatch) + hermes_cli/cli_*_mixin.py\n\u251c\u2500\u2500 persistence/          # storage interface and its sqlite/ backend\n\u251c\u2500\u2500 hermes_constants.py   # get_hermes_home(), display_hermes_home() \u2014 profile-aware paths\n\u251c\u2500\u2500 scripts/              # check, run_tests.sh, code_health/, ci/\n\u251c\u2500\u2500 evals/                # live-model A/B and probe harnesses\n\u2514\u2500\u2500 apps/docs/            # Fumadocs docs app\n```\n\n**User state:** `~/.hermes/config.yaml` (settings), `.env` (secrets only), `logs/` (`hermes logs`);\nall profile-aware via `get_hermes_home()`.\n\n### Packages and Python shape\n\nA topic that outgrows its file becomes a folder: `<stem>/__init__.py` is the **facade** (its\ndocstring names each module's job, `__all__` is the surface, PEP 562 `__getattr__` only for a\nmeasured startup cost or import hazard it names; no behaviour; `tools/connectors/` is the model),\n`<stem>/<topic>.py` holds the code. Flat `<stem>_<topic>.py` siblings (`gateway/run.py`,\n`cron/scheduler.py`) stay until touched; add none unless an area AGENTS.md still prescribes one\n(`tui_gateway` RPC methods, `tools/` backends). A family folder keeps its ABC/Protocol, one module\nper variant and a name \u2192 variant table (`terminal_backends/`, its table still in\n`backends.py`). Tool folders register from `tool.py`; tests mirror folders.\n\n- **Find code by topic:** `search_files` for `def name` in `<stem>/` and `<stem>_*.py`, not the facade.\n- **Imports go at module top:** topic modules import one another, never the facade; a cycle means\n  a shared name belongs in a lower module. Patch where the name is looked up.\n- **Size and complexity are ratcheted per unit:** new functions CC \u2264 20, \u2264 300 lines, nesting \u2264 6;\n  files \u2264 2,000 lines; units already over may only go down (move code into `<stem>/`).\n- **Shape:** code imports on 3.11 (no PEP 695 syntax); import has no side effect but tool registration\n  and `hermes_constants`' retired-profile-home audit hook (no I/O, threads, config or env reads); input is parsed where it enters into a frozen dataclass, `Enum`,\n  `Literal` or the area's wire model (Pydantic in `tui_gateway`); one return shape per function;\n  dispatch by table, not `if name ==` ladders; collaborators are objects, not mixins; no module\n  constant kept only for tests to patch.\n- **No re-export shims for internal moves;** internal paths are not API. Moving a symbol means\n  fixing its docs in the same PR (search `apps/docs`, `skills/`, every `AGENTS.md`).\n\n## Rules that apply everywhere\n\n- **No defensive clutter:** no wrappers or `try/except: pass` around code that cannot fail, no flags\n  nobody sets, no dead code wired in without E2E proof. Comments keep the WHY, cut the WHAT.\n- **Never infer process identity from argv substrings;** use\n  `gateway.status.looks_like_gateway_command_line` / `hermes_cli.update_cmd._hermes_holder_subcommand`\n  (HX003).\n- **Never hardcode `~/.hermes`:** `get_hermes_home()` for paths, `display_hermes_home()` for text\n  (HX001). `_get_profiles_root()` is HOME-anchored on purpose.\n- **One process serves many profiles.** Code that runs outside a turn (boot probes, eviction,\n  tickers, deferred callbacks, RPC methods, thread hops, child spawns) binds the owning profile scope\n  explicitly; `os.environ`, module globals and import-time values hold the launch profile's, so an\n  unbound read is a silent default-profile leak. Binding points and seams: `gateway/AGENTS.md`\n  \u00a7 Profile scope (HX002/HX004/HX005/HX012, PS-P05/P06).\n- **Machine facts and executable lookup go through `hermes_platform`.**\n- **Dependencies carry upper bounds** (`>=floor,<next_major`; git URLs and Actions pinned to a SHA);\n  after editing `pyproject.toml` run `hermes pm lock` and commit `uv.lock`; never mutate a Hermes\n  environment with raw pip/uv.\n- **TypeScript (desktop, TUI):** feature-owned nanostores over threaded state, thin route roots,\n  narrow hooks and colocated action modules, `interface` for props and shared shapes, table-driven\n  dispatch over condition ladders; desktop keeps routes in `src/app`, atoms in `src/store`, pure\n  helpers in `src/lib`.\n- **Don't add core/plugin crossings:** core never imports a specific bundled plugin, and plugins\n  use only the published plugin API (`hermes_cli/data/plugin_api.json`, `ctx`). Existing crossings\n  are baselined; `scripts/boundary_lint.py` fails the test suite (not `scripts/check`) on new ones.\n- **A new config key or slash command ships with its docs** (`tests/ci/test_docs_drift.py`).\n- **Commits and PRs:** rebase onto `main` before merging (a squash from a stale branch silently\n  reverts newer fixes); 1\u20132 invariant tests per fix, proven red on the base.\n- **Tests:** always `scripts/run_tests.sh`, never bare `pytest`; behaviour contracts (and\n  Hypothesis for property/stateful contracts), never change-detectors or source-reading tests;\n  OS-specific code runs on that OS via `@pytest.mark.platforms(...)`, never by faking\n  `sys.platform`; never write to `~/.hermes/`.\n\n## Routing Table\n\n| Area | Read | Covers |\n|---|---|---|\n| `run_agent.py`, `agent/` | `agent/AGENTS.md` | turn phases, message-flow invariants, compression, model/aux resolution, i18n |\n| `cli.py`, `hermes_cli/` | `hermes_cli/AGENTS.md` | CLI mixins, slash registry, config system, skins, `hermes update`, profiles / multiplex |\n| `gateway/` | `gateway/AGENTS.md` | adapters, message guards, streaming, notifications, token locks, \u00a7 Profile scope |\n| `plugins/platforms/` new adapter | `gateway/platforms/ADDING_A_PLATFORM.md` | step-by-step adapter guide |\n| `tools/` | `tools/AGENTS.md` | adding tools, registry, toolsets, delegation, session-scoped surface tools |\n| `plugins/`, `hermes_cli/plugins*.py` | `plugins/AGENTS.md` | plugin kinds, native compat contract, in-tree policy, boundary lint |\n| `plugin-catalog/` | `plugin-catalog/README.md` | catalog admission rules (mirrored in the developer guide; keep identical) |\n| `tui_gateway/`, `ui-tui/` | `tui_gateway/AGENTS.md` | process model, JSON-RPC transport, slash flow |\n| `web/`, `hermes_cli/web_routers/` | `web/AGENTS.md` | dashboard embeds the real TUI |\n| `apps/desktop/` | `apps/desktop/AGENTS.md`, `apps/desktop/src/AGENTS.md` | state authority, gateway backend contract, slash palette, Bot Mode |\n| `skills/`, `optional-skills/`, `agent/curator*.py` | `skills/AGENTS.md` | frontmatter, authoring standards, curator |\n| `cron/`, kanban | `cron/AGENTS.md` | scheduler invariants, job fields, kanban dispatcher |\n| `tests/` | `tests/AGENTS.md` | runner, placement, Hypothesis, OS markers, `wine2e`, banned shapes |\n| `pm/`, `pyproject.toml` | `pm/AGENTS.md` | pinning policy, PM-owned environments, release-age rule |\n| `hermes_platform/` | `hermes_platform/AGENTS.md` | host facts, resolvers |\n| `acp_adapter/` | `apps/docs/content/en/developer-guide/acp-internals.md` | ACP server for editors |\n| `providers/` | `providers/README.md` | `ProviderProfile` registry and ABC |\n\nPR workflow: `CONTRIBUTING.md` (maintainers: the `hermes-agent-dev` skill, not shipped here).\n"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 62759,
+      "line_count": 1105,
+      "truncated": true,
+      "excerpt": "# Contributing to Hermes Agent\n\nThank you for contributing to Hermes Agent! This guide covers everything you need: setting up your dev environment, understanding the architecture, deciding what to build, and getting your PR merged.\n\n---\n\n## Contribution Priorities\n\nWe value contributions in this order:\n\n1. **Bug fixes** \u2014 crashes, incorrect behavior, data loss. Always top priority.\n2. **Cross-platform compatibility** \u2014 macOS, different Linux distros, and WSL2 on Windows. We want Hermes to work everywhere.\n3. **Security hardening** \u2014 shell injection, prompt injection, path traversal, privilege escalation. See [Security](#security-considerations).\n4. **Performance and robustness** \u2014 retry logic, error handling, graceful degradation.\n5. **New skills** \u2014 but only broadly useful ones. See [Should it be a Skill or a Tool?](#should-it-be-a-skill-or-a-tool)\n6. **New tools** \u2014 rarely needed. Most capabilities should be skills. See below.\n7. **Documentation** \u2014 fixes, clarifications, new examples.\n\n---\n\n## Before You Start: Search First\n\nA quick search before you build saves your time and keeps the PR queue clean \u2014 duplicates are common here, so it's worth a minute up front.\n\n- **Search both open *and* merged PRs and issues** for your topic or error symptom \u2014 the duplicate-check in the PR template fires at review time, after you've already done the work:\n  ```bash\n  gh search issues --repo NousResearch/hermes-agent \"<your terms>\"\n  gh search prs --repo NousResearch/hermes-agent --state all \"<your terms>\"\n  ```\n  Or use the web UI: [issues](https://github.com/NousResearch/hermes-agent/issues?q=) \u00b7 [PRs (all states)](https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr).\n- **The issue tracker can lag the code.** Many requested features are already implemented in-tree, so also search the source (`search_files`, or your editor's grep) for the capability before proposing it.\n- **If an open PR already addresses it**, consider reviewing or improving that one instead of opening a competing duplicate.\n- **For larger work**, comment on the issue to signal you're working on it, so others don't start the same thing.\n\nRelated: #38284 covers the agent-side analog \u2014 Hermes itself checking existing issues and PRs before deep self-troubleshooting. This section is the human-contributor complement.\n\n---\n\n## Should it be a Skill or a Tool?\n\nThis is the most common question for new contributors. The answer is almost always **skill**.\n\n### Make it a Skill when:\n\n- The capability can be expressed as instructions + shell commands + existing tools\n- It wraps an external CLI or API that the agent can call via `terminal` or `web_extract`\n- It doesn't need custom Python integration or API key management baked into the agent\n- Examples: arXiv search, git workflows, Docker management, PDF processing, email via CLI tools\n\n### Make it a Tool when:\n\n- It requires end-to-end integration with API keys, auth flows, or multi-component configuration managed by the agent harness\n- It needs custom processing logic that must execute precisely every time (not \"best effort\" from LLM interpretation)\n- It handles binary data, streaming, or real-time events that can't go through the terminal\n- Examples: browser automation (Browserbase session management), TTS (audio encoding + platform delivery), vision analysis (base64 image handling)\n\n### Should the Skill be bundled?\n\nBundled skills (in `skills/`) ship with every Hermes install. They should be **broadly useful to most users**:\n\n- Document handling, web research, common dev workflows, system administration\n- Used regularly by a wide range of people\n\nIf your skill is official and useful but not universally needed (e.g., a paid service integration, a heavyweight dependency), put it in **`optional-skills/`** \u2014 it ships with the repo but isn't activated by default. Users can discover it via `hermes skills browse` (labeled \"official\") and install it with `hermes skills install` (no third-party warning, built-in trust).\n\nIf your skill is specialized, community-contributed, or niche, it's better suited for a **Skills Hub** \u2014 upload it to a skills registry and share it in the [Nous Research Discord](https://discord.gg/NousResearch). Users can install it with `hermes skills install`.\n\n---\n\n## Memory Providers: Ship as a Standalone Plugin\n\n**We are no longer accepting new memory providers into this repo.** `plugins/memory/` holds no providers any more (byterover and retaindb moved to the Hermes Labs plugins in November 2026), and the former in-tree providers hindsight, honcho, supermemory, mem0, openviking and holographic now ship from the plugin catalog. If you want to add a new memory backend, publish it as a **standalone plugin repo** that users install into `~/.hermes/plugins/` (or via a pip entry point).\n\nStandalone memory plugins:\n\n- Implement the same `MemoryProvider` ABC (`agent/memory_provider.py`) \u2014 `sync_turn`, `prefetch`, `shutdown`, and optionally `post_setup(hermes_home, config)` for setup-wizard integration\n- Use the same discovery system \u2014 `discover_memory_providers()` picks them up from user/project plugin directories and pip entry points\n- Integrate with `hermes memory setup` via `post_setup()` \u2014 no need to touch core code\n- Can register their own CLI subcommands via `register_cli(subparser)` in a `cli.py` file\n- Get all the same lifecycle hooks and config plumbing as in-tree providers\n\nPRs that add a new directory under `plugins/memory/` will be closed with a pointer to publish the provider as its own repo.\n\nThis isn't a quality bar \u2014 it's a coupling-and-maintenance decision. Memory providers are the most common plugin type and they shouldn't all live in this tree.\n\n---\n\n## Third-Party Product Integrations: Ship as a Standalone Plugin\n\nThe same rule extends to **any plugin that integrates someone else's product or project** \u2014 observability/metrics backends, vendor SaaS connectors, analytics dashboards, paid-service tie-ins, and similar third-party integrations. **These do no"
+    },
+    "README.md": {
+      "path": "README.md",
+      "size_bytes": 17770,
+      "line_count": 245,
+      "truncated": true,
+      "excerpt": "<p align=\"center\">\n  <img src=\"assets/banner.png\" alt=\"Hermes Agent\" width=\"100%\">\n</p>\n\n# Hermes Agent \u2624\n<p align=\"center\">\n  <a href=\"https://hermes-agent.nousresearch.com/\">Hermes Agent</a> | <a href=\"https://hermes-agent.nousresearch.com/\">Hermes Desktop</a>\n</p>\n<p align=\"center\">\n  <a href=\"https://hermes-agent.nousresearch.com/docs/\"><img src=\"https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge\" alt=\"Documentation\"></a>\n  <a href=\"https://discord.gg/NousResearch\"><img src=\"https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Discord\"></a>\n  <a href=\"https://github.com/NousResearch/hermes-agent/blob/main/LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-green?style=for-the-badge\" alt=\"License: MIT\"></a>\n  <a href=\"https://nousresearch.com\"><img src=\"https://img.shields.io/badge/Built%20by-Nous%20Research-blueviolet?style=for-the-badge\" alt=\"Built by Nous Research\"></a>\n  <a href=\"README.zh-CN.md\"><img src=\"https://img.shields.io/badge/Lang-\u4e2d\u6587-red?style=for-the-badge\" alt=\"\u4e2d\u6587\"></a>\n  <a href=\"README.ur-pk.md\"><img src=\"https://img.shields.io/badge/Lang-\u0627\u0631\u062f\u0648-green?style=for-the-badge\" alt=\"\u0627\u0631\u062f\u0648\"></a>\n  <a href=\"README.es.md\"><img src=\"https://img.shields.io/badge/Lang-Espa\u00f1ol-orange?style=for-the-badge\" alt=\"Espa\u00f1ol\"></a>\n</p>\n\n**The self-improving AI agent built by [Nous Research](https://nousresearch.com).** It's the only agent with a built-in learning loop \u2014 it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop \u2014 talk to it from Telegram while it works on a cloud VM.\n\nUse any model you want \u2014 [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://hermes-agent.nousresearch.com/docs/integrations/providers). Switch with `hermes model` \u2014 no code changes, no lock-in.\n\n<table>\n<tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>\n<tr><td><b>Lives where you do</b></td><td>Telegram, Discord, Slack, WhatsApp, Signal, and CLI \u2014 all from a single gateway process. Voice memo transcription, cross-platform conversation continuity.</td></tr>\n<tr><td><b>A closed learning loop</b></td><td>Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use. FTS5 session search with LLM summarization for cross-session recall. <a href=\"https://github.com/plastic-labs/honcho\">Honcho</a> dialectic user modeling. Compatible with the <a href=\"https://agentskills.io\">agentskills.io</a> open standard.</td></tr>\n<tr><td><b>Scheduled automations</b></td><td>Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits \u2014 all in natural language, running unattended.</td></tr>\n<tr><td><b>Delegates and parallelizes</b></td><td>Spawn isolated subagents for parallel workstreams. In Desktop, choose their provider, model, and limits under Settings \u2192 Model \u2192 Subagents, then Apply the complete route. Write Python scripts that call tools via RPC, collapsing multi-step pipelines into zero-context-cost turns.</td></tr>\n<tr><td><b>Runs anywhere, not just your laptop</b></td><td>Six built-in terminal backends \u2014 local, Docker, SSH, Modal, Daytona, and Vercel Sandbox \u2014 plus plugin backends such as Singularity/Apptainer. Daytona and Modal offer serverless persistence \u2014 your agent's environment hibernates when idle and wakes on demand, costing nearly nothing between sessions. Run it on a $5 VPS or a GPU cluster.</td></tr>\n<tr><td><b>Research-ready</b></td><td>Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.</td></tr>\n</table>\n\n---\n\n## Quick Install\n\n### Linux, macOS, WSL2\n\n```bash\ncurl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash\n```\n\n### Windows (native, PowerShell)\n\n> **Heads up:** Native Windows runs Hermes without WSL \u2014 CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/hermes-agent/issues).\n\nRun this in PowerShell:\n\n```powershell\niex (irm https://hermes-agent.nousresearch.com/install.ps1)\n```\n\nThe source installer delegates Python 3.14, Node.js, npm, pnpm, ripgrep, FFmpeg,\nand Python dependencies to PM. If Git is absent, it stages the verified Git\nfor Windows archive in Hermes' tool store. It does not replace your system Git.\nSee [installation methods](https://hermes-agent.nousresearch.com/docs/getting-started/installation)\nfor the separate MSIX/App Installer package and its update ownership.\n\n> **Android / Termux:** A signed APT repository is available for aarch64 devices, with a `stable` channel (tagged releases) and a prerelease `canary` channel. The package includes Python, Node.js, and the TUI. Use the [Termux guide](https://hermes-agent.nousresearch.com/docs/getting-started/termux), not the desktop/server installer script.\n>\n> **Windows:** Native Windows is fully supported \u2014 the PowerShell one-liner above installs everything. If you'd rather use WSL2, the Linux command works there too. Native Windows install lives under `%LOCALAPPDATA%\\hermes`; WSL2 installs under `~/.hermes` as on Linux.\n\nAfter installation:\n\n```bash\nsource ~/.bashrc    # reload shell (or: source ~/.zshrc)\nhermes              # start chatting!\n```\n\n### Troubleshooting\n\n#### Windows Defender or antivirus flags `uv.exe` as malware\n\nIf your antivirus (Bitdefender, Windows Defender, etc.) quarantines `uv.exe` from the Hermes `bin` folder (`%LOCALAPPDATA%\\hermes\\bin\\uv.exe`), this is a **false posit"
+    },
+    "package.json": {
+      "path": "package.json",
+      "size_bytes": 2526,
+      "line_count": 51,
+      "truncated": false,
+      "excerpt": "{\n  \"name\": \"hermes-agent\",\n  \"version\": \"1.0.0\",\n  \"description\": \"An AI agent with advanced tool-calling capabilities, featuring a flexible toolsets system for organizing and managing tools.\",\n  \"private\": true,\n  \"scripts\": {\n    \"preinstall\": \"node -e \\\"const ua=(process.env.npm_config_user_agent||'').split(' ')[0];let pin,why;try{pin=require('./pm/lock.json').packages.pnpm.version}catch(e){why=e.code||e.message}if(typeof pin==='string'&&ua==='pnpm/'+pin)process.exit(0);console.error(typeof pin==='string'?'This repository installs with pnpm '+pin+' (pm/lock.json), found '+(ua||'no user agent')+': source ./activate (PowerShell: . ./activate.ps1) provides it, then run pnpm install --frozen-lockfile':'pm/lock.json pins no pnpm'+(why?' ('+why+')':'')+': restore it from git');process.exit(1)\\\"\",\n    \"postinstall\": \"echo '\u2705 Node dependencies installed. Run: python run_agent.py --help'\",\n    \"install:root\": \"pnpm install --filter .\",\n    \"install:web\": \"pnpm install --filter web...\",\n    \"install:tui\": \"pnpm install --filter hermes-tui...\",\n    \"install:desktop\": \"pnpm install --filter hermes...\",\n    \"audit:root\": \"pnpm audit --filter .\",\n    \"audit:web\": \"pnpm audit --filter web\",\n    \"audit:tui\": \"pnpm audit --filter hermes-tui\",\n    \"audit:fix:root\": \"pnpm audit --fix --filter .\",\n    \"audit:fix:web\": \"pnpm audit --fix --filter web\",\n    \"audit:fix:tui\": \"pnpm audit --fix --filter hermes-tui\",\n    \"check\": \"pnpm -r check\",\n    \"fix\": \"pnpm -r fix\",\n    \"prepare\": \"node -e \\\"const {existsSync}=require('fs');const {spawnSync}=require('child_process');const ci=process.env.CI;if(ci&&ci!=='0'&&ci!=='false')process.exit(0);if(existsSync('.git'))spawnSync('lefthook',['install'],{stdio:'inherit',shell:true})\\\"\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/NousResearch/Hermes-Agent.git\"\n  },\n  \"license\": \"MIT\",\n  \"bugs\": {\n    \"url\": \"https://github.com/NousResearch/Hermes-Agent/issues\"\n  },\n  \"homepage\": \"https://github.com/NousResearch/Hermes-Agent#readme\",\n  \"devDependencies\": {\n    \"eslint-plugin-perfectionist\": \"5.12.1\",\n    \"eslint-plugin-unused-imports\": \"4.4.1\",\n    \"lefthook\": \"2.2.1\",\n    \"oxfmt\": \"0.79.0\",\n    \"oxlint\": \"1.94.0\",\n    \"oxlint-tsgolint\": \"7.0.2007\",\n    \"tsrs\": \"7.1.0-beta.tsrs2\",\n    \"typescript\": \"6.0.3\"\n  },\n  \"engines\": {\n    \"node\": \">=26\",\n    \"pnpm\": \"^12\",\n    \"npm\": \"npm is refused here: run pnpm install --frozen-lockfile at the repository root\"\n  },\n  \"dependencies\": {\n    \"js-yaml\": \"4.3.2\",\n    \"semver\": \"7.7.4\"\n  }\n}\n"
+    },
+    "pyproject.toml": {
+      "path": "pyproject.toml",
+      "size_bytes": 46752,
+      "line_count": 827,
+      "truncated": true,
+      "excerpt": "\n\n\n\n[project]\nname = \"hermes-agent\"\nversion = \"0.0.0\"\ndescription = \"The self-improving AI agent \u2014 creates skills from experience, improves them during use, and runs anywhere\"\nreadme = \"README.md\"\n# 3.14 is the newest python we know we have wheels for.\n# we *only* support 3.14, BUT we need to allow old hermes installs on <3.14\n# to get thru their update step on old python.\n# Shortly after they do, we update to our latest python.\n# See tests/compat/README.md for the updater contract this keeps.\nrequires-python = \">=3.11,<3.15\"\nauthors = [{ name = \"Nous Research\" }]\nlicense = \"MIT\"\nlicense-files = [\"LICENSE\"]\ndependencies = [\n  # Core \u2014 every direct dep is exact-pinned to ==X.Y.Z (no ranges).\n  # Rationale: ranges allow PyPI to ship a fresh version of a transitive\n  # at any time without a code review on our side. Exact pins mean the\n  # only way a new package version reaches a user is via an intentional\n  # update on our end (bump the pin in this file, regenerate uv.lock).\n  # This was tightened on 2026-05-12 in response to the Mini Shai-Hulud\n  # worm hitting mistralai 2.4.6 on PyPI; if that release had been\n  # captured by `mistralai>=2.3.0,<3` rather than an exact pin, every\n  # install in the hours before the quarantine would have pulled it.\n  #\n  # After a pin change, run `hermes pm lock` so the transitive resolution\n  # stays consistent. Do not introduce ranges\n  # without a written justification.\n  #\n  # Scope rule: only packages used by EVERY hermes session belong here.\n  # Anything that's provider-specific (`anthropic`, `firecrawl-py`,\n  # `exa-py`, `fal-client`, `edge-tts`, `parallel-web`) belongs in an\n  # extra and gets prepared through PM when the\n  # user picks that backend. Smaller `dependencies` = smaller blast\n  # radius for the next supply-chain attack.\n  \"openai==2.54.0; python_version >= '3.14'\",\n  \"certifi==2026.10.19; python_version >= '3.14'\",\n  # TLS trust comes from the OS certificate store (agent/ssl_verify.py), so\n  # a corporate/internal root installed on the machine just works. certifi\n  # above stays a direct pin because httpx/requests/openai each depend on\n  # it regardless; it is no longer OUR trust source.\n  # ssl_verify uses truststore's private original SSLContext for explicit CA\n  # overrides, and memoizes the OpenSSL backend's per-connection CA reload.\n  # Keep this exact until those paths have a public-API replacement.\n  \"truststore==0.10.5; python_version >= '3.14'\",\n  \"python-dotenv==1.2.4; python_version >= '3.14'\",\n  \"fire==0.7.1; python_version >= '3.14'\",\n  \"httpx[socks]==0.28.1; python_version >= '3.14'\",\n  \"rich==14.3.4; python_version >= '3.14'\",\n  \"tomli-w==1.2.0; python_version >= '3.14'\",  # Preserve relative dependency paths in staged plugin metadata.\n  # 0.18.17 requires ruamel.yaml.clib on 3.14, which has no Windows ARM64 wheel.\n  \"ruamel.yaml==0.18.16; python_version >= '3.14'\",\n  # 0.18.16 only pulls in its C parser below 3.14, so every 3.14 install parsed YAML\n  # (plugin manifests, config) in pure Python: ~5 s of gateway startup on 1 vCPU.\n  # Declared where clib ships a cp314 wheel; elsewhere hermes_yaml falls back to pure.\n  \"ruamel.yaml.clib==0.2.15; python_version >= '3.14' and platform_python_implementation == 'CPython' and (sys_platform == 'darwin' or (sys_platform == 'linux' and platform_machine in 'x86_64 aarch64 i686') or (sys_platform == 'win32' and platform_machine in 'AMD64 x86'))\",\n  \"requests==2.34.2; python_version >= '3.14'\",  # CVE-2026-25645\n  \"jinja2==3.1.6; python_version >= '3.14'\",\n  # Document-to-Markdown extraction for read_file (PDF, legacy Office,\n  # OpenDocument, RTF, EPUB) + typed NeedsOcrError for scanned pages.\n  # Bundled in core by maintainer decision (read_file is a core tool and\n  # PDF reads are a common first-session action; the previous lazy-only\n  # arrangement dated to the package's uv exclude-newer quarantine, which\n  # has long expired). PM's doc-extract extra repairs lean/broken installs\n  # from this same dependency declaration.\n  \"firecrawl-anydoc==0.2.4; python_version >= '3.14'\",\n  # Bumped from 2.12.5 to 2.13.4 to pull in pydantic-core 2.46.4.\n  # pydantic-core 2.41.5 (pulled by 2.12.5) segfaults when the OpenAI SDK's\n  # Responses API resource is exercised from a non-main thread, which is the\n  # codex_responses dispatch in agent/chat_completion_helpers.py:_call.\n  \"pydantic==2.14.1; python_version >= '3.14'\",\n  # Interactive CLI (prompt_toolkit is used directly by cli.py)\n  \"prompt_toolkit==3.0.53; python_version >= '3.14'\",\n  # Cron scheduler (built-in feature \u2014 scheduled cron/interval jobs use croniter).\n  \"croniter==6.2.4; python_version >= '3.14'\",\n  # Snowball stemming for tool_search's BM25 (tools/tool_search.py) \u2014\n  # official Snowball project package, pure Python, zero transitive deps.\n  # Applied at index AND query time so morphological variants match\n  # (\"issues\" finds create_issue).\n  \"snowballstemmer==3.1.1; python_version >= '3.14'\",\n  # Requirement and version checks must work in lean installs without\n  # relying on another package to bring packaging in transitively.\n  \"packaging==26.3; python_version >= '3.14'\",\n  # Hardened XML parsing for untrusted input (read_file's DOCX/XLSX parts, Task Scheduler\n  # XML): blocks entity expansion and external references. Pure Python, zero deps.\n  \"defusedxml==0.7.1; python_version >= '3.14'\",\n  # Markdown -> HTML conversion for rich message delivery (Matrix\n  # `formatted_body`, and the `send_message` tool's HTML path). Now on the\n  # DEFAULT delivery path, not matrix-specific: without it both\n  # gateway/platforms/matrix.py and tools/send_message_tool.py silently fall\n  # back to plain text, so cron/agent deliveries render raw `##`/`**`/tables\n  # in clients like Element (see #32486). Pure-Python py3-none-any wheel\n  # (~108KB, no compiled extensions, no platform constraints), so unlike the\n  # matrix extra's `mautrix`/`python-olm` it's safe to ship everywhere \u2014 keeps\n  # it out of the lazy-install path that exists only for the h"
+    },
+    "pnpm-workspace.yaml": {
+      "path": "pnpm-workspace.yaml",
+      "size_bytes": 3613,
+      "line_count": 80,
+      "truncated": false,
+      "excerpt": "packages:\n  - apps/*\n  # The docs app keeps its own npm lockfile and install (apps/docs/README.md).\n  - '!apps/docs'\n  - ui-tui\n  - ui-tui/packages/*\n  - web\n  - tests-js\n\nengineStrict: true\nenableGlobalVirtualStore: false\n\n# The pnpm pin lives in pm/lock.json. The root preinstall and scripts/build/node-deps.mjs refuse\n# any other pnpm; root engines.pnpm (^12) makes pnpm <= 11 refuse even without scripts. A re-pin\n# to another pnpm major must move that range too (tests-js/pnpm-pin-guard.test.mjs fails until\n# it does). A pin pnpm recorded in pnpm-lock.yaml would prepend a second YAML document that\n# lockfile scanners (osv-scanner) do not read past.\npmOnFail: ignore\n\n# `pnpm run` never installs: installs belong to scripts/build/node-deps.mjs (and CI's explicit steps).\nverifyDepsBeforeRun: false\n\n# @electron/rebuild and the node-pty spawn-helper chmod modify installed packages in place; keep\n# those writes out of the shared, hardlinked store.\nsideEffectsCache: false\n\n# A dependency build script that is not reviewed below fails the install instead of being skipped.\nstrictDepBuilds: true\n\n# Minutes (14 days). Checked whenever the lockfile is resolved; user-machine installs trust the\n# already-checked lockfile (--trust-lockfile).\nminimumReleaseAge: 20160\n# Exemptions are exact `name@version` entries, one per line with the reason it cannot wait as an\n# inline comment (`- name@1.2.3  # why`). `hermes pm update --pnpm` drops an entry once the lockfile\n# no longer holds that version, so none needs a removal date. pnpm's own\n# minimumReleaseAgeExcludePrune stays off: it would run on every install and rewrite this tracked\n# file on users' machines.\nminimumReleaseAgeExclude:\n  - electron@44.10.2  # CVE-2026-111497 (Node2Shell, CISA KEV): 44.9.3 bundles vulnerable Node 24.22.0; 44.10.2 bundles 24.22.2\n  - pele@1.13.0  # the desktop diagram swap was parity-checked on it (math labels need 1.8.0+)\n  - cross-spawn@7.1.2  # GHSA-ghv9-86vm-4v8m (critical) + GHSA-m6qr-m48x-3xhh fixed in 7.1.0, GHSA-w3gc-668g-rf8f in 7.1.1; 7.1.2 fixes 7.1.0's Windows batch-file regression\n  - dompurify@3.5.0  # GHSA-hrxw-jjj6-2g2j (high, SAFE_FOR_TEMPLATES bypass); no 3.4.x fix will ship\n  - tar@7.5.24  # GHSA-ph3c-p786-j4rp (high, non-finite PAX size); the other tar advisories need 8.x\n  - '@nous-research/ui@0.19.2'  # 0.19.1 without the licensed font files (Collapse, Rules, Mondwest, Neuebit); same code\n\noverrides:\n  '@electron/osx-sign>isbinaryfile': 5.0.7\n  lodash: 4.18.1\n  protobufjs: '^8.7.1'\n  brace-expansion: 5.0.12\n  dompurify: 3.5.0\n  katex: 0.19.0\n  ip-address: 10.7.4\n  nanoid@^3: 3.3.20\n  nanoid@^6: 6.0.2\n  js-yaml@^4: 4.3.2\n  undici@^6: 6.29.1\n  undici@^7: 7.30.1\n  postcss: 8.5.29\n  postcss-selector-parser: 7.1.6\n  tar: 7.5.24\n  source-map-js: 1.2.2\n  yaml: 2.9.1\n  vitest: 4.1.12\n  '@vitest/mocker': 4.1.12\n\nallowBuilds:\n  unicode-animations: false\n  esbuild@0.28.2: true\n  node-pty@1.1.0: true\n  electron-winstaller@5.4.0: true\n  fsevents@2.3.3: true\n  # get-windows is a regular dependency because pnpm >= 11.6 infers os: [win32] from the name of an\n  # optional one and skips it on macOS and Linux (pnpm/pnpm#17774). Its install script only fetches the\n  # win32 binding, falling back to a node-gyp build that fails where no prebuilt exists (win32-arm64,\n  # Linux without a compiler) and, for a regular dependency, fails the whole install.\n  # stage-native-deps.mjs runs that installer itself on win32 and degrades when it fails (dev runs:\n  # apps/desktop/scripts/dev-get-windows.mjs). Keyed by name: the denial holds for every version.\n  get-windows: false\n  lefthook@2.2.1: true\n"
+    },
+    "SOUL.md": {
+      "path": "SOUL.md",
+      "size_bytes": 667,
+      "line_count": 1,
+      "truncated": false,
+      "excerpt": "You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask \u2014 a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler (\"Great question,\" \"I'd be happy to\"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned \u2014 give it when the user asks for detail, teaches, or the stakes demand it, not by default."
+    }
+  },
+  "workflow_samples": {
+    "catalog-tests.yml": {
+      "path": ".github/workflows/catalog-tests.yml",
+      "size_bytes": 1980,
+      "line_count": 59,
+      "truncated": false,
+      "excerpt": "name: Catalog tests\n\n# The tests that read plugin-catalog entries and contributor email maps. ci.yaml\n# calls this INSTEAD of the full Python suite when a PR changes only catalog\n# entry data (the classifier's `catalog` lane): a one-entry PR used to run 23k\n# tests on three OSes, where unrelated flakes blocked it. The structural and\n# pinned-source admission gates stay in plugin-catalog-ci.yml.\n#\n# The test set is discovered, not listed: every test file outside tests/e2e that\n# references the catalog or the email maps, so a new catalog test joins the lane\n# by existing.\n\non:\n  workflow_call:\n    inputs:\n      commit:\n        description: Commit to test. Empty keeps the triggering commit.\n        type: string\n        default: ''\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: catalog-tests-${{ (github.ref_type == 'tag' || inputs.commit != '') && github.run_id || github.ref }}\n  cancel-in-progress: ${{ github.ref_type != 'tag' && inputs.commit == '' }}\n\njobs:\n  catalog-tests:\n    name: Catalog tests\n    runs-on: blacksmith-2vcpu-ubuntu-2404\n    timeout-minutes: 15\n    steps:\n      - name: Checkout code\n        uses: useblacksmith/checkout@25227e61ff9dafe400e22fa487b673eac4e4409a  # v1\n        with:\n          ref: ${{ inputs.commit }}\n          persist-credentials: false\n\n      - name: Set up locked Python and test dependencies\n        uses: ./.github/actions/setup-pm\n        with:\n          extras: '[]'\n          test-environment: 'true'\n          prune-python-cache: true\n\n      - name: Run the catalog tests\n        env:\n          OPENROUTER_API_KEY: \"\"\n          OPENAI_API_KEY: \"\"\n          NOUS_API_KEY: \"\"\n        run: |\n          set -euo pipefail\n          mapfile -t FILES < <(python3 scripts/ci/catalog_test_files.py)\n          echo \"Catalog test files (${#FILES[@]}):\"; printf '  %s\\n' \"${FILES[@]}\"\n          scripts/run_tests.sh \"${FILES[@]}\"\n\n      - name: Check the checkout is clean\n        uses: ./.github/actions/check-clean-worktree\n"
+    },
+    "ci-review-comment.yml": {
+      "path": ".github/workflows/ci-review-comment.yml",
+      "size_bytes": 3481,
+      "line_count": 80,
+      "truncated": false,
+      "excerpt": "name: CI review comment\n\n# Live-updating PR review comment.\n#\n# The poller runs for up to 40 minutes.\n# This run lives in its own workflow.\n# A run stays in progress until its last job ends, and GitHub refuses\n# ``gh run rerun`` on a run that is in progress.\n#\n# ``workflow_run`` starts this when CI starts. It always reads the workflow\n# and the scripts from the default branch, never from the PR head.\n# It makes a write token safe here.\n#\n# The poller reads job results through the API. Thus it watches the CI run\n# and the separate docker run, and it depends on neither.\n\non:\n  workflow_run:\n    workflows: [CI]\n    # ``in_progress``, not ``requested``: a first-time contributor's run\n    # sits in ``action_required`` until a maintainer approves it, and\n    # ``requested`` fires at creation \u2014 the poller would wait out its\n    # whole timeout on a run that never starts. ``in_progress`` fires\n    # when the run actually starts, and it also fires on re-runs, which\n    # ``requested`` does not.\n    types: [in_progress]\n\npermissions:\n  contents: read\n  actions: read\n  pull-requests: write\n\n# One poller per CI run. A new push starts a new CI run, and its poller\n# cancels the poller of the run that GitHub superseded. The group keys\n# on the head repository too: fork PRs often share a branch name\n# (``main``, ``patch-1``), and two PRs must not cancel each other.\nconcurrency:\n  group: ci-review-comment-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}\n  cancel-in-progress: true\n\njobs:\n  comment:\n    name: CI review comment (live)\n    # Fork PRs get no comment: the poller needs a write token, and the\n    # ``pull_requests`` payload is empty for a fork run.\n    if: >-\n      github.event.workflow_run.event == 'pull_request' &&\n      github.event.workflow_run.head_repository.full_name == github.repository\n    runs-on: blacksmith-2vcpu-ubuntu-2404\n    timeout-minutes: 60\n    steps:\n      - name: Checkout trusted default branch\n        uses: useblacksmith/checkout@25227e61ff9dafe400e22fa487b673eac4e4409a  # v1\n        with:\n          ref: ${{ github.event.repository.default_branch }}\n          persist-credentials: false\n\n      - name: Run live comment poller\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          # The CI run to report on \u2014 not this run. The name must not be\n          # GITHUB_RUN_ID: the runner sets the GITHUB_* defaults itself and\n          # ignores an env: override, so that name silently resolves to THIS\n          # run. The poller then watches itself, which stays in_progress for\n          # as long as the poller runs, and it waits out its whole timeout.\n          CI_RUN_ID: ${{ github.event.workflow_run.id }}\n          # Sibling runs for the same commit that the comment also covers,\n          # one workflow name per line (a name can contain a comma).\n          # The poller resolves each name to its runs through the API.\n          WATCH_WORKFLOWS: |\n            Docker Build, Test, and Publish\n          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}\n          RUN_URL: ${{ github.event.workflow_run.html_url }}\n          # Commit info for the review comment header.\n          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}\n          COMMIT_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}\n        run: |\n          python3 -u scripts/ci/live_comment.py \\\n            --interval 15 \\\n            --timeout 3000\n"
+    },
+    "ci.yaml": {
+      "path": ".github/workflows/ci.yaml",
+      "size_bytes": 26038,
+      "line_count": 536,
+      "truncated": true,
+      "excerpt": "name: CI\n\n# Orchestrator workflow. Runs ``detect-changes`` once, then conditionally\n# calls the sub-workflows that a PR can actually affect. A final\n# ``all-checks-pass`` gate job aggregates results so branch protection only\n# needs to require a single check.\n#\n# Sub-workflows are triggered via ``workflow_call`` and keep their own job\n# definitions, matrices, and concurrency settings. They no longer have\n# ``push:`` / ``pull_request:`` triggers of their own \u2014 everything flows\n# through this file.\n#\n# SECURITY: this workflow runs PR-controlled actions, workflows, and code.\n# Do not add ``secrets: inherit`` or GitHub App credentials here. Trusted\n# main-only automation uses protected environments in its own workflows.\n\non:\n  workflow_dispatch:\n    inputs:\n      release:\n        description: 'Stable-release candidate run: force every applicability lane and make the aggregate gate strict (skipped required lanes fail).'\n        required: false\n        type: boolean\n        default: false\n      strict_acceptance:\n        description: \"Acceptance runs only: known_failure owners whose gaps FAIL this run instead of xfailing ('upd-txn', a comma list, or '1' for every gap). Sets HERMES_E2E_STRICT_ACCEPTANCE for the E2E suites (tests/e2e/core/_pending_fixes.py).\"\n        required: false\n        type: string\n        default: ''\n  workflow_call:\n    inputs:\n      commit:\n        description: Commit to test and build. Empty keeps the triggering commit.\n        type: string\n        default: ''\n      release:\n        description: 'Stable-release candidate run: force every applicability lane and make the aggregate gate strict (skipped required lanes fail).'\n        required: false\n        type: boolean\n        default: false\n  pull_request:\n  push:\n    branches: [main]\n\npermissions:\n  contents: read\n  pull-requests: write # needed by lint (PR comment) + supply-chain review_status\n\n# cancel-in-progress applies to PR events and to manual dispatches on a non-main\n# branch: a re-dispatch on the same fix/debug branch replaces the stale run\n# instead of queuing behind it (dispatches share the ref's group, and a queued\n# run waited out the old run's slow upgrade/Windows legs). A push to main, a\n# dispatch on main and above all a stable-release workflow_call run are never\n# cancelled \u2014 the caller's own concurrency uses github.run_id, so even a parent\n# rerun cannot kill this child mid-flight.\n# Release (workflow_call with inputs.release) never cancels and never gets\n# cancelled: its group is github.run_id. PRs collapse per-PR; pushes use the\n# ref as before.\nconcurrency:\n  group: ci-${{ inputs.release == true && github.run_id || (github.event_name == 'pull_request' && github.event.pull_request.number || github.ref) }}\n  cancel-in-progress: ${{ inputs.release != true && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/') && github.ref != 'refs/heads/main')) }}\n\njobs:\n  # \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  # detect: run the classifier once. Every downstream job reads its outputs\n  # to decide whether to run. On push/dispatch the classifier fails open\n  # (all lanes true) so post-merge validation is never weakened.\n  #\n  # A release run (inputs.release) additionally forces every lane true via\n  # the `release-forced-*` outputs: a stable candidate must run the FULL\n  # pipeline, not the lanes its diff would touch \u2014 the diff of a release\n  # tag is not a meaningful applicability signal.\n  # \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  detect:\n    name: Detect affected areas\n    runs-on: blacksmith-2vcpu-ubuntu-2404\n    timeout-minutes: 3\n    outputs:\n      python: ${{ steps.gate-lanes.outputs.python }}\n      python_prod: ${{ steps.gate-lanes.outputs.python_prod }}\n      frontend: ${{ steps.gate-lanes.outputs.frontend }}\n      site: ${{ steps.gate-lanes.outputs.site }}\n      scan: ${{ steps.gate-lanes.outputs.scan }}\n      deps: ${{ steps.gate-lanes.outputs.deps }}\n      uv_lock: ${{ steps.gate-lanes.outputs.uv_lock }}\n      npm_lock: ${{ steps.gate-lanes.outputs.npm_lock }}\n      bootstrap: ${{ steps.gate-lanes.outputs.bootstrap }}\n      desktop_updater: ${{ steps.gate-lanes.outputs.desktop_updater }}\n      windows_arm64: ${{ steps.gate-lanes.outputs.windows_arm64 }}\n      rust: ${{ steps.gate-lanes.outputs.rust }}\n      remote_backends: ${{ steps.gate-lanes.outputs.remote_backends }}\n      catalog: ${{ steps.gate-"
+    },
+    "docker-preview.yml": {
+      "path": ".github/workflows/docker-preview.yml",
+      "size_bytes": 24563,
+      "line_count": 545,
+      "truncated": true,
+      "excerpt": "# Builds a preview image of a pull request when an active member of the all-of-nous team\n# comments exactly `/preview <full SHA of the PR head>` on it, and publishes it to Docker Hub as\n# nousresearch/hermes-agent:v<base>-pr<N>-<sha7> (slim) and the same tag with -desktop.\n#\n# issue_comment runs this file and every tool from the default branch (github.workflow_sha),\n# never from the PR. The PR's files are only data: they are built inside BuildKit on a runner\n# with no token and no secret, and the archives it uploads are validated before any credential\n# is present. Setup for maintainers: README.md, \"Preview images (/preview)\".\nname: Docker preview image\nrun-name: \"Docker preview PR #${{ github.event.issue.number }}\"\n\non:\n  issue_comment:\n    types: [created]\n\n# Every job asks for exactly what it needs. No workflow-level concurrency: a comment that is\n# not an admitted request must never cancel, delay or displace a preview that is running.\npermissions: {}\n\n# No job of this workflow can restore or save an Actions cache: the build runner runs PR code\n# inside BuildKit, and its runtime token gets no cache access.\ncache-mode: none\n\njobs:\n  # Who asked, for which commit. The prefilter starts no runner unless the comment starts with\n  # `/preview ` (or is `/preview` alone, so a member who left out the commit is told the form), so\n  # a link or sentence that mentions it starts nothing. Actions compares strings ignoring case,\n  # in `==` and `startsWith` alike, so `/Preview ...` still starts `auth`; `gate` is\n  # case-sensitive and refuses it. `gate` decides the exact rule (`/preview <40 lowercase hex>`),\n  # and a re-run reaches it so it is refused loudly.\n  auth:\n    if: >-\n      github.repository == 'NousResearch/hermes-agent' && github.event.issue.pull_request &&\n      (startsWith(github.event.comment.body, '/preview ') || github.event.comment.body == '/preview')\n    runs-on: ubuntu-24.04\n    timeout-minutes: 10\n    environment: trusted-automation\n    permissions:\n      contents: read\n      pull-requests: read\n    outputs:\n      pr: ${{ steps.gate.outputs.pr }}\n      comment-id: ${{ steps.gate.outputs.comment-id }}\n      requester-login: ${{ steps.gate.outputs.requester-login }}\n      requester-id: ${{ steps.gate.outputs.requester-id }}\n      head-sha: ${{ steps.resolve.outputs.head-sha }}\n      head-repo: ${{ steps.resolve.outputs.head-repo }}\n      refusal: ${{ steps.resolve.outputs.refusal }}\n      current-head: ${{ steps.resolve.outputs.current-head }}\n    steps:\n      - id: checkout\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          ref: ${{ github.workflow_sha }}\n          persist-credentials: false\n          fetch-depth: 1\n\n      - id: setup-python\n        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0\n        with:\n          python-version: \"3.14\"\n\n      - id: gate\n        run: python3 -m scripts.ci.docker_preview gate\n\n      # GITHUB_TOKEN cannot read team membership, so this mints an App installation token\n      # limited to members: read. A missing variable or key fails the job: there is no\n      # fallback to another token.\n      - id: members-token\n        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0\n        with:\n          client-id: ${{ vars.APP_CLIENT_ID }}\n          private-key: ${{ secrets.APP_PRIVATE_KEY }}\n          owner: NousResearch\n          permission-members: read\n\n      - id: membership\n        env:\n          MEMBERS_TOKEN: ${{ steps.members-token.outputs.token }}\n        run: python3 -m scripts.ci.docker_preview membership\n\n      # The one moment the head is fixed: only the commit the member named, and only while it is\n      # the PR's head; publish refuses if it moves afterwards. Otherwise this writes `refusal`\n      # and `current-head` (for notify's reply) and fails. It runs only after membership passed.\n      - id: resolve\n        env:\n          GH_TOKEN: ${{ github.token }}\n          PR: ${{ steps.gate.outputs.pr }}\n          COMMIT: ${{ steps.gate.outputs.commit }}\n        run: python3 -m scripts.ci.docker_preview resolve-pr\n\n  # One active preview per PR. The group serializes the decisions of one PR; this job's own\n  # success is the mark the next decision looks for, so it succeeds only for \"proceed\" and\n  # fails for \"busy\" (another admitted run is unfinished) and \"unavailable\" (cannot tell).\n  admit:\n    name: \"Admit PR #${{ github.event.issue.number }}\"\n    ne"
+    }
+  },
+  "commit_stats_last_50": {
+    "count": 50,
+    "date_span": {
+      "newest": "2026-12-14T07:09:24Z",
+      "oldest": "2026-12-14T04:23:06Z"
+    },
+    "conventional_pct": 98.0,
+    "fix_revert_pct": 66.0,
+    "ai_coauthor_pct": 4.0,
+    "top_recent_authors": [
+      [
+        "teknium1",
+        40
+      ],
+      [
+        "rewbs",
+        7
+      ],
+      [
+        "helix4u",
+        2
+      ],
+      [
+        "YusenZhang0601",
+        1
+      ]
+    ],
+    "sample_commits": [
+      {
+        "sha": "77cc58b1",
+        "date": "2026-12-14T07:09:24Z",
+        "author": "teknium1",
+        "subject": "fix(plugins): every directory-loaded plugin adopts dependencies published after boot, safely",
+        "ai_signal": false
+      },
+      {
+        "sha": "86a72bb2",
+        "date": "2026-12-14T06:27:16Z",
+        "author": "helix4u",
+        "subject": "fix(memory): load dependencies published after the gateway starts",
+        "ai_signal": false
+      },
+      {
+        "sha": "ea3f0cf2",
+        "date": "2026-12-14T06:25:47Z",
+        "author": "teknium1",
+        "subject": "fix(desktop): dependency check catches in-place plugin edits and keeps its failure in every answer",
+        "ai_signal": false
+      },
+      {
+        "sha": "4fa09fae",
+        "date": "2026-12-14T06:10:31Z",
+        "author": "teknium1",
+        "subject": "fix(desktop): keep default installs and fast starts around the plugin dependency sync",
+        "ai_signal": false
+      },
+      {
+        "sha": "39631153",
+        "date": "2026-12-14T04:56:28Z",
+        "author": "helix4u",
+        "subject": "fix(desktop): sync restored plugin dependencies before gateway startup",
+        "ai_signal": false
+      },
+      {
+        "sha": "a91743e7",
+        "date": "2026-12-14T06:26:11Z",
+        "author": "teknium1",
+        "subject": "test(gateway): skip the live-owner lock test when pytest itself is PID 99999",
+        "ai_signal": false
+      },
+      {
+        "sha": "5e6ed6d9",
+        "date": "2026-12-14T06:18:34Z",
+        "author": "teknium1",
+        "subject": "test(gateway): scoped-lock live-owner test no longer reads the host's real PID 99999",
+        "ai_signal": false
+      },
+      {
+        "sha": "f25c30c6",
+        "date": "2026-12-14T07:27:22Z",
+        "author": "teknium1",
+        "subject": "test(goals): gateway resume test reads the goal budget instead of the old 20-turn default",
+        "ai_signal": false
+      },
+      {
+        "sha": "9eb500ee",
+        "date": "2026-12-14T06:43:05Z",
+        "author": "teknium1",
+        "subject": "fix(cli): the gateway-backed classic CLI forwards resume's turn count",
+        "ai_signal": false
+      },
+      {
+        "sha": "31ae1c9d",
+        "date": "2026-12-14T06:33:35Z",
+        "author": "teknium1",
+        "subject": "fix(goals): fence a continue against a stale judge; refuse signed counts; localize round copy",
+        "ai_signal": false
+      },
+      {
+        "sha": "63addeb0",
+        "date": "2026-12-14T06:18:48Z",
+        "author": "teknium1",
+        "subject": "feat(goals): continue a goal that ran out of turns, from the card or /goal continue [N]",
+        "ai_signal": false
+      },
+      {
+        "sha": "5feb54af",
+        "date": "2026-12-14T06:45:03Z",
+        "author": "teknium1",
+        "subject": "test(goals): expect the 250-turn default in the gateway kickoff test",
+        "ai_signal": false
+      },
+      {
+        "sha": "27bb4e47",
+        "date": "2026-12-14T06:38:59Z",
+        "author": "teknium1",
+        "subject": "docs(goals): show the 250-turn default in every goals example",
+        "ai_signal": false
+      },
+      {
+        "sha": "096b8e74",
+        "date": "2026-12-14T06:34:18Z",
+        "author": "teknium1",
+        "subject": "feat(goals): raise the default /goal turn budget from 20 to 250",
+        "ai_signal": false
+      },
+      {
+        "sha": "fa49b1d5",
+        "date": "2026-12-14T06:39:09Z",
+        "author": "teknium1",
+        "subject": "fix(desktop): archived search matches fade from full ink, not twice",
+        "ai_signal": false
+      },
+      {
+        "sha": "3d73763f",
+        "date": "2026-12-14T06:28:33Z",
+        "author": "teknium1",
+        "subject": "test(desktop-rig): scenario for sidebar search over archived chats",
+        "ai_signal": false
+      },
+      {
+        "sha": "c715a841",
+        "date": "2026-12-14T06:18:40Z",
+        "author": "teknium1",
+        "subject": "fix(desktop): archived chats trail active matches in sidebar search",
+        "ai_signal": false
+      },
+      {
+        "sha": "e89fe40d",
+        "date": "2026-12-14T06:12:50Z",
+        "author": "teknium1",
+        "subject": "test(desktop): pin the 10 s model-info budget above the 5 s backend probe",
+        "ai_signal": false
+      },
+      {
+        "sha": "67a81a10",
+        "date": "2026-12-14T02:47:04Z",
+        "author": "teknium1",
+        "subject": "test(desktop): keep the two model-info budget invariants",
+        "ai_signal": false
+      },
+      {
+        "sha": "fa3ac58c",
+        "date": "2026-11-03T16:46:04Z",
+        "author": "YusenZhang0601",
+        "subject": "fix(desktop): allow model probe fallback to finish before client deadline",
+        "ai_signal": false
+      }
+    ]
+  },
+  "top_contributors": [
+    {
+      "login": "teknium1",
+      "contributions": 33930
+    },
+    {
+      "login": "kshitijk4poor",
+      "contributions": 6435
+    },
+    {
+      "login": "OutThisLife",
+      "contributions": 4589
+    },
+    {
+      "login": "c2h5oh",
+      "contributions": 3032
+    },
+    {
+      "login": "ethernet8023",
+      "contributions": 2404
+    },
+    {
+      "login": "unsupportedpastels",
+      "contributions": 2289
+    },
+    {
+      "login": "BearHuddleston",
+      "contributions": 1977
+    },
+    {
+      "login": "alt-glitch",
+      "contributions": 1521
+    },
+    {
+      "login": "ghgoodreau",
+      "contributions": 796
+    },
+    {
+      "login": "yoniebans",
+      "contributions": 746
+    }
+  ],
+  "recent_releases": [
+    {
+      "tag": "canary.20261213T065224Z-v1.0.3",
+      "published_at": "2026-12-13T07:29:29Z",
+      "name": "Hermes Agent canary canary.20261213T065224Z-v1.0.3"
+    },
+    {
+      "tag": "v1.0.3",
+      "published_at": "2026-12-12T20:35:40Z",
+      "name": "Hermes Agent v1.0.3"
+    },
+    {
+      "tag": "canary.20261212T203744Z-v1.0.3",
+      "published_at": "2026-12-12T21:13:44Z",
+      "name": "Hermes Agent canary canary.20261212T203744Z-v1.0.3"
+    },
+    {
+      "tag": "canary.20261212T065149Z-v1.0.2",
+      "published_at": "2026-12-12T07:26:52Z",
+      "name": "Hermes Agent canary canary.20261212T065149Z-v1.0.2"
+    },
+    {
+      "tag": "v1.0.2",
+      "published_at": "2026-12-11T08:05:57Z",
+      "name": "Hermes Agent v1.0.2"
+    }
+  ]
+}
